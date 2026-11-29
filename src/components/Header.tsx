@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-display font-black text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+              <h1 className="font-display font-semibold text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
                 Movie<span className="text-cinema-red">Bite</span>
               </h1>
               {getPhaseBadge()}
@@ -102,13 +102,13 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Favorites button */}
           <button
             onClick={onOpenFavorites}
-            className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-theater-900 hover:bg-theater-850 border border-white/10 hover:border-cinema-red/30 text-xs font-semibold text-slate-200 transition-all active:scale-95 shadow-sm"
+            className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-theater-900 hover:bg-theater-850 border border-white/10 hover:border-cinema-red/30 text-xs font-semibold text-slate-200 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] shadow-sm"
             title="Favoriten"
           >
             <Heart className={`w-3.5 h-3.5 ${favCount > 0 ? 'text-cinema-red fill-cinema-red' : 'text-slate-400'}`} />
             <span className="hidden sm:inline">Favoriten</span>
             {favCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-cinema-red text-white text-[9px] font-black flex items-center justify-center shadow-md">
+              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-cinema-red text-white text-[9px] font-semibold flex items-center justify-center shadow-md">
                 {favCount > 9 ? '9+' : favCount}
               </span>
             )}
@@ -119,9 +119,9 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-theater-900 hover:bg-theater-850 border border-white/10 text-xs font-semibold text-slate-200 transition-all active:scale-95 shadow-sm"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-theater-900 hover:bg-theater-850 border border-white/10 text-xs font-semibold text-slate-200 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] shadow-sm"
               >
-                <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-cinema-red to-cinema-red-deep flex items-center justify-center text-[10px] text-white font-black">
+                <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-cinema-red to-cinema-red-deep flex items-center justify-center text-[10px] text-white font-semibold">
                   {currentUser.username.substring(0, 1).toUpperCase()}
                 </div>
                 <span className="max-w-[100px] truncate">{currentUser.username}</span>
@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
           ) : (
             <button
               onClick={onOpenAuth}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-theater-900 hover:bg-theater-850 border border-white/10 text-xs font-semibold text-slate-200 transition-all active:scale-95 shadow-sm"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-theater-900 hover:bg-theater-850 border border-white/10 text-xs font-semibold text-slate-200 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] shadow-sm"
             >
               <User className="w-3.5 h-3.5 text-amber-400" />
               <span className="hidden xs:inline">Suppenstudios</span>
@@ -201,7 +201,7 @@ export const Header: React.FC<HeaderProps> = ({
               )}
               <button
                 onClick={onOpenShare}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-theater-850 hover:bg-theater-800 border border-cinema-red/30 hover:border-cinema-red/60 text-xs font-semibold text-cinema-red transition-all shadow-sm active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-theater-850 hover:bg-theater-800 border border-cinema-red/30 hover:border-cinema-red/60 text-xs font-semibold text-cinema-red transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-sm active:scale-[0.97]"
                 title="Einladungslink & Code teilen"
               >
                 <Share2 className="w-3.5 h-3.5" />
@@ -211,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({
               {onLeaveRoom && (
                 <button
                   onClick={() => setShowLeaveConfirm(true)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 border border-red-500/30 hover:border-red-500/60 text-xs font-semibold text-red-300 hover:text-red-200 transition-all shadow-sm active:scale-95"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 border border-red-500/30 hover:border-red-500/60 text-xs font-semibold text-red-300 hover:text-red-200 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-sm active:scale-[0.97]"
                   title="Raum verlassen"
                 >
                   <LogOut className="w-3.5 h-3.5" />
@@ -248,7 +248,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setShowLeaveConfirm(false);
                   onLeaveRoom?.();
                 }}
-                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-xs shadow-lg shadow-red-600/30 transition active:scale-95"
+                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-xs shadow-lg shadow-red-600/30 transition active:scale-[0.97]"
               >
                 Ja, verlassen
               </button>

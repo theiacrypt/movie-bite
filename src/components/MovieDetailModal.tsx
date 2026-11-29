@@ -55,7 +55,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({ movie, onClo
               className="w-24 sm:w-28 h-36 sm:h-40 object-cover rounded-xl shadow-2xl border-2 border-white/20 shrink-0 bg-theater-900"
             />
             <div className="min-w-0">
-              <h3 className="font-display font-black text-xl sm:text-2xl text-white leading-tight drop-shadow-md">
+              <h3 className="font-display font-semibold text-xl sm:text-2xl text-white leading-tight drop-shadow-md">
                 {movie.title}
               </h3>
               <div className="flex flex-wrap items-center gap-2 mt-2">
@@ -117,7 +117,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({ movie, onClo
             {onOpenReviews && (
               <button
                 onClick={() => onOpenReviews(movie)}
-                className="px-3 py-1.5 rounded-lg bg-cinema-red hover:bg-cinema-red-hover text-white text-xs font-bold shadow-sm transition-all"
+                className="px-3 py-1.5 rounded-lg bg-cinema-red hover:bg-cinema-red-hover text-white text-xs font-bold shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
               >
                 Rezensionen ({reviewsData?.count || 0})
               </button>

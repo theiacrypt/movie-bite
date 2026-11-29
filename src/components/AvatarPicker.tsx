@@ -61,7 +61,7 @@ export const AvatarPicker: React.FC<AvatarPickerProps> = ({ selectedAvatar, onSe
           title={label}
           aria-label={label}
           onClick={() => onSelect(id)}
-          className={`w-11 h-11 flex items-center justify-center rounded-xl transition-all duration-200 ${
+          className={`w-11 h-11 flex items-center justify-center rounded-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 duration-200 ${
             selectedAvatar === id
               ? 'bg-cinema-red/30 border-2 border-cinema-red text-white scale-110 shadow-lg shadow-cinema-red/30'
               : 'bg-theater-800/60 border border-white/5 text-slate-300 hover:text-white hover:bg-theater-700/60 hover:scale-105'

@@ -141,7 +141,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <div className="inline-flex p-3.5 rounded-2xl bg-gradient-to-br from-cinema-red to-cinema-red-deep text-white shadow-xl shadow-cinema-red/30 mb-3 animate-float">
               <Film className="w-8 h-8" />
             </div>
-            <h2 className="font-display font-black text-2xl sm:text-3xl tracking-tight text-white">
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-white">
               Gemeinsam Filme{' '}
               <span className="bg-gradient-to-r from-cinema-red to-cinema-green bg-clip-text text-transparent neon-text-red">
                 entscheiden
@@ -162,7 +162,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 key={id}
                 type="button"
                 onClick={() => { setTab(id); soundFx.playPop(); }}
-                className={`py-2.5 rounded-xl font-semibold text-xs transition-all duration-200 flex items-center justify-center gap-1.5 ${
+                className={`py-2.5 rounded-xl font-semibold text-xs transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 duration-200 flex items-center justify-center gap-1.5 ${
                   tab === id
                     ? 'bg-gradient-to-r from-cinema-red to-red-600 text-white shadow-lg shadow-cinema-red/30'
                     : 'text-slate-400 hover:text-white'
@@ -189,15 +189,17 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
             {/* Name */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Dein Name / Spitzname</label>
+              <label htmlFor="player-name-input" className="block text-xs font-semibold text-slate-300 mb-1.5">Dein Name / Spitzname</label>
               <input
+                id="player-name-input"
                 type="text"
                 required
+                autoComplete="nickname"
                 maxLength={20}
                 placeholder="Dein Name..."
                 value={name}
                 onChange={e => setName(e.target.value)}
-                className="w-full bg-theater-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cinema-red transition-all"
+                className="w-full bg-theater-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cinema-red transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
               />
             </div>
 
@@ -221,7 +223,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                       key={opt.val}
                       type="button"
                       onClick={() => { soundFx.playPop(); setMaxSuggestions(opt.val); }}
-                      className={`py-1.5 rounded-lg text-xs font-bold transition-all text-center ${
+                      className={`py-1.5 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center ${
                         maxSuggestions === opt.val
                           ? 'bg-gradient-to-r from-cinema-red to-red-600 text-white shadow-md shadow-cinema-red/30'
                           : 'text-slate-400 hover:text-white bg-theater-950/40 hover:bg-theater-850'
@@ -237,15 +239,17 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             {/* Room Code */}
             {tab === 'join' && (
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">6-stelliger Raumcode</label>
+                <label htmlFor="room-code-input" className="block text-xs font-semibold text-slate-300 mb-1.5">6-stelliger Raumcode</label>
                 <input
+                  id="room-code-input"
                   type="text"
                   required
+                  autoComplete="off"
                   maxLength={6}
                   placeholder="Code eingeben..."
                   value={roomCode}
                   onChange={e => setRoomCode(e.target.value.toUpperCase())}
-                  className="w-full bg-theater-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-center font-mono font-bold tracking-widest text-cinema-gold placeholder-slate-600 focus:outline-none focus:border-cinema-gold transition-all uppercase"
+                  className="w-full bg-theater-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-center font-mono font-bold tracking-widest tabular-nums text-cinema-gold placeholder-slate-600 focus:outline-none focus:border-cinema-gold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 uppercase"
                 />
               </div>
             )}
@@ -254,7 +258,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-cinema-red/30 active:scale-98 transition-all disabled:opacity-50"
+              className="w-full mt-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-cinema-red/30 active:scale-98 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -272,19 +276,19 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
           {/* Feature row - MD3 Assist Chips */}
           <div className="mt-6 pt-5 border-t border-white/5 grid grid-cols-3 gap-2 text-center text-[11px]">
-            <div className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-theater-900/60 border border-white/5 text-slate-300 hover:text-white hover:border-white/10 transition-all">
+            <div className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-theater-900/60 border border-white/5 text-slate-300 hover:text-white hover:border-white/10 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150">
               <div className="p-1.5 rounded-lg bg-cinema-red/15 text-cinema-red">
                 <Film className="w-4 h-4" />
               </div>
               <span className="font-medium">Live Movie API</span>
             </div>
-            <div className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-theater-900/60 border border-white/5 text-slate-300 hover:text-white hover:border-white/10 transition-all">
+            <div className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-theater-900/60 border border-white/5 text-slate-300 hover:text-white hover:border-white/10 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150">
               <div className="p-1.5 rounded-lg bg-cinema-gold/15 text-cinema-gold">
                 <Star className="w-4 h-4" />
               </div>
               <span className="font-medium">Favoriten-Listen</span>
             </div>
-            <div className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-theater-900/60 border border-white/5 text-slate-300 hover:text-white hover:border-white/10 transition-all">
+            <div className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-theater-900/60 border border-white/5 text-slate-300 hover:text-white hover:border-white/10 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150">
               <div className="p-1.5 rounded-lg bg-cinema-purple/15 text-cinema-purple">
                 <MessageSquare className="w-4 h-4" />
               </div>
@@ -302,7 +306,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               <p className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Dein Profil</p>
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cinema-red to-cinema-red-deep flex items-center justify-center text-white font-black text-base shadow-md shadow-cinema-red/20">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cinema-red to-cinema-red-deep flex items-center justify-center text-white font-semibold text-base shadow-md shadow-cinema-red/20">
                   {currentUser.username.substring(0, 1).toUpperCase()}
                 </div>
                 <div>
@@ -313,14 +317,14 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
               <div className="grid grid-cols-2 gap-2 text-center">
                 <div className="p-2 rounded-xl bg-theater-800/60 border border-white/5">
-                  <div className="flex items-center justify-center gap-1 text-cinema-red font-black text-base">
+                  <div className="flex items-center justify-center gap-1 text-cinema-red font-semibold text-base">
                     <Heart className="w-3.5 h-3.5 fill-cinema-red" />
                     {myFavCount}
                   </div>
                   <p className="text-[10px] text-slate-300">Favoriten</p>
                 </div>
                 <div className="p-2 rounded-xl bg-theater-800/60 border border-white/5">
-                  <div className="flex items-center justify-center gap-1 text-cinema-purple font-black text-base">
+                  <div className="flex items-center justify-center gap-1 text-cinema-purple font-semibold text-base">
                     <Users className="w-3.5 h-3.5" />
                     {suppenstudiosAuth.getFollowing().length}
                   </div>
@@ -339,7 +343,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   <Crown className="w-3.5 h-3.5 text-theater-950" />
                 </div>
                 <div>
-                  <p className="text-xs font-black text-cinema-gold uppercase tracking-wider neon-text-gold">
+                  <p className="text-xs font-semibold text-cinema-gold uppercase tracking-wider neon-text-gold">
                     Chef empfiehlt
                   </p>
                   <p className="text-[9px] text-slate-300">Die letzten Reviews von Chef</p>
@@ -361,7 +365,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                         <p className="text-xs font-bold text-white line-clamp-1 leading-tight">
                           {review.movie_title}
                         </p>
-                        <span className="text-xs font-black text-cinema-gold shrink-0 flex items-center gap-0.5">
+                        <span className="text-xs font-semibold text-cinema-gold shrink-0 flex items-center gap-0.5">
                           <Star className="w-3 h-3 fill-cinema-gold" />
                           {review.rating}
                         </span>
@@ -464,7 +468,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             {unreviewedWatched.slice(0, 2).map(item => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 p-3 rounded-2xl bg-theater-950/80 border border-white/10 hover:border-cinema-purple/50 transition-all group"
+                className="flex items-center gap-3 p-3 rounded-2xl bg-theater-950/80 border border-white/10 hover:border-cinema-purple/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group"
               >
                 <div className="w-12 h-16 rounded-xl overflow-hidden bg-theater-900 shrink-0 poster-scanlines shadow">
                   {item.poster ? (
@@ -484,7 +488,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   </p>
                   <button
                     onClick={() => onOpenReview?.(item.id, item.title, item.poster)}
-                    className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cinema-purple hover:bg-purple-600 text-white text-[11px] font-bold transition-all shadow-md shadow-cinema-purple/20 active:scale-95"
+                    className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cinema-purple hover:bg-purple-600 text-white text-[11px] font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-md shadow-cinema-purple/20 active:scale-[0.97]"
                   >
                     <MessageSquare className="w-3 h-3" />
                     Jetzt bewerten

@@ -259,7 +259,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
           <div className="flex border-b border-white/10 px-6 pt-2 bg-theater-950/40">
             <button
               onClick={() => { setTab('login'); setError(null); }}
-              className={`flex-1 pb-3 text-xs font-semibold tracking-wider uppercase transition-all border-b-2 ${
+              className={`flex-1 pb-3 text-xs font-semibold tracking-wider uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border-b-2 ${
                 tab === 'login'
                   ? 'border-cinema-red text-white'
                   : 'border-transparent text-slate-400 hover:text-slate-200'
@@ -269,7 +269,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
             </button>
             <button
               onClick={() => { setTab('register'); setError(null); }}
-              className={`flex-1 pb-3 text-xs font-semibold tracking-wider uppercase transition-all border-b-2 ${
+              className={`flex-1 pb-3 text-xs font-semibold tracking-wider uppercase transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border-b-2 ${
                 tab === 'register'
                   ? 'border-cinema-red text-white'
                   : 'border-transparent text-slate-400 hover:text-slate-200'
@@ -360,7 +360,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-semibold text-sm shadow-lg shadow-cinema-red/20 disabled:opacity-50 active:scale-[0.98] transition-all"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-semibold text-sm shadow-lg shadow-cinema-red/20 disabled:opacity-50 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                 >
                   {loading ? 'Anmelden...' : 'Anmelden'}
                 </button>
@@ -376,7 +376,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                   <button
                     type="button"
                     onClick={() => suppenstudiosAuth.redirectToSSO({ mode: 'passkey' })}
-                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-amber-500/10 hover:from-amber-500/30 hover:to-amber-500/20 border border-amber-500/40 flex items-center justify-center gap-2 text-amber-300 font-bold text-xs transition-all active:scale-[0.98] shadow-md"
+                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-amber-500/10 hover:from-amber-500/30 hover:to-amber-500/20 border border-amber-500/40 flex items-center justify-center gap-2 text-amber-300 font-bold text-xs transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.98] shadow-md"
                   >
                     <Fingerprint className="w-4 h-4 text-amber-400" />
                     <span>Zentrales Login-Portal (auth.suppenstudios.work)</span>
@@ -387,7 +387,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                     type="button"
                     onClick={handlePasskeyLogin}
                     disabled={loading}
-                    className="w-full py-2.5 px-4 rounded-xl bg-theater-800 hover:bg-theater-750 border border-white/15 flex items-center justify-center gap-2 text-white font-semibold text-xs transition-all active:scale-[0.98]"
+                    className="w-full py-2.5 px-4 rounded-xl bg-theater-800 hover:bg-theater-750 border border-white/15 flex items-center justify-center gap-2 text-white font-semibold text-xs transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.98]"
                   >
                     <Fingerprint className="w-4 h-4 text-emerald-400" />
                     <span>Direkt mit Passkey anmelden</span>
@@ -442,7 +442,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-semibold text-sm shadow-lg shadow-cinema-red/20 disabled:opacity-50 active:scale-[0.98] transition-all"
+                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-semibold text-sm shadow-lg shadow-cinema-red/20 disabled:opacity-50 active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                 >
                   {loading ? 'Konto wird erstellt...' : 'Account erstellen'}
                 </button>
@@ -594,7 +594,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                 href="https://account.suppenstudios.work"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-600/15 to-cinema-red/10 border border-amber-500/30 flex items-center justify-between hover:border-amber-500/60 transition-all group"
+                className="p-3.5 rounded-xl bg-gradient-to-r from-amber-500/10 via-amber-600/15 to-cinema-red/10 border border-amber-500/30 flex items-center justify-between hover:border-amber-500/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group"
                 title="Zentrales Konto auf account.suppenstudios.work verwalten"
               >
                 <div className="flex items-center gap-3">
@@ -673,7 +673,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
               {/* Meine Rezensionen Button */}
               <button
                 onClick={handleLoadMyReviews}
-                className="w-full py-2.5 px-4 rounded-xl bg-theater-850 hover:bg-theater-800 border border-white/10 flex items-center justify-center gap-2 text-xs font-semibold text-slate-200 transition-all"
+                className="w-full py-2.5 px-4 rounded-xl bg-theater-850 hover:bg-theater-800 border border-white/10 flex items-center justify-center gap-2 text-xs font-semibold text-slate-200 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
               >
                 <Film className="w-4 h-4 text-cinema-red" />
                 <span>Meine Filmrezensionen anzeigen</span>

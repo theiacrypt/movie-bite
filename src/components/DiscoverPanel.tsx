@@ -139,13 +139,13 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
   return (
     <div className="w-full max-w-4xl mx-auto mt-6 space-y-4">
       {/* ─── Search Bar Capsule ─────────────────────── */}
-      <div className="glass-panel p-2 rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl space-y-2 sm:space-y-0 sm:flex sm:items-center sm:gap-2.5 focus-within:border-cinema-red/50 focus-within:ring-2 focus-within:ring-cinema-red/15 transition-all">
+      <div className="glass-panel p-2 rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl space-y-2 sm:space-y-0 sm:flex sm:items-center sm:gap-2.5 focus-within:border-cinema-red/50 focus-within:ring-2 focus-within:ring-cinema-red/15 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150">
         {/* Tab pills */}
         <div className="flex p-1 bg-theater-950/80 rounded-xl sm:rounded-2xl border border-white/5 shrink-0">
           <button
             type="button"
             onClick={() => { setTab('movies'); soundFx.playPop(); inputRef.current?.focus(); }}
-            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-all ${
+            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
               tab === 'movies'
                 ? 'bg-gradient-to-r from-cinema-red to-cinema-red-deep text-white shadow-md shadow-cinema-red/30'
                 : 'text-slate-400 hover:text-white'
@@ -157,7 +157,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
           <button
             type="button"
             onClick={() => { setTab('users'); soundFx.playPop(); inputRef.current?.focus(); }}
-            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-all ${
+            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
               tab === 'users'
                 ? 'bg-cinema-green/20 text-cinema-green border border-cinema-green/30 shadow-md shadow-cinema-green/10'
                 : 'text-slate-400 hover:text-white'
@@ -209,7 +209,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
             <button
               key={term}
               onClick={() => { setQuery(term); soundFx.playPop(); }}
-              className="text-[11px] font-semibold px-3 py-1 rounded-full bg-theater-900/80 border border-white/10 text-slate-300 hover:border-cinema-red/40 hover:text-white hover:bg-theater-800 transition-all active:scale-95 shadow-sm"
+              className="text-[11px] font-semibold px-3 py-1 rounded-full bg-theater-900/80 border border-white/10 text-slate-300 hover:border-cinema-red/40 hover:text-white hover:bg-theater-800 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] shadow-sm"
             >
               {term}
             </button>
@@ -235,7 +235,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                     <div
                       key={movie.id}
                       onClick={() => onOpenReview?.(movie)}
-                      className="group relative rounded-2xl overflow-hidden bg-theater-900/90 border border-white/10 hover:border-cinema-red/50 hover:bg-theater-850 transition-all cursor-pointer flex flex-col p-3 shadow-lg"
+                      className="group relative rounded-2xl overflow-hidden bg-theater-900/90 border border-white/10 hover:border-cinema-red/50 hover:bg-theater-850 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 cursor-pointer flex flex-col p-3 shadow-lg"
                     >
                       <div className="flex gap-3">
                         {/* Poster */}
@@ -269,7 +269,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                               {/* Favorite button */}
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleToggleFav(movie); }}
-                                className={`p-1.5 rounded-full border transition-all shrink-0 ${
+                                className={`p-1.5 rounded-full border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shrink-0 ${
                                   isFav
                                     ? 'bg-cinema-red text-white border-cinema-red shadow-sm'
                                     : 'bg-theater-950/80 border-white/15 text-slate-400 hover:text-cinema-red hover:border-cinema-red/50'
@@ -302,7 +302,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                                 e.stopPropagation();
                                 onOpenReview?.(movie);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cinema-red/15 hover:bg-cinema-red/25 border border-cinema-red/30 text-cinema-red text-[10px] font-bold transition-all"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cinema-red/15 hover:bg-cinema-red/25 border border-cinema-red/30 text-cinema-red text-[10px] font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                             >
                               <MessageSquare className="w-3 h-3" />
                               Rezension
@@ -330,14 +330,14 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                   return (
                     <div
                       key={user.username}
-                      className={`flex items-center gap-4 p-3.5 rounded-2xl border transition-all ${
+                      className={`flex items-center gap-4 p-3.5 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                         isChef
                           ? 'bg-theater-900/80 border-cinema-gold/30 shadow-sm shadow-cinema-gold/10'
                           : 'bg-theater-900/60 border-white/8 hover:border-cinema-green/30'
                       }`}
                     >
                       {/* Avatar */}
-                      <div className={`w-11 h-11 rounded-full flex items-center justify-center text-lg font-black shrink-0 shadow-md ${
+                      <div className={`w-11 h-11 rounded-full flex items-center justify-center text-lg font-semibold shrink-0 shadow-md ${
                         isChef
                           ? 'bg-gradient-to-br from-cinema-gold to-amber-600 text-theater-950'
                           : 'bg-gradient-to-br from-cinema-green/30 to-cinema-green/10 text-cinema-green border border-cinema-green/30'
@@ -368,7 +368,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                       {/* Follow button */}
                       <button
                         onClick={() => handleToggleFollow(user)}
-                        className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 ${
+                        className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] ${
                           following
                             ? 'bg-cinema-green/10 border-cinema-green/30 text-cinema-green hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-400'
                             : 'bg-theater-800 border-white/10 text-slate-200 hover:border-cinema-green/40 hover:text-cinema-green'

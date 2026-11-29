@@ -349,7 +349,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                                 key={opt.id}
                                 type="button"
                                 onClick={() => toggleTag(opt.id)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-all active:scale-95 flex items-center gap-1 ${
+                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
                                   active
                                     ? 'bg-amber-400/20 border-amber-400 text-amber-300 shadow-sm'
                                     : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
@@ -376,7 +376,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                                 key={opt.id}
                                 type="button"
                                 onClick={() => toggleTag(opt.id)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-all active:scale-95 flex items-center gap-1 ${
+                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
                                   active
                                     ? 'bg-cyan-400/20 border-cyan-400 text-cyan-300 shadow-sm'
                                     : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
@@ -403,7 +403,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                                 key={opt.id}
                                 type="button"
                                 onClick={() => toggleTag(opt.id)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-all active:scale-95 flex items-center gap-1 ${
+                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
                                   active
                                     ? 'bg-purple-400/20 border-purple-400 text-purple-300 shadow-sm'
                                     : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
@@ -430,7 +430,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                                 key={opt.id}
                                 type="button"
                                 onClick={() => toggleTag(opt.id)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-all active:scale-95 flex items-center gap-1 ${
+                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
                                   active
                                     ? 'bg-emerald-400/20 border-emerald-400 text-emerald-300 shadow-sm'
                                     : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
@@ -458,7 +458,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                                   key={opt.id}
                                   type="button"
                                   onClick={() => toggleTag(opt.id)}
-                                  className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border transition-all active:scale-95 flex items-center gap-1 ${
+                                  className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
                                     active
                                       ? 'bg-pink-400/20 border-pink-400 text-pink-300 shadow-sm'
                                       : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200'
@@ -484,7 +484,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                                   key={opt.id}
                                   type="button"
                                   onClick={() => toggleTag(opt.id)}
-                                  className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border transition-all active:scale-95 flex items-center gap-1 ${
+                                  className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
                                     active
                                       ? 'bg-indigo-400/20 border-indigo-400 text-indigo-300 shadow-sm'
                                       : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200'
@@ -516,9 +516,9 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                   <label className="flex items-center gap-2 cursor-pointer group">
                     <div
                       onClick={() => setHasSpoiler(p => !p)}
-                      className={`w-8 h-4 rounded-full transition-all relative ${hasSpoiler ? 'bg-amber-500' : 'bg-slate-700'}`}
+                      className={`w-8 h-4 rounded-full transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 relative ${hasSpoiler ? 'bg-amber-500' : 'bg-slate-700'}`}
                     >
-                      <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-white shadow transition-all ${hasSpoiler ? 'left-4' : 'left-0.5'}`} />
+                      <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-white shadow transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${hasSpoiler ? 'left-4' : 'left-0.5'}`} />
                     </div>
                     <span className="text-[10px] text-slate-400 group-hover:text-slate-300 flex items-center gap-1 font-medium">
                       <AlertTriangle className="w-3 h-3 text-amber-500" />
@@ -529,7 +529,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-cinema-red/20 disabled:opacity-50 transition-all active:scale-95"
+                    className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-cinema-red/20 disabled:opacity-50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97]"
                   >
                     <Send className="w-3.5 h-3.5" />
                     {submitting ? 'Wird analysiert & gespeichert...' : 'Rezension veröffentlichen'}
@@ -544,7 +544,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-theater-800 hover:bg-theater-750 text-xs font-semibold text-white border border-white/10 shadow-sm transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-theater-800 hover:bg-theater-750 text-xs font-semibold text-white border border-white/10 shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                   Jetzt anmelden / Konto erstellen
@@ -581,7 +581,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                   return (
                     <div
                       key={rev.id}
-                      className={`p-4 rounded-2xl border space-y-2.5 relative group transition-all ${
+                      className={`p-4 rounded-2xl border space-y-2.5 relative group transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                         chef ? 'chef-review-card' : 'bg-theater-950/60 border-white/10'
                       }`}
                     >
@@ -589,7 +589,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                       {chef && (
                         <div className="flex items-center gap-2 pb-2 border-b border-cinema-gold/20">
                           <Crown className="w-4 h-4 text-cinema-gold fill-cinema-gold" />
-                          <span className="text-[11px] font-black text-cinema-gold uppercase tracking-widest neon-text-gold">
+                          <span className="text-[11px] font-semibold text-cinema-gold uppercase tracking-widest neon-text-gold">
                             Chef's Pick
                           </span>
                           <span className="chef-badge ml-auto">
@@ -622,7 +622,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className={`text-sm font-black flex items-center gap-1 ${chef ? 'text-cinema-gold neon-text-gold' : 'text-amber-400'}`}>
+                          <span className={`text-sm font-semibold flex items-center gap-1 ${chef ? 'text-cinema-gold neon-text-gold' : 'text-amber-400'}`}>
                             <Star className={`w-3.5 h-3.5 ${chef ? 'fill-cinema-gold text-cinema-gold' : 'fill-amber-400 text-amber-400'}`} />
                             <span>{rev.rating}</span>
                             <span className="text-xs font-normal text-slate-300">/10</span>
@@ -644,7 +644,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                       {spoiler && !revealed ? (
                         <button
                           onClick={() => toggleSpoilerReveal(rev.id)}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-amber-500/8 border border-amber-500/20 text-amber-400 text-xs font-semibold hover:bg-amber-500/15 transition-all"
+                          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-amber-500/8 border border-amber-500/20 text-amber-400 text-xs font-semibold hover:bg-amber-500/15 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                         >
                           <EyeOff className="w-3.5 h-3.5" />
                           Spoiler verborgen — klicke zum Anzeigen
@@ -700,7 +700,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                         <div className="flex justify-end pt-1 border-t border-white/5">
                           <button
                             onClick={() => toggleHelpful(rev.id)}
-                            className={`flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition-all ${
+                            className={`flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                               rev._helpfulLocal
                                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'
                                 : 'text-slate-300 hover:text-slate-300 border border-transparent hover:border-white/10'

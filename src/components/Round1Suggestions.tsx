@@ -96,7 +96,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
             <Sparkles className="w-3.5 h-3.5" />
             <span>Runde 1 von 2</span>
           </div>
-          <h2 className="font-display font-black text-2xl sm:text-3xl text-white">
+          <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
             Filme vorschlagen
           </h2>
           <p className="text-sm text-slate-400 mt-1 max-w-lg">
@@ -110,7 +110,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
           <button
             onClick={() => { soundFx.playPop(); setIsSearchOpen(true); }}
             disabled={!canAddMore}
-            className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xl active:scale-95 ${
+            className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] ${
               canAddMore
                 ? 'bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white shadow-cinema-red/30'
                 : 'bg-theater-800 text-slate-300 border border-white/5 cursor-not-allowed'
@@ -130,7 +130,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
           <button
             onClick={() => { soundFx.playPop(); setIsFavoritesOpen(true); }}
             disabled={!canAddMore}
-            className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xl active:scale-95 border ${
+            className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] border ${
               canAddMore
                 ? 'bg-theater-850 hover:bg-theater-800 text-cinema-red border-cinema-red/30 hover:border-cinema-red/60 shadow-cinema-red/10'
                 : 'bg-theater-900 text-slate-600 border-white/5 cursor-not-allowed'
@@ -145,7 +145,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
             <button
               onClick={() => { soundFx.playPop(); onStartVoting(); }}
               disabled={!canStartVoting}
-              className={`px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xl active:scale-95 ${
+              className={`px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] ${
                 canStartVoting
                   ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/30'
                   : 'bg-theater-900 text-slate-300 border border-white/5 cursor-not-allowed'
@@ -222,7 +222,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
                     {/* Favorite button on poster */}
                     <button
                       onClick={e => { e.stopPropagation(); handleToggleFavorite(movie); }}
-                      className={`absolute bottom-3 right-3 p-1.5 rounded-full backdrop-blur-md border transition-all z-10 ${
+                      className={`absolute bottom-3 right-3 p-1.5 rounded-full backdrop-blur-md border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 z-10 ${
                         isFav
                           ? 'bg-cinema-red/90 border-cinema-red text-white'
                           : 'bg-theater-950/70 border-white/20 text-slate-400 hover:text-cinema-red hover:border-cinema-red/50 opacity-0 group-hover:opacity-100'

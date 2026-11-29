@@ -163,7 +163,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
               placeholder="Film oder Serie suchen..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full bg-theater-950 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cinema-red transition-all"
+              className="w-full bg-theater-950 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cinema-red transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
             />
             {query ? (
               <button
@@ -185,7 +185,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                 soundFx.playPop();
                 setShowAdvancedFilters(prev => !prev);
               }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-all border ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border ${
                 showAdvancedFilters || activeFiltersCount > 0
                   ? 'bg-theater-800 border-cinema-red/40 text-cinema-red'
                   : 'bg-theater-900 border-white/10 text-slate-300 hover:text-white hover:bg-theater-850'
@@ -206,7 +206,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                       soundFx.playPop();
                       setSelectedGenre(genre);
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all border ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border ${
                       isSelected
                         ? 'bg-cinema-red text-white border-cinema-red shadow-sm shadow-cinema-red/20'
                         : 'bg-theater-900/90 text-slate-400 border-white/5 hover:text-slate-200 hover:bg-theater-850'
@@ -237,7 +237,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                           soundFx.playPop();
                           setSelectedGenre(genre);
                         }}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all border ${
+                        className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border ${
                           isSelected
                             ? 'bg-cinema-red text-white border-cinema-red shadow-sm'
                             : 'bg-theater-900 text-slate-400 border-white/5 hover:text-slate-200 hover:bg-theater-850'
@@ -262,7 +262,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                         soundFx.playPop();
                         setSoundtrackOnly(false);
                       }}
-                      className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-all text-center ${
+                      className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center ${
                         !soundtrackOnly
                           ? 'bg-theater-800 text-white border-white/20'
                           : 'bg-theater-900 text-slate-400 border-white/5 hover:text-white hover:bg-theater-850'
@@ -275,9 +275,9 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                         soundFx.playPop();
                         setSoundtrackOnly(true);
                       }}
-                      className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-all text-center flex items-center justify-center gap-1 ${
+                      className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center flex items-center justify-center gap-1 ${
                         soundtrackOnly
-                          ? 'bg-purple-600 text-white border-purple-400 font-black shadow-sm shadow-purple-500/30'
+                          ? 'bg-purple-600 text-white border-purple-400 font-semibold shadow-sm shadow-purple-500/30'
                           : 'bg-theater-900 text-slate-400 border-white/5 hover:text-white hover:bg-theater-850'
                       }`}
                     >
@@ -305,9 +305,9 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                           soundFx.playPop();
                           setMinRating(item.val);
                         }}
-                        className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-all text-center ${
+                        className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center ${
                           minRating === item.val
-                            ? 'bg-cinema-gold text-theater-950 border-cinema-gold font-black'
+                            ? 'bg-cinema-gold text-theater-950 border-cinema-gold font-semibold'
                             : 'bg-theater-900 text-slate-400 border-white/5 hover:text-white hover:bg-theater-850'
                         }`}
                       >
@@ -335,9 +335,9 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                           soundFx.playPop();
                           setRuntimeFilter(item.val as RuntimeFilter);
                         }}
-                        className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-all text-center ${
+                        className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center ${
                           runtimeFilter === item.val
-                            ? 'bg-cinema-neon text-theater-950 border-cinema-neon font-black'
+                            ? 'bg-cinema-neon text-theater-950 border-cinema-neon font-semibold'
                             : 'bg-theater-900 text-slate-400 border-white/5 hover:text-white hover:bg-theater-850'
                         }`}
                       >
@@ -421,7 +421,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
             return (
               <div
                 key={movie.id}
-                className={`flex gap-3.5 p-3 rounded-2xl border transition-all ${
+                className={`flex gap-3.5 p-3 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                   isAdded
                     ? 'bg-theater-900/40 border-white/5 opacity-60'
                     : 'bg-theater-900/70 border-white/10 hover:border-cinema-red/40 hover:bg-theater-850/80 shadow-md'
@@ -534,10 +534,10 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                         soundFx.playPop();
                         onSelectMovie(movie);
                       }}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                         isAdded
                           ? 'bg-slate-800 text-slate-300 cursor-not-allowed'
-                          : 'bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white shadow-md shadow-cinema-red/20 active:scale-95'
+                          : 'bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white shadow-md shadow-cinema-red/20 active:scale-[0.97]'
                       }`}
                     >
                       {isAdded ? (

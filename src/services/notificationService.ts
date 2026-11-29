@@ -65,15 +65,15 @@ class NotificationService {
     const codeStr = roomCode ? `[Raum ${roomCode}] ` : '';
 
     if (phase === 'ROUND_1_SUGGEST') {
-      this.send(`${codeStr}Runde 1 gestartet!`, {
+      this.send(`${codeStr}Runde 1 gestartet`, {
         body: 'Schlage jetzt deine Wunschfilme vor, bevor das Voting beginnt!',
       });
     } else if (phase === 'ROUND_2_VOTE') {
-      this.send(`${codeStr}Das Voting läuft!`, {
+      this.send(`${codeStr}Das Voting läuft`, {
         body: 'Gib jetzt deine Stimmen ab und wähle deinen Favoriten!',
       });
     } else if (phase === 'WINNER_SHOWDOWN') {
-      this.send(`${codeStr}Der Gewinner steht fest!`, {
+      this.send(`${codeStr}Der Gewinner steht fest`, {
         body: 'Schau dir das Ergebnis an und finde heraus, welcher Film gewonnen hat!',
       });
     }

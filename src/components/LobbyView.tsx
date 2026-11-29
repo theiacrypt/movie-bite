@@ -43,7 +43,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
     const granted = await notificationService.requestPermission();
     setNotifGranted(granted);
     if (granted) {
-      notificationService.send('Movie-Bite Benachrichtigungen aktiv!', {
+      notificationService.send('Movie-Bite Benachrichtigungen aktiv', {
         body: 'Du wirst informiert, sobald die nächste Runde startet.'
       });
     }
@@ -68,7 +68,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
               <span>Warteraum</span>
             </div>
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-white">
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
               Bereit für den Filmabend?
             </h2>
             <p className="text-sm text-slate-400 mt-1 max-w-md">
@@ -80,7 +80,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button
               onClick={onOpenShare}
-              className="px-4 py-3 rounded-2xl bg-theater-900/80 hover:bg-theater-850 border border-white/10 hover:border-cinema-red/40 text-xs font-semibold text-slate-200 flex items-center justify-center gap-2.5 transition-all shadow-md active:scale-95"
+              className="px-4 py-3 rounded-2xl bg-theater-900/80 hover:bg-theater-850 border border-white/10 hover:border-cinema-red/40 text-xs font-semibold text-slate-200 flex items-center justify-center gap-2.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-md active:scale-[0.97]"
             >
               <Share2 className="w-4 h-4 text-cinema-red" />
               <span>Einladungslink & QR</span>
@@ -93,7 +93,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                   onStartRound1();
                 }}
                 disabled={!canStart}
-                className="px-6 py-3 rounded-2xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-cinema-red/30 active:scale-95 transition-all disabled:opacity-50"
+                className="px-6 py-3 rounded-2xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-cinema-red/30 active:scale-[0.97] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 disabled:opacity-50"
               >
                 <Play className="w-4 h-4 fill-white" />
                 <span>Runde 1 starten</span>
@@ -104,7 +104,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                   soundFx.playPop();
                   onToggleReady();
                 }}
-                className={`px-6 py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg active:scale-95 ${
+                className={`px-6 py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] ${
                   me?.isReady
                     ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/30'
                     : 'bg-theater-850 hover:bg-theater-800 text-slate-300 border border-white/10'
@@ -123,7 +123,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                     onLeaveRoom();
                   }
                 }}
-                className="px-4 py-3 rounded-2xl bg-red-950/30 hover:bg-red-900/50 border border-red-500/20 hover:border-red-500/40 text-xs font-semibold text-red-300 flex items-center justify-center gap-2 transition-all shadow-md active:scale-95"
+                className="px-4 py-3 rounded-2xl bg-red-950/30 hover:bg-red-900/50 border border-red-500/20 hover:border-red-500/40 text-xs font-semibold text-red-300 flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-md active:scale-[0.97]"
                 title="Raum verlassen"
               >
                 <LogOut className="w-4 h-4" />
@@ -153,7 +153,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
           </div>
           <button
             onClick={handleEnableNotifications}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-theater-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all shrink-0 active:scale-95"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-theater-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shrink-0 active:scale-[0.97]"
           >
             <BellRing className="w-4 h-4" />
             <span>Benachrichtigung erlauben</span>
@@ -190,7 +190,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                   <button
                     key={opt.val}
                     onClick={() => handleSetMaxSuggestions(opt.val)}
-                    className={`py-1.5 rounded-lg text-xs font-bold transition-all text-center ${
+                    className={`py-1.5 rounded-lg text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center ${
                       maxLimit === opt.val
                         ? 'bg-gradient-to-r from-cinema-red to-red-600 text-white shadow-md'
                         : 'text-slate-400 hover:text-white bg-theater-950/40 hover:bg-theater-850'
@@ -211,7 +211,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                 </div>
                 <button
                   onClick={onOpenAuth}
-                  className="px-3 py-1.5 rounded-lg bg-cinema-red/20 text-red-300 hover:bg-cinema-red hover:text-white border border-cinema-red/30 text-xs font-bold flex items-center gap-1 transition-all shrink-0"
+                  className="px-3 py-1.5 rounded-lg bg-cinema-red/20 text-red-300 hover:bg-cinema-red hover:text-white border border-cinema-red/30 text-xs font-bold flex items-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shrink-0"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span>Anmelden</span>
@@ -242,7 +242,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
             return (
               <div
                 key={player.id}
-                className={`p-4 rounded-2xl border flex items-center justify-between transition-all ${
+                className={`p-4 rounded-2xl border flex items-center justify-between transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                   isMe
                     ? 'bg-theater-850/80 border-cinema-red/40 shadow-md shadow-cinema-red/10'
                     : 'bg-theater-900/60 border-white/5'

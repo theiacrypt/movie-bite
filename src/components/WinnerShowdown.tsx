@@ -79,7 +79,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
               alt={winner.movie.title}
               className="w-full h-72 sm:h-80 object-cover"
             />
-            <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-cinema-gold text-theater-950 px-3 py-1 rounded-xl text-xs font-black shadow-lg">
+            <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-cinema-gold text-theater-950 px-3 py-1 rounded-xl text-xs font-semibold shadow-lg">
               <Trophy className="w-3.5 h-3.5 fill-theater-950" />
               <span>GEWINNER</span>
             </div>
@@ -92,7 +92,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Filmabend-Wahl entschieden</span>
               </div>
-              <h2 className="font-display font-black text-3xl sm:text-4xl text-white tracking-tight">
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-white tracking-tight">
                 {winner.movie.title}
               </h2>
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-2">
@@ -122,13 +122,13 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
 
             {/* Score Breakdown Pills */}
             <div className="p-4 rounded-2xl bg-theater-950/60 border border-white/5 space-y-2">
-              <div className="flex items-center justify-between text-xs text-slate-400 font-semibold">
+              <div className="flex items-baseline justify-between text-xs text-slate-400 font-semibold">
                 <span>Ergebnis-Punkte</span>
-                <span className="text-base font-black font-mono text-cinema-gold">
+                <span className="text-base font-semibold font-mono tabular-nums text-cinema-gold">
                   {winner.netScore > 0 ? `+${winner.netScore}` : winner.netScore} Punkte
                 </span>
               </div>
-              <div className="grid grid-cols-4 gap-2 text-center">
+              <div className="grid grid-cols-4 gap-2 text-center tabular-nums">
                 <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                   <div className="flex items-center justify-center gap-1 text-emerald-400 text-xs font-bold">
                     <Heart className="w-3.5 h-3.5 fill-emerald-400" />
@@ -170,7 +170,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                 {onOpenReview && (
                   <button
                     onClick={() => onOpenReview(winner.movie as unknown as Movie)}
-                    className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cinema-crimson to-amber-600 hover:from-red-700 hover:to-amber-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cinema-crimson/25 transition-all active:scale-95"
+                    className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cinema-crimson to-amber-600 hover:from-red-700 hover:to-amber-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cinema-crimson/25 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97]"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Rezension schreiben</span>
@@ -188,7 +188,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                     }
                     soundFx.playPop();
                   }}
-                  className={`py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 border transition-all active:scale-95 ${
+                  className={`py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] ${
                     winnerFaved || suppenstudiosAuth.isFavorite((winner.movie as any).id)
                       ? 'bg-cinema-red/20 border-cinema-red/40 text-cinema-red'
                       : 'bg-theater-850 border-white/15 text-slate-300 hover:border-cinema-red/30 hover:text-cinema-red'
@@ -205,7 +205,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                   href={trailerSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-cinema-red hover:bg-red-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cinema-red/20 transition-all"
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-cinema-red hover:bg-red-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cinema-red/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                 >
                   <Play className="w-4 h-4 fill-white" />
                   <span>Trailer</span>
@@ -215,7 +215,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                   href={justWatchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-cinema-gold/15 hover:bg-cinema-gold/25 text-cinema-gold font-bold text-xs flex items-center justify-center gap-2 border border-cinema-gold/30 transition-all"
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-cinema-gold/15 hover:bg-cinema-gold/25 text-cinema-gold font-bold text-xs flex items-center justify-center gap-2 border border-cinema-gold/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                 >
                   <Film className="w-4 h-4" />
                   <span>Wo streamen?</span>
@@ -239,10 +239,10 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
             {results.slice(1).map((item, idx) => (
               <div
                 key={item.movie.id}
-                className="p-4 rounded-2xl bg-theater-900/60 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/10 transition-all"
+                className="p-4 rounded-2xl bg-theater-900/60 border border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-white/10 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="w-8 h-8 rounded-xl bg-theater-800 text-slate-300 font-black text-sm flex items-center justify-center shrink-0 border border-white/10">
+                  <span className="w-8 h-8 rounded-xl bg-theater-800 text-slate-300 font-semibold text-sm flex items-center justify-center shrink-0 border border-white/10">
                     #{idx + 2}
                   </span>
                   <img
@@ -285,7 +285,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                     </span>
                   </div>
 
-                  <span className="font-mono font-black text-sm text-slate-200 bg-theater-800 px-3 py-1 rounded-xl border border-white/5">
+                  <span className="font-mono font-semibold text-sm text-slate-200 bg-theater-800 px-3 py-1 rounded-xl border border-white/5">
                     {item.netScore > 0 ? `+${item.netScore}` : item.netScore} Pkt
                   </span>
                 </div>
@@ -303,7 +303,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
               soundFx.playPop();
               onRestartGame();
             }}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-theater-850 hover:bg-theater-800 text-white font-bold text-sm inline-flex items-center justify-center gap-2.5 border border-white/15 shadow-xl transition-all active:scale-95"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-theater-850 hover:bg-theater-800 text-white font-bold text-sm inline-flex items-center justify-center gap-2.5 border border-white/15 shadow-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97]"
           >
             <RotateCcw className="w-4 h-4 text-cinema-red" />
             <span>Neuen Durchgang starten</span>
@@ -318,7 +318,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                 onLeaveRoom();
               }
             }}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-red-950/30 hover:bg-red-900/50 text-red-300 hover:text-red-200 font-bold text-sm inline-flex items-center justify-center gap-2.5 border border-red-500/20 hover:border-red-500/40 shadow-xl transition-all active:scale-95"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-red-950/30 hover:bg-red-900/50 text-red-300 hover:text-red-200 font-bold text-sm inline-flex items-center justify-center gap-2.5 border border-red-500/20 hover:border-red-500/40 shadow-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97]"
           >
             <LogOut className="w-4 h-4" />
             <span>Raum verlassen</span>

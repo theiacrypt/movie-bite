@@ -135,7 +135,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
               <Heart className="w-4 h-4 text-white fill-white" />
             </div>
             <div>
-              <h2 className="font-display font-black text-base text-white">
+              <h2 className="font-display font-semibold text-base text-white">
                 {isPick ? 'Film aus Favoriten wählen' : 'Meine Favoriten'}
               </h2>
               <p className="text-[10px] text-slate-400">
@@ -158,7 +158,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
               <button
                 key={id}
                 onClick={() => setTab(id)}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 text-xs font-semibold transition-all border-b-2 ${
+                className={`flex-1 flex items-center justify-center gap-2 py-3 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border-b-2 ${
                   tab === id
                     ? 'border-cinema-red text-white'
                     : 'border-transparent text-slate-400 hover:text-white'
@@ -214,7 +214,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                   <p className="text-sm text-slate-400 font-medium">Melde dich an, um Favoriten zu speichern</p>
                   <button
                     onClick={onOpenAuth}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cinema-red/20 hover:bg-cinema-red/30 text-cinema-red font-semibold text-xs border border-cinema-red/30 transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cinema-red/20 hover:bg-cinema-red/30 text-cinema-red font-semibold text-xs border border-cinema-red/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     Anmelden / Registrieren
@@ -239,7 +239,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                     return (
                       <div
                         key={movie.id}
-                        className={`flex gap-3 p-3 rounded-2xl border transition-all group ${
+                        className={`flex gap-3 p-3 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group ${
                           alreadyAdded
                             ? 'bg-theater-850/50 border-white/5 opacity-60'
                             : 'bg-theater-850/80 border-white/8 hover:border-cinema-red/40 cursor-pointer'
@@ -363,7 +363,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                       <button
                         onClick={handleFollow}
                         disabled={followLoading || !followInput.trim()}
-                        className="shrink-0 p-2 rounded-xl bg-cinema-neon/15 hover:bg-cinema-neon/25 text-cinema-neon border border-cinema-neon/30 transition-all active:scale-95 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="shrink-0 p-2 rounded-xl bg-cinema-neon/15 hover:bg-cinema-neon/25 text-cinema-neon border border-cinema-neon/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
                         title="Nutzer prüfen & folgen"
                       >
                         {followLoading ? (
@@ -398,7 +398,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                       <div
                         key={f.username}
                         onClick={() => setSelectedFollowed(f.username)}
-                        className={`flex items-center gap-2 p-2 rounded-xl cursor-pointer transition-all group ${
+                        className={`flex items-center gap-2 p-2 rounded-xl cursor-pointer transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group ${
                           selectedFollowed === f.username
                             ? 'bg-cinema-neon/10 border border-cinema-neon/30'
                             : 'hover:bg-white/5 border border-transparent'
@@ -412,7 +412,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                         </span>
                         <button
                           onClick={e => { e.stopPropagation(); handleUnfollow(f.username); }}
-                          className="opacity-0 group-hover:opacity-100 p-0.5 text-slate-600 hover:text-red-400 transition-all"
+                          className="opacity-0 group-hover:opacity-100 p-0.5 text-slate-600 hover:text-red-400 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
                         >
                           <UserMinus className="w-3 h-3" />
                         </button>
@@ -440,7 +440,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                         Favoriten von <span className="text-white">{selectedFollowed}</span>
                       </p>
                       {followedFavs.map(movie => (
-                        <div key={movie.id} className="flex gap-2 p-2.5 rounded-xl bg-theater-850 border border-white/8 hover:border-cinema-red/30 transition-all cursor-pointer group">
+                        <div key={movie.id} className="flex gap-2 p-2.5 rounded-xl bg-theater-850 border border-white/8 hover:border-cinema-red/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 cursor-pointer group">
                           <div className="w-10 h-14 rounded-lg overflow-hidden shrink-0 bg-theater-800">
                             {movie.poster && (
                               <img src={movie.poster.startsWith('http') ? movie.poster : `https://image.tmdb.org/t/p/w92${movie.poster}`} alt={movie.title} className="w-full h-full object-cover" />

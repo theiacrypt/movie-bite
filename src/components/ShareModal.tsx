@@ -68,7 +68,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ roomCode, isOpen, onClos
           </div>
           <div className="mt-3 flex items-center gap-2">
             <span className="text-xs text-slate-400 uppercase tracking-widest font-mono font-semibold">Raumcode:</span>
-            <span className="font-mono text-lg font-black text-cinema-gold tracking-widest bg-theater-800 px-3 py-0.5 rounded border border-cinema-gold/30">
+            <span className="font-mono text-lg font-semibold text-cinema-gold tracking-widest bg-theater-800 px-3 py-0.5 rounded border border-cinema-gold/30">
               {roomCode}
             </span>
           </div>
@@ -85,10 +85,10 @@ export const ShareModal: React.FC<ShareModalProps> = ({ roomCode, isOpen, onClos
             />
             <button
               onClick={handleCopy}
-              className={`px-4 py-2.5 rounded-xl font-medium text-xs flex items-center gap-1.5 shrink-0 transition-all ${
+              className={`px-4 py-2.5 rounded-xl font-medium text-xs flex items-center gap-1.5 shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                 copied
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-cinema-red hover:bg-red-700 text-white shadow-lg shadow-cinema-red/20 active:scale-95'
+                  : 'bg-cinema-red hover:bg-red-700 text-white shadow-lg shadow-cinema-red/20 active:scale-[0.97]'
               }`}
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -98,7 +98,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ roomCode, isOpen, onClos
 
           <button
             onClick={handleWhatsApp}
-            className="w-full py-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#25D366] text-xs font-semibold flex items-center justify-center gap-2 transition-all active:scale-98"
+            className="w-full py-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#25D366] text-xs font-semibold flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-98"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Über WhatsApp teilen</span>

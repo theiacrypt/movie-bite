@@ -115,14 +115,14 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
             <Flame className="w-4 h-4 text-cinema-red" />
           </div>
           <div>
-            <h3 className="text-sm font-black text-white tracking-tight">Beliebte Rezensionen</h3>
+            <h3 className="text-sm font-semibold text-white tracking-tight">Beliebte Rezensionen</h3>
             <p className="text-[10px] text-slate-300">Täglich neu gemischt — Zufall entscheidet</p>
           </div>
         </div>
 
         <button
           onClick={handleShuffle}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-theater-800/80 hover:bg-theater-750 border border-white/8 hover:border-cinema-green/30 text-xs font-semibold text-slate-300 hover:text-cinema-green transition-all active:scale-95 group"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-theater-800/80 hover:bg-theater-750 border border-white/8 hover:border-cinema-green/30 text-xs font-semibold text-slate-300 hover:text-cinema-green transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] group"
         >
           <RefreshCw className={`w-3.5 h-3.5 transition-transform duration-500 ${spinning ? 'rotate-180' : 'group-hover:rotate-90'}`} />
           Neu mischen
@@ -143,7 +143,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
             <div
               key={`${review.id}-${shuffleCount}`}
               onClick={() => onOpenReview?.(review.movie_id, review.movie_title, review.movie_poster)}
-              className={`flex flex-col rounded-2xl border overflow-hidden transition-all group animate-fadeIn cursor-pointer
+              className={`flex flex-col rounded-2xl border overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group animate-fadeIn cursor-pointer
                 ${isChef
                   ? 'bg-theater-900/90 border-cinema-gold/30 hover:border-cinema-gold/60 shadow-sm shadow-cinema-gold/10'
                   : 'bg-theater-900/60 border-white/8 hover:border-cinema-red/30'
@@ -154,7 +154,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
               {isChef && (
                 <div className="flex items-center gap-1.5 px-3 py-1.5 bg-cinema-gold/8 border-b border-cinema-gold/15">
                   <Crown className="w-3 h-3 text-cinema-gold fill-cinema-gold" />
-                  <span className="text-[10px] font-black text-cinema-gold uppercase tracking-widest neon-text-gold">
+                  <span className="text-[10px] font-semibold text-cinema-gold uppercase tracking-widest neon-text-gold">
                     Chef's Pick
                   </span>
                   <Sparkles className="w-2.5 h-2.5 text-cinema-gold ml-auto" />
@@ -184,7 +184,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                   </p>
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <Star className={`w-3 h-3 ${ratingColor(review.rating)}`} />
-                    <span className={`text-xs font-black ${ratingColor(review.rating)}`}>
+                    <span className={`text-xs font-semibold ${ratingColor(review.rating)}`}>
                       {review.rating}
                     </span>
                     <span className="text-[10px] text-slate-300">/10</span>

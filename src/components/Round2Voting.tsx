@@ -96,7 +96,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
             <Sparkles className="w-3.5 h-3.5" />
             <span>Runde 2 von 2</span>
           </div>
-          <h2 className="font-display font-black text-2xl sm:text-3xl text-white">
+          <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
             Favoriten wählen & abstimmen
           </h2>
           <p className="text-sm text-slate-400 mt-1">
@@ -151,7 +151,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                   soundFx.playPop();
                   onForceShowdown();
                 }}
-                className="px-6 py-3 rounded-2xl bg-theater-800 hover:bg-theater-700 text-slate-300 hover:text-white border border-white/10 text-xs font-semibold transition-all shadow-md active:scale-95"
+                className="px-6 py-3 rounded-2xl bg-theater-800 hover:bg-theater-700 text-slate-300 hover:text-white border border-white/10 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-md active:scale-[0.97]"
               >
                 Voting jetzt beenden & Gewinner enthüllen (Host)
               </button>
@@ -174,7 +174,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
 
             <button
               onClick={() => setViewMode('card')}
-              className="px-3.5 py-2 rounded-xl bg-theater-900 hover:bg-theater-850 border border-white/10 text-xs font-semibold text-slate-300 flex items-center gap-1.5 self-start sm:self-auto transition-all"
+              className="px-3.5 py-2 rounded-xl bg-theater-900 hover:bg-theater-850 border border-white/10 text-xs font-semibold text-slate-300 flex items-center gap-1.5 self-start sm:self-auto transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Zur Kartenansicht</span>
@@ -256,7 +256,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVote('dislike', movie.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-all ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                         currentVote === 'dislike'
                           ? 'bg-red-600/30 border-red-500 text-red-300 shadow-md shadow-red-500/20'
                           : 'bg-theater-900 text-slate-400 hover:text-red-400 border-white/5'
@@ -271,7 +271,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVote('neutral', movie.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-all ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                         currentVote === 'neutral'
                           ? 'bg-slate-700/50 border-slate-400 text-white shadow-md'
                           : 'bg-theater-900 text-slate-400 hover:text-slate-200 border-white/5'
@@ -286,7 +286,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVote('like', movie.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-all ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                         currentVote === 'like'
                           ? 'bg-emerald-600/30 border-emerald-500 text-emerald-300 shadow-md shadow-emerald-500/20'
                           : 'bg-theater-900 text-slate-400 hover:text-emerald-400 border-white/5'
@@ -301,7 +301,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVote('superlike', movie.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-all ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
                         currentVote === 'superlike'
                           ? 'bg-cinema-gold/30 border-cinema-gold text-yellow-300 shadow-md shadow-cinema-gold/20'
                           : 'bg-theater-900 text-slate-400 hover:text-yellow-300 border-white/5'
@@ -321,13 +321,13 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-slate-400">
               {allVotedLocally
-                ? 'Alle Filme bewertet!'
+                ? 'Alle Filme bewertet'
                 : `Hinweis: Noch ${movies.length - Object.keys(votes).length} Filme unbewertet (zählen als Neutral).`}
             </p>
 
             <button
               onClick={handleFinalSubmit}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-600/30 active:scale-95 transition-all"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-600/30 active:scale-[0.97] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
             >
               <Send className="w-4 h-4" />
               <span>Stimmen endgültig abschicken</span>
@@ -340,7 +340,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
           {/* Progress bar */}
           <div className="w-full bg-theater-900 rounded-full h-2 overflow-hidden border border-white/5">
             <div
-              className="bg-gradient-to-r from-cinema-red to-cinema-gold h-full transition-all duration-300"
+              className="bg-gradient-to-r from-cinema-red to-cinema-gold h-full transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 duration-300"
               style={{ width: `${((currentIndex + (votes[currentMovie?.id] ? 1 : 0)) / totalMovies) * 100}%` }}
             />
           </div>
@@ -397,7 +397,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                       ))}
                     </div>
 
-                    <h3 className="font-display font-black text-2xl sm:text-3xl text-white tracking-tight leading-tight">
+                    <h3 className="font-display font-semibold text-2xl sm:text-3xl text-white tracking-tight leading-tight">
                       {currentMovie.title}
                     </h3>
 
@@ -448,7 +448,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVote('dislike')}
-                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-all shadow-lg active:scale-95 border ${
+                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] border ${
                         votes[currentMovie.id] === 'dislike'
                           ? 'bg-red-600/30 border-red-500 text-red-300 scale-105 shadow-red-500/30'
                           : 'bg-theater-900 hover:bg-theater-850 text-slate-400 hover:text-red-400 border-white/5'
@@ -463,7 +463,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVote('neutral')}
-                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-all shadow-lg active:scale-95 border ${
+                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] border ${
                         votes[currentMovie.id] === 'neutral'
                           ? 'bg-slate-700/50 border-slate-400 text-white scale-105 shadow-slate-500/30'
                           : 'bg-theater-900 hover:bg-theater-850 text-slate-400 hover:text-slate-200 border-white/5'
@@ -478,7 +478,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVote('like')}
-                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-all shadow-lg active:scale-95 border ${
+                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] border ${
                         votes[currentMovie.id] === 'like'
                           ? 'bg-emerald-600/30 border-emerald-500 text-emerald-300 scale-105 shadow-emerald-500/30'
                           : 'bg-theater-900 hover:bg-theater-850 text-slate-400 hover:text-emerald-400 border-white/5'
@@ -493,7 +493,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       type="button"
                       onClick={() => handleVote('superlike')}
-                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-all shadow-lg active:scale-95 border ${
+                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] border ${
                         votes[currentMovie.id] === 'superlike'
                           ? 'bg-cinema-gold/30 border-cinema-gold text-yellow-300 scale-105 shadow-cinema-gold/30'
                           : 'bg-theater-900 hover:bg-theater-850 text-slate-400 hover:text-yellow-300 border-white/5'
@@ -517,7 +517,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
 
                     <button
                       onClick={() => setViewMode('summary')}
-                      className="px-4 py-2 rounded-xl bg-theater-850 hover:bg-theater-800 text-slate-200 border border-white/10 text-xs font-semibold flex items-center gap-1.5 transition-all shadow"
+                      className="px-4 py-2 rounded-xl bg-theater-850 hover:bg-theater-800 text-slate-200 border border-white/10 text-xs font-semibold flex items-center gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow"
                     >
                       <ListFilter className="w-3.5 h-3.5 text-cinema-red" />
                       <span>Tabelle / Übersicht</span>
