@@ -315,7 +315,7 @@ class CloudflareWorkerSocket implements UnifiedSocket {
       const code = (data?.code || generateRoomCode()).toUpperCase().trim();
       const payloadData = { ...data, code, playerId: this.id };
       const payload = JSON.stringify({ event, data: payloadData, callbackId });
-      console.log(`🆕 [Socket.emit] create_room -> Ziel-Code: ${code}`);
+      console.log(`[Socket.emit] create_room -> Ziel-Code: ${code}`);
       this.reconnectToRoom(code, payload);
       return this;
     }

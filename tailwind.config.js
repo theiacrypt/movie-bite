@@ -25,7 +25,8 @@ export default {
           'green-dark': '#003B18',
           gold: '#f5c518',
           'gold-dark': '#e5a100',
-          purple: '#8b5cf6',
+          crimson: '#9C1018',
+          amber: '#d97706',
           neon: '#00FF41',      // Matrix Grün (ersetzt Cyan)
           emerald: '#10b981',
         }
