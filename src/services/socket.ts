@@ -127,7 +127,7 @@ class CloudflareWorkerSocket implements UnifiedSocket {
     while (this.queuedPayloads.length > 0) {
       const payload = this.queuedPayloads.shift();
       if (payload) {
-        console.log('📤 [Socket] Sende aufgeschobenes Payload:', payload);
+        console.log('[Socket] Sende aufgeschobenes Payload:', payload);
         this.ws.send(payload);
       }
     }
@@ -152,11 +152,11 @@ class CloudflareWorkerSocket implements UnifiedSocket {
 
     try {
       const fullUrl = `${this.url}?playerId=${encodeURIComponent(this.id)}${this.roomCode ? `&code=${encodeURIComponent(this.roomCode)}` : ''}&app=movie-bite`;
-      console.log(`🔌 [Socket] Öffne WebSocket-Verbindung zu: ${fullUrl}`);
+      console.log(`[Socket] Öffne WebSocket-Verbindung zu: ${fullUrl}`);
       this.ws = new WebSocket(fullUrl);
 
       this.ws.onopen = () => {
-        console.log(`✅ [Socket] WebSocket erfolgreich verbunden! PlayerID: ${this.id}, RoomCode: ${this.roomCode || '(keiner)'}`);
+        console.log(`[Socket] WebSocket erfolgreich verbunden! PlayerID: ${this.id}, RoomCode: ${this.roomCode || '(keiner)'}`);
         this.connected = true;
         this.startHeartbeat();
         this.emitLocal('connect');
@@ -168,14 +168,14 @@ class CloudflareWorkerSocket implements UnifiedSocket {
           const payload = JSON.parse(event.data);
           if (payload.event === 'pong') return;
 
-          console.log(`📥 [Socket] Nachricht empfangen: [${payload.event}]`, payload.data);
+          console.log(`[Socket] Nachricht empfangen: [${payload.event}]`, payload.data);
 
           if (payload.event && payload.event.startsWith('callback_')) {
             const cbId = payload.event.replace('callback_', '');
             const cb = this.pendingCallbacks.get(cbId);
             if (cb) {
               this.pendingCallbacks.delete(cbId);
-              console.log(`🎯 [Socket] Callback aufgelöst für ID ${cbId}:`, payload.data);
+              console.log(`[Socket] Callback aufgelöst für ID ${cbId}:`, payload.data);
               cb(payload.data);
             }
             return;
@@ -185,28 +185,28 @@ class CloudflareWorkerSocket implements UnifiedSocket {
             this.emitLocal(payload.event, payload.data);
           }
         } catch (e) {
-          console.error('❌ [Socket] Fehler beim Parsen der Worker-Nachricht:', e);
+          console.error('[Socket] Fehler beim Parsen der Worker-Nachricht:', e);
         }
       };
 
       this.ws.onclose = (ev) => {
-        console.warn(`⚠️ [Socket] WebSocket getrennt (Code: ${ev.code}, Reason: ${ev.reason || 'keine'})`);
+        console.warn(`[Socket] WebSocket getrennt (Code: ${ev.code}, Reason: ${ev.reason || 'keine'})`);
         this.handleDisconnect();
       };
 
       this.ws.onerror = (err) => {
-        console.error('❌ [Socket] WebSocket Fehler:', err);
+        console.error('[Socket] WebSocket Fehler:', err);
         this.emitLocal('connect_error', err);
       };
     } catch (err) {
-      console.error('❌ [Socket] Fehler beim Erstellen des WebSockets:', err);
+      console.error('[Socket] Fehler beim Erstellen des WebSockets:', err);
       this.emitLocal('connect_error', err);
       this.scheduleReconnect();
     }
   }
 
   private reconnectToRoom(code: string, payloadToSend?: string) {
-    console.log(`🔄 [Socket] Wechsle zu Raum [${code}] (Verbindung wird neu aufgebaut)...`);
+    console.log(`[Socket] Wechsle zu Raum [${code}] (Verbindung wird neu aufgebaut)...`);
     this.roomCode = code;
     this.stopHeartbeat();
     if (this.reconnectTimer) {
@@ -236,7 +236,7 @@ class CloudflareWorkerSocket implements UnifiedSocket {
 
   private scheduleReconnect() {
     if (this.reconnectTimer) return;
-    console.log('⏱️ [Socket] Reconnect geplant in 2.5s...');
+    console.log('[Socket] Reconnect geplant in 2.5s...');
     this.reconnectTimer = setTimeout(() => {
       this.reconnectTimer = null;
       this.openWebSocket();
@@ -309,7 +309,7 @@ class CloudflareWorkerSocket implements UnifiedSocket {
       this.pendingCallbacks.set(callbackId, callback);
     }
 
-    console.log(`📤 [Socket.emit] Sende Event [${event}]:`, { data, callbackId });
+    console.log(`[Socket.emit] Sende Event [${event}]:`, { data, callbackId });
 
     if (event === 'create_room') {
       const code = (data?.code || generateRoomCode()).toUpperCase().trim();
@@ -324,7 +324,7 @@ class CloudflareWorkerSocket implements UnifiedSocket {
       const code = (data?.code || '').toUpperCase().trim();
       const payloadData = { ...data, code, playerId: this.id };
       const payload = JSON.stringify({ event, data: payloadData, callbackId });
-      console.log(`🚪 [Socket.emit] join_room -> Ziel-Code: ${code}, Aktueller roomCode: ${this.roomCode}`);
+      console.log(`[Socket.emit] join_room -> Ziel-Code: ${code}, Aktueller roomCode: ${this.roomCode}`);
       if (code && this.roomCode !== code) {
         this.reconnectToRoom(code, payload);
       } else if (this.connected && this.ws?.readyState === WebSocket.OPEN) {
@@ -393,11 +393,11 @@ export function getSocket(): UnifiedSocket {
       });
 
       socket.on('connect', () => {
-        console.log('⚡ Socket.IO erfolgreich verbunden! ID:', socket.id);
+        console.log('Socket.IO erfolgreich verbunden! ID:', socket.id);
       });
 
       socket.on('connect_error', (err) => {
-        console.warn('⚠️ Socket Verbindungsfehler:', err.message);
+        console.warn('Socket Verbindungsfehler:', err.message);
       });
 
       socketInstance = socket as unknown as UnifiedSocket;

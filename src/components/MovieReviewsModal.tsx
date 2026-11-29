@@ -242,7 +242,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
               </div>
             ) : (
               <div className="w-10 h-14 bg-theater-800 rounded-lg flex items-center justify-center">
-                <Film className="w-5 h-5 text-slate-500" />
+                <Film className="w-5 h-5 text-slate-300" />
               </div>
             )}
             <div>
@@ -557,7 +557,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
           <div className="space-y-3">
             <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
               Alle Rezensionen
-              <span className="font-mono text-slate-500">({reviews.length})</span>
+              <span className="font-mono text-slate-300">({reviews.length})</span>
             </h3>
 
             {loading ? (
@@ -565,7 +565,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                 {[1,2].map(i => <div key={i} className="h-20 rounded-xl shimmer" />)}
               </div>
             ) : reviews.length === 0 ? (
-              <div className="text-center py-8 text-slate-500 text-xs space-y-1">
+              <div className="text-center py-8 text-slate-300 text-xs space-y-1">
                 <MessageSquare className="w-8 h-8 mx-auto text-slate-700 mb-2" />
                 Noch keine Rezensionen. Sei der Erste!
               </div>
@@ -615,7 +615,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                                 {rev.username || 'Suppenstudios Nutzer'}
                               </span>
                             </div>
-                            <span className="text-[10px] text-slate-500">
+                            <span className="text-[10px] text-slate-300">
                               {formatReviewDate(rev.created_at)}
                             </span>
                           </div>
@@ -625,7 +625,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                           <span className={`text-sm font-black flex items-center gap-1 ${chef ? 'text-cinema-gold neon-text-gold' : 'text-amber-400'}`}>
                             <Star className={`w-3.5 h-3.5 ${chef ? 'fill-cinema-gold text-cinema-gold' : 'fill-amber-400 text-amber-400'}`} />
                             <span>{rev.rating}</span>
-                            <span className="text-xs font-normal text-slate-500">/10</span>
+                            <span className="text-xs font-normal text-slate-300">/10</span>
                           </span>
 
                           {isOwn && (
@@ -681,7 +681,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                           )}
 
                           {!revText && parsedTags.length === 0 && (
-                            <p className="text-[11px] text-slate-500 italic">Nur Sternebewertung</p>
+                            <p className="text-[11px] text-slate-300 italic">Nur Sternebewertung</p>
                           )}
 
                           {!revText && spoiler && revealed && (
@@ -703,7 +703,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                             className={`flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition-all ${
                               rev._helpfulLocal
                                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'
-                                : 'text-slate-500 hover:text-slate-300 border border-transparent hover:border-white/10'
+                                : 'text-slate-300 hover:text-slate-300 border border-transparent hover:border-white/10'
                             }`}
                           >
                             <ThumbsUp className={`w-3 h-3 ${rev._helpfulLocal ? 'fill-emerald-400' : ''}`} />

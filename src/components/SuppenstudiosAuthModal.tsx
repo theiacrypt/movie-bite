@@ -282,7 +282,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
 
         {/* Body Content */}
         <div className="p-6 overflow-y-auto space-y-4">
-          {/* --- 2FA Login Challenge --- */}
+          {/* 2FA Login Challenge */}
           {temp2FAToken ? (
             <form onSubmit={handle2FAValidate} className="space-y-4">
               <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center space-y-2">
@@ -324,7 +324,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
               </div>
             </form>
           ) : !user ? (
-            /* --- Login / Register Views --- */
+            /* Login / Register Views */
             tab === 'login' ? (
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>
@@ -367,7 +367,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
 
                 <div className="relative flex py-2 items-center">
                   <div className="flex-grow border-t border-white/10"></div>
-                  <span className="flex-shrink mx-3 text-[11px] text-slate-500 uppercase tracking-wider">Oder</span>
+                  <span className="flex-shrink mx-3 text-[11px] text-slate-300 uppercase tracking-wider">Oder</span>
                   <div className="flex-grow border-t border-white/10"></div>
                 </div>
 
@@ -395,7 +395,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                 </div>
               </form>
             ) : (
-              /* --- Registrieren --- */
+              /* Registrieren */
               <form onSubmit={handleRegister} className="space-y-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-300 mb-1">Benutzername *</label>
@@ -449,7 +449,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
               </form>
             )
           ) : tab === '2fa_setup' && totpSetupData ? (
-            /* --- 2FA Setup Flow --- */
+            /* 2FA Setup Flow */
             <form onSubmit={handleVerify2FASetup} className="space-y-4">
               <div className="text-center space-y-1">
                 <QrCode className="w-8 h-8 text-amber-400 mx-auto" />
@@ -506,7 +506,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
               </div>
             </form>
           ) : tab === 'my_reviews' ? (
-            /* --- Eigene Rezensionen --- */
+            /* Eigene Rezensionen */
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
@@ -560,7 +560,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                             )}
                           </div>
                         )}
-                        <p className="text-[10px] text-slate-500">{formatReviewDate(rev.created_at, { day: '2-digit', month: '2-digit', year: 'numeric' })}</p>
+                        <p className="text-[10px] text-slate-300">{formatReviewDate(rev.created_at, { day: '2-digit', month: '2-digit', year: 'numeric' })}</p>
                       </div>
                     );
                   })}
@@ -568,7 +568,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
               )}
             </div>
           ) : (
-            /* --- Profil & Sicherheit --- */
+            /* Profil & Sicherheit */
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-theater-950 border border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-3">
@@ -598,8 +598,8 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                 title="Zentrales Konto auf account.suppenstudios.work verwalten"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-base font-bold shadow-sm">
-                    🍲
+                  <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shadow-sm">
+                    SS
                   </div>
                   <div className="text-left">
                     <div className="text-xs font-bold text-amber-300 group-hover:text-amber-200 flex items-center gap-1.5">
@@ -621,7 +621,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                 {/* Authenticator App */}
                 <div className="p-3.5 rounded-xl bg-theater-950/60 border border-white/10 flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <ShieldCheck className={`w-5 h-5 ${user?.totp_enabled ? 'text-emerald-400' : 'text-slate-500'}`} />
+                    <ShieldCheck className={`w-5 h-5 ${user?.totp_enabled ? 'text-emerald-400' : 'text-slate-300'}`} />
                     <div>
                       <div className="text-xs font-semibold text-white">Authenticator App (TOTP)</div>
                       <div className="text-[10px] text-slate-400">
@@ -648,7 +648,7 @@ export const SuppenstudiosAuthModal: React.FC<SuppenstudiosAuthModalProps> = ({ 
                 <div className="p-3.5 rounded-xl bg-theater-950/60 border border-white/10 space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <Fingerprint className={`w-5 h-5 ${user?.has_passkey ? 'text-emerald-400' : 'text-slate-500'}`} />
+                      <Fingerprint className={`w-5 h-5 ${user?.has_passkey ? 'text-emerald-400' : 'text-slate-300'}`} />
                       <div>
                         <div className="text-xs font-semibold text-white">Passkey (Biometrie / FIDO2)</div>
                         <div className="text-[10px] text-slate-400">

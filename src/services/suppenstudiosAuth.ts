@@ -205,7 +205,7 @@ class SuppenstudiosAuthService {
     return data;
   }
 
-  // --- Authentifizierung ---
+  // Authentifizierung
 
   public async register(username: string, password: string, email?: string) {
     const data = await this.request('/api/auth/register', {
@@ -235,7 +235,7 @@ class SuppenstudiosAuthService {
     return data;
   }
 
-  // --- Passkeys (WebAuthn) ---
+  // Passkeys (WebAuthn)
 
   public async registerPasskey(deviceName = 'Mein Passkey') {
     if (!this.isLoggedIn()) throw new Error('Bitte melde dich zuerst an.');
@@ -263,7 +263,7 @@ class SuppenstudiosAuthService {
     return data;
   }
 
-  // --- 2FA (TOTP) ---
+  // 2FA (TOTP)
 
   public async setup2FA() { return await this.request('/api/auth/2fa/setup', { method: 'POST' }); }
 
@@ -283,7 +283,7 @@ class SuppenstudiosAuthService {
     return res;
   }
 
-  // --- Profil & Session ---
+  // Profil & Session
 
   public async fetchProfile() {
     try {
@@ -328,7 +328,7 @@ class SuppenstudiosAuthService {
     this.notify();
   }
 
-  // --- Movie Reviews ---
+  // Movie Reviews
 
   public async getMovieReviews(movieId: string | number): Promise<ReviewsResponse> {
     return await this.request(`/api/reviews/movie/${movieId}`, { method: 'GET' });
@@ -386,7 +386,7 @@ class SuppenstudiosAuthService {
     }
   }
 
-  // --- Favoriten (localStorage, userId-spezifisch) ---
+  // Favoriten (localStorage, userId-spezifisch)
 
   public getFavorites(): FavoriteMovie[] {
     try {
@@ -432,7 +432,7 @@ class SuppenstudiosAuthService {
 
   private notifyFavorites() { this.favoriteListeners.forEach(l => l()); }
 
-  // --- Follower (localStorage) ---
+  // Follower (localStorage)
 
   public getFollowing(): FollowedUser[] {
     try {

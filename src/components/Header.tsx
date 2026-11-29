@@ -92,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({
               </h1>
               {getPhaseBadge()}
             </div>
-            <p className="text-[10px] text-slate-500 font-medium tracking-wide uppercase">movie-bite.suppenstudios.work</p>
+            <p className="text-[10px] text-slate-300 font-medium tracking-wide uppercase">movie-bite.suppenstudios.work</p>
           </div>
         </div>
 

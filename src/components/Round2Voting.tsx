@@ -6,6 +6,7 @@ import {
 import { RoomState, Movie, UserVote, VoteType } from '../types/game.js';
 import { MovieDetailModal } from './MovieDetailModal.js';
 import { soundFx } from '../services/soundEffects.js';
+import { AvatarBadge } from './AvatarPicker.js';
 
 interface Round2VotingProps {
   room: RoomState;
@@ -136,7 +137,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     : 'bg-theater-900 border-white/5 text-slate-400'
                 }`}
               >
-                <span>{p.avatar}</span>
+                <AvatarBadge avatar={p.avatar} className="w-3.5 h-3.5" />
                 <span>{p.name}</span>
                 {p.hasFinishedVoting && <CheckCircle2 className="w-3.5 h-3.5" />}
               </div>
@@ -218,7 +219,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                   className="p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-theater-850/50 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs font-mono font-bold text-slate-500 w-5">#{idx + 1}</span>
+                    <span className="text-xs font-mono font-bold text-slate-300 w-5">#{idx + 1}</span>
                     <img
                       src={movie.poster}
                       alt={movie.title}
@@ -320,7 +321,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-xs text-slate-400">
               {allVotedLocally
-                ? '✅ Alle Filme bewertet!'
+                ? 'Alle Filme bewertet!'
                 : `Hinweis: Noch ${movies.length - Object.keys(votes).length} Filme unbewertet (zählen als Neutral).`}
             </p>
 
@@ -406,7 +407,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
 
                     {currentMovie.suggestedBy && (
                       <p className="text-xs text-slate-400 mt-3 flex items-center gap-1.5">
-                        <span>{currentMovie.suggestedBy.avatar}</span>
+                        <AvatarBadge avatar={currentMovie.suggestedBy.avatar} className="w-3.5 h-3.5 text-slate-300" />
                         <span>Vorgeschlagen von <strong className="text-slate-200">{currentMovie.suggestedBy.name}</strong></span>
                       </p>
                     )}
@@ -455,7 +456,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     >
                       <ThumbsDown className="w-5 h-5 text-red-400" />
                       <span>Dislike</span>
-                      <span className="text-[10px] text-slate-500">(-1)</span>
+                      <span className="text-[10px] text-slate-300">(-1)</span>
                     </button>
 
                     {/* Neutral */}
@@ -470,7 +471,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     >
                       <MinusCircle className="w-5 h-5 text-slate-300" />
                       <span>Neutral</span>
-                      <span className="text-[10px] text-slate-500">(0)</span>
+                      <span className="text-[10px] text-slate-300">(0)</span>
                     </button>
 
                     {/* Like */}
@@ -485,7 +486,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     >
                       <Heart className="w-5 h-5 text-emerald-400 fill-emerald-400" />
                       <span>Like</span>
-                      <span className="text-[10px] text-slate-500">(+1)</span>
+                      <span className="text-[10px] text-slate-300">(+1)</span>
                     </button>
 
                     {/* Superlike */}
@@ -500,7 +501,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     >
                       <Star className="w-5 h-5 text-cinema-gold fill-cinema-gold" />
                       <span>Super</span>
-                      <span className="text-[10px] text-slate-500">(+2)</span>
+                      <span className="text-[10px] text-slate-300">(+2)</span>
                     </button>
                   </div>
 

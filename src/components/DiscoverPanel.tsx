@@ -204,7 +204,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
       {/* ─── Quick Searches (movie tab, no query) ───── */}
       {tab === 'movies' && !query && (
         <div className="flex items-center gap-2 flex-wrap px-1">
-          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Quick:</span>
+          <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">Quick:</span>
           {QUICK_SEARCHES.map(term => (
             <button
               key={term}
@@ -224,7 +224,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
           {/* MOVIE RESULTS */}
           {tab === 'movies' && (
             <div>
-              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-3 px-1">
+              <p className="text-[10px] text-slate-300 uppercase tracking-wider mb-3 px-1">
                 {movieResults.length} Ergebnisse für „{debouncedQuery}"
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -293,7 +293,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
 
                           {/* Action Button */}
                           <div className="pt-2 flex items-center justify-between border-t border-white/5 mt-1">
-                            <span className="text-[10px] text-slate-500 flex items-center gap-1">
+                            <span className="text-[10px] text-slate-300 flex items-center gap-1">
                               <BookOpen className="w-3 h-3" />
                               Details & Handlung
                             </span>
@@ -320,7 +320,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
           {/* USER RESULTS */}
           {tab === 'users' && (
             <div>
-              <p className="text-[10px] text-slate-500 uppercase tracking-wider mb-3 px-1">
+              <p className="text-[10px] text-slate-300 uppercase tracking-wider mb-3 px-1">
                 {userResults.length} Nutzer gefunden
               </p>
               <div className="space-y-2">
@@ -393,14 +393,14 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
         <div className="text-center py-8 space-y-2 animate-slideUp">
           {tab === 'movies'
             ? <><Clapperboard className="w-10 h-10 mx-auto text-slate-700 mb-2" /><p className="text-sm text-slate-400">Keine Filme für „{debouncedQuery}“ gefunden</p></>
-            : <><Users className="w-10 h-10 mx-auto text-slate-700 mb-2" /><p className="text-sm text-slate-400">Kein Suppenstudios-Nutzer namens „{debouncedQuery}“ gefunden</p><p className="text-xs text-slate-500">Es kann nur registrierten Accounts gefolgt werden.</p></>
+            : <><Users className="w-10 h-10 mx-auto text-slate-700 mb-2" /><p className="text-sm text-slate-400">Kein Suppenstudios-Nutzer namens „{debouncedQuery}“ gefunden</p><p className="text-xs text-slate-300">Es kann nur registrierten Accounts gefolgt werden.</p></>
           }
         </div>
       )}
 
       {/* ─── Empty / hero state (no query) ─────────── */}
       {!query && !hasResults && (
-        <div className="flex items-center justify-center gap-4 py-2 text-[11px] text-slate-500">
+        <div className="flex items-center justify-center gap-4 py-2 text-[11px] text-slate-300">
           <span className="flex items-center gap-1.5">
             <TrendingUp className="w-3.5 h-3.5 text-cinema-red" />
             Durchsuche Millionen Filme

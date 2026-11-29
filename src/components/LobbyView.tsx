@@ -4,6 +4,7 @@ import { RoomState, RoomSettings } from '../types/game.js';
 import { soundFx } from '../services/soundEffects.js';
 import { notificationService } from '../services/notificationService.js';
 import { suppenstudiosAuth } from '../services/suppenstudiosAuth.js';
+import { AvatarBadge } from './AvatarPicker.js';
 
 interface LobbyViewProps {
   room: RoomState;
@@ -42,7 +43,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
     const granted = await notificationService.requestPermission();
     setNotifGranted(granted);
     if (granted) {
-      notificationService.send('🍿 Movie-Bite Benachrichtigungen aktiv!', {
+      notificationService.send('Movie-Bite Benachrichtigungen aktiv!', {
         body: 'Du wirst informiert, sobald die nächste Runde startet.'
       });
     }
@@ -248,8 +249,8 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-12 h-12 rounded-2xl bg-theater-950 border border-white/10 flex items-center justify-center text-2xl shrink-0 shadow-inner">
-                    {player.avatar}
+                  <div className="w-12 h-12 rounded-2xl bg-theater-950 border border-white/10 flex items-center justify-center text-slate-200 shrink-0 shadow-inner">
+                    <AvatarBadge avatar={player.avatar} className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
@@ -279,7 +280,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                       <CheckCircle className="w-4 h-4" />
                     </span>
                   ) : (
-                    <span className="p-1.5 rounded-xl bg-slate-800 text-slate-500 flex items-center gap-1 text-xs" title="Wartet">
+                    <span className="p-1.5 rounded-xl bg-slate-800 text-slate-300 flex items-center gap-1 text-xs" title="Wartet">
                       <Clock className="w-4 h-4" />
                     </span>
                   )}

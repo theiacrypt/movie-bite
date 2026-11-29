@@ -88,7 +88,6 @@
 .glass-card:hover {
   border-color: rgba(229, 9, 20, 0.45);
   box-shadow: 0 12px 35px -10px rgba(229, 9, 20, 0.32), 0 0 0 1px rgba(229,9,20,0.1);
-  transform: translateY(-3px);
 }
 
 /* ─── Glow Effects ──────────────────────────────── */
@@ -131,7 +130,7 @@
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  background: linear-gradient(90deg, #9C1018, #00FF41, #8b5cf6, #9C1018);
+  background: linear-gradient(90deg, #9C1018, #F5C518, #D97706, #9C1018);
   background-size: 300% 100%;
   animation: borderFlow 4s linear infinite;
   z-index: -1;

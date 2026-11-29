@@ -47,7 +47,7 @@ export class RoomDurableObject {
 
     const playerId = url.searchParams.get('playerId') || `p_${Math.random().toString(36).substring(2, 9)}`;
     const playerName = url.searchParams.get('name') || '';
-    const avatar = url.searchParams.get('avatar') || '🍿';
+    const avatar = url.searchParams.get('avatar') || 'film';
 
     server.accept();
 
@@ -103,7 +103,7 @@ export class RoomDurableObject {
 
       case 'create_room': {
         const name = (data?.name || client.name || 'Host').trim();
-        const avatar = data?.avatar || client.avatar || '🍿';
+        const avatar = data?.avatar || client.avatar || 'film';
         client.name = name;
         client.avatar = avatar;
 
@@ -147,7 +147,7 @@ export class RoomDurableObject {
       case 'join_room': {
         const code = (data?.code || '').toUpperCase().trim();
         const name = (data?.name || client.name || 'Gast').trim();
-        const avatar = data?.avatar || client.avatar || '🎬';
+        const avatar = data?.avatar || client.avatar || 'clapper';
         const targetPlayerId = data?.playerId || client.playerId;
         client.playerId = targetPlayerId;
         client.name = name;

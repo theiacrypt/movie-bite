@@ -8,7 +8,7 @@ export class RoomManager {
     const host: Player = {
       id: hostPlayer.id,
       name: hostPlayer.name.trim() || 'Host',
-      avatar: hostPlayer.avatar || '🍿',
+      avatar: hostPlayer.avatar || 'film',
       isHost: true,
       isReady: true,
       hasFinishedVoting: false,
@@ -61,7 +61,7 @@ export class RoomManager {
     const newPlayer: Player = {
       id: player.id,
       name: player.name.trim() || `Gast ${room.players.length + 1}`,
-      avatar: player.avatar || '🎬',
+      avatar: player.avatar || 'clapper',
       isHost: isFirstPlayer,
       isReady: isFirstPlayer,
       hasFinishedVoting: false,

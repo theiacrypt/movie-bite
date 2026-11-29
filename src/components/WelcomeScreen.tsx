@@ -42,9 +42,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   });
   const [avatar, setAvatar] = useState(() => {
     if (typeof localStorage !== 'undefined') {
-      return localStorage.getItem('movie_bite_player_avatar') || '🍿';
+      return localStorage.getItem('movie_bite_player_avatar') || 'film';
     }
-    return '🍿';
+    return 'film';
   });
   const [maxSuggestions, setMaxSuggestions] = useState<number>(3);
   const [roomCode, setRoomCode] = useState(initialRoomCode);
@@ -317,14 +317,14 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     <Heart className="w-3.5 h-3.5 fill-cinema-red" />
                     {myFavCount}
                   </div>
-                  <p className="text-[10px] text-slate-500">Favoriten</p>
+                  <p className="text-[10px] text-slate-300">Favoriten</p>
                 </div>
                 <div className="p-2 rounded-xl bg-theater-800/60 border border-white/5">
                   <div className="flex items-center justify-center gap-1 text-cinema-purple font-black text-base">
                     <Users className="w-3.5 h-3.5" />
                     {suppenstudiosAuth.getFollowing().length}
                   </div>
-                  <p className="text-[10px] text-slate-500">Gefolgt</p>
+                  <p className="text-[10px] text-slate-300">Gefolgt</p>
                 </div>
               </div>
             </div>
@@ -342,7 +342,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   <p className="text-xs font-black text-cinema-gold uppercase tracking-wider neon-text-gold">
                     Chef empfiehlt
                   </p>
-                  <p className="text-[9px] text-slate-500">Die letzten Reviews von Chef</p>
+                  <p className="text-[9px] text-slate-300">Die letzten Reviews von Chef</p>
                 </div>
               </div>
 
@@ -428,7 +428,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-white">{label}</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">{desc}</p>
+                      <p className="text-[10px] text-slate-300 mt-0.5">{desc}</p>
                     </div>
                   </div>
                 ))}

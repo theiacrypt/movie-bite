@@ -6,6 +6,7 @@ import { MovieDetailModal } from './MovieDetailModal.js';
 import { FavoritesModal } from './FavoritesModal.js';
 import { soundFx } from '../services/soundEffects.js';
 import { suppenstudiosAuth, FavoriteMovie } from '../services/suppenstudiosAuth.js';
+import { AvatarBadge } from './AvatarPicker.js';
 
 interface Round1SuggestionsProps {
   room: RoomState;
@@ -112,7 +113,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
             className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xl active:scale-95 ${
               canAddMore
                 ? 'bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white shadow-cinema-red/30'
-                : 'bg-theater-800 text-slate-500 border border-white/5 cursor-not-allowed'
+                : 'bg-theater-800 text-slate-300 border border-white/5 cursor-not-allowed'
             }`}
           >
             <Plus className="w-4 h-4" />
@@ -147,7 +148,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
               className={`px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-xl active:scale-95 ${
                 canStartVoting
                   ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/30'
-                  : 'bg-theater-900 text-slate-500 border border-white/5 cursor-not-allowed'
+                  : 'bg-theater-900 text-slate-300 border border-white/5 cursor-not-allowed'
               }`}
             >
               <span>Runde 2: Voting starten</span>
@@ -177,7 +178,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
           <div className="glass-panel rounded-3xl p-12 text-center border border-white/5">
             <Film className="w-16 h-16 mx-auto text-slate-700 mb-3 animate-pulse" />
             <h4 className="font-display font-bold text-lg text-slate-300">Noch keine Filme vorgeschlagen</h4>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-sm mx-auto">
+            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-sm mx-auto">
               Klicke auf <strong className="text-white">"Film suchen"</strong> oder{' '}
               <strong className="text-cinema-red">"Aus Favoriten"</strong>, um den ersten Film hinzuzufügen!
             </p>
@@ -234,7 +235,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
                     {/* Proposer */}
                     {movie.suggestedBy && (
                       <div className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-theater-950/85 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 text-[11px] text-slate-200">
-                        <span>{movie.suggestedBy.avatar}</span>
+                        <AvatarBadge avatar={movie.suggestedBy.avatar} className="w-3.5 h-3.5 text-slate-200" />
                         <span className="font-medium truncate max-w-[100px]">{movie.suggestedBy.name}</span>
                       </div>
                     )}
@@ -282,7 +283,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
                       {canDelete && (
                         <button
                           onClick={() => { soundFx.playPop(); onRemoveMovie(movie.id); }}
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                          className="p-1.5 rounded-lg text-slate-300 hover:text-red-400 hover:bg-red-500/10 transition-colors"
                           title="Vorschlag entfernen"
                         >
                           <Trash2 className="w-4 h-4" />

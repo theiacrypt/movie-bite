@@ -116,7 +116,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
           </div>
           <div>
             <h3 className="text-sm font-black text-white tracking-tight">Beliebte Rezensionen</h3>
-            <p className="text-[10px] text-slate-500">Täglich neu gemischt — Zufall entscheidet</p>
+            <p className="text-[10px] text-slate-300">Täglich neu gemischt — Zufall entscheidet</p>
           </div>
         </div>
 
@@ -187,7 +187,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                     <span className={`text-xs font-black ${ratingColor(review.rating)}`}>
                       {review.rating}
                     </span>
-                    <span className="text-[10px] text-slate-500">/10</span>
+                    <span className="text-[10px] text-slate-300">/10</span>
                   </div>
                 </div>
 
@@ -245,7 +245,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                     </div>
                   )
                 ) : (
-                  <p className="text-[11px] text-slate-500 italic">Nur Sternebewertung</p>
+                  <p className="text-[11px] text-slate-300 italic">Nur Sternebewertung</p>
                 )}
               </div>
 

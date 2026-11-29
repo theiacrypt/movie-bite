@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Scale, X } from 'lucide-react';
 
 interface LegalModalProps {
   isOpen: boolean;
@@ -18,14 +19,15 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-slate-800 bg-slate-950/50">
           <div className="flex items-center gap-2">
-            <span className="text-xl">⚖️</span>
+            <Scale className="w-5 h-5 text-indigo-400" />
             <h2 className="text-lg font-bold text-white">Rechtliche Hinweise & Datenschutz</h2>
           </div>
           <button
             onClick={onClose}
+            aria-label="Schließen"
             className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition"
           >
-            ✕
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -89,12 +91,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
                 88213 Ravensburg
               </p>
 
-              <h3 className="text-base font-bold text-white pt-2">EU-Streitschlichtung</h3>
+              <h3 className="text-base font-bold text-white pt-2">Verbraucherstreitbeilegung</h3>
               <p className="text-slate-400">
-                Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{' '}
-                <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline">
-                  https://ec.europa.eu/consumers/odr
-                </a>.<br />
                 Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
               </p>
             </div>

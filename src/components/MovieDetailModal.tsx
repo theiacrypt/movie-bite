@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Star, Calendar, Clock, Film, ExternalLink, Play, MessageSquare, Sparkles } from 'lucide-react';
 import { Movie } from '../types/game.js';
 import { suppenstudiosAuth, ReviewsResponse } from '../services/suppenstudiosAuth.js';
+import { AvatarBadge } from './AvatarPicker.js';
 
 interface MovieDetailModalProps {
   movie: Movie | null;
@@ -125,7 +126,7 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({ movie, onClo
 
           {movie.suggestedBy && (
             <div className="flex items-center gap-2 p-3 rounded-xl bg-theater-900/60 border border-white/5 text-xs text-slate-300">
-              <span className="text-lg">{movie.suggestedBy.avatar}</span>
+              <AvatarBadge avatar={movie.suggestedBy.avatar} className="w-4 h-4 text-slate-300" />
               <span>Vorgeschlagen von <strong className="text-white">{movie.suggestedBy.name}</strong></span>
             </div>
           )}

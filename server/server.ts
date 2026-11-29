@@ -210,5 +210,5 @@ app.get('*', (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`🎬 Movie-Bite Server läuft auf http://localhost:${PORT}`);
+  console.log(` Movie-Bite Server läuft auf http://localhost:${PORT}`);
 });

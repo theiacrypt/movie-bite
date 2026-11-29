@@ -145,7 +145,7 @@ class TasteProfileService {
     this.listeners.forEach(l => l());
   }
 
-  // --- 1. Watched Movies History ---
+  // 1. Watched Movies History
 
   public getWatchedMovies(): WatchedMovieItem[] {
     try {
@@ -197,7 +197,7 @@ class TasteProfileService {
     }
   }
 
-  // --- 2. Track Read Reviews & Influence ---
+  // 2. Track Read Reviews & Influence
 
   public getReadReviewsHistory(): ReadReviewRecord[] {
     try {
@@ -228,7 +228,7 @@ class TasteProfileService {
     return list.filter(r => String(r.movieId) === String(movieId));
   }
 
-  // --- 3. Enriched Reviews with Detailed Categories ---
+  // 3. Enriched Reviews with Detailed Categories
 
   public getEnrichedReviews(): EnrichedReviewData[] {
     try {
@@ -314,7 +314,7 @@ class TasteProfileService {
       console.warn("Could not sync review to Suppenstudios API:", err);
     }
 
-    // 🏆 Trigger SideQuest Ecosystem Achievements
+    // Trigger SideQuest Ecosystem Achievements
     try {
       unlockSideQuestAchievement('couch_kritiker');
       if (params.rating <= 1 && (params.reviewText || '').length >= 60) {
@@ -335,7 +335,7 @@ class TasteProfileService {
     };
   }
 
-  // --- 4. Smart Taste Profile Calculation ---
+  // 4. Smart Taste Profile Calculation
 
   public getTasteProfile(): UserTasteProfile {
     const reviews = this.getEnrichedReviews();
@@ -444,7 +444,7 @@ class TasteProfileService {
     };
   }
 
-  // --- 5. Personalized Recommendation Matching Score ---
+  // 5. Personalized Recommendation Matching Score
 
   public calculateMovieMatch(movie: SearchMovieResult | Movie): { score: number; matchReasons: string[] } {
     const profile = this.getTasteProfile();

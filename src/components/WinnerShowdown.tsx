@@ -170,7 +170,7 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                 {onOpenReview && (
                   <button
                     onClick={() => onOpenReview(winner.movie as unknown as Movie)}
-                    className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cinema-purple to-violet-600 hover:from-purple-600 hover:to-violet-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cinema-purple/25 transition-all active:scale-95"
+                    className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cinema-crimson to-amber-600 hover:from-red-700 hover:to-amber-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cinema-crimson/25 transition-all active:scale-95"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Rezension schreiben</span>

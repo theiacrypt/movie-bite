@@ -399,7 +399,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
             <div className="py-12 text-center text-slate-400">
               <Film className="w-10 h-10 mx-auto text-slate-600 mb-2" />
               <p className="text-sm font-medium">Keine passenden Filme für diese Kriterien gefunden</p>
-              <p className="text-xs text-slate-500 mt-1">Versuche andere Filter oder einen kürzeren Suchbegriff</p>
+              <p className="text-xs text-slate-300 mt-1">Versuche andere Filter oder einen kürzeren Suchbegriff</p>
               {activeFiltersCount > 0 && (
                 <button
                   onClick={handleResetFilters}
@@ -536,7 +536,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                       }}
                       className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                         isAdded
-                          ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                          ? 'bg-slate-800 text-slate-300 cursor-not-allowed'
                           : 'bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white shadow-md shadow-cinema-red/20 active:scale-95'
                       }`}
                     >

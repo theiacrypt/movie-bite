@@ -177,7 +177,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
             {/* Controls */}
             <div className="px-4 py-3 flex flex-wrap items-center gap-2 border-b border-white/5 shrink-0">
               <div className="relative flex-1 min-w-[140px]">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-300" />
                 <input
                   type="text"
                   placeholder="Suche in Favoriten..."
@@ -219,7 +219,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                     <Sparkles className="w-3.5 h-3.5" />
                     Anmelden / Registrieren
                   </button>
-                  <p className="text-[10px] text-slate-500 mt-2">Gäste: Favoriten werden lokal gespeichert</p>
+                  <p className="text-[10px] text-slate-300 mt-2">Gäste: Favoriten werden lokal gespeichert</p>
                   {/* Show guest favorites anyway */}
                 </div>
               ) : visibleFavs.length === 0 ? (
@@ -228,7 +228,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                   <p className="text-sm text-slate-400">
                     {search ? 'Keine Ergebnisse' : 'Noch keine Favoriten'}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-300">
                     Füge Filme über das Herz-Icon in der Filmsuche hinzu!
                   </p>
                 </div>
@@ -274,7 +274,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                                 {movie.rating}
                               </span>
                             </div>
-                            <p className="text-[10px] text-slate-500 line-clamp-2 mt-1 leading-relaxed">
+                            <p className="text-[10px] text-slate-300 line-clamp-2 mt-1 leading-relaxed">
                               {movie.plot}
                             </p>
                           </div>
@@ -296,7 +296,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                                     <option value="">Keine Liste</option>
                                     {LIST_NAMES.slice(1).map(n => <option key={n} value={n}>{n}</option>)}
                                   </select>
-                                  <ChevronDown className="absolute right-1 top-1/2 -translate-y-1/2 w-2.5 h-2.5 text-slate-500 pointer-events-none" />
+                                  <ChevronDown className="absolute right-1 top-1/2 -translate-y-1/2 w-2.5 h-2.5 text-slate-300 pointer-events-none" />
                                 </div>
                                 <button
                                   onClick={e => { e.stopPropagation(); suppenstudiosAuth.removeFavorite(movie.id); }}
@@ -391,7 +391,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
 
                   {/* Following list */}
                   <div className="flex-1 overflow-y-auto p-2 space-y-1">
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wider px-2 py-1 font-semibold">Gefolgte ({following.length})</p>
+                    <p className="text-[10px] text-slate-300 uppercase tracking-wider px-2 py-1 font-semibold">Gefolgte ({following.length})</p>
                     {following.length === 0 ? (
                       <p className="text-[10px] text-slate-600 text-center py-4">Noch niemandem gefolgt</p>
                     ) : following.map(f => (
@@ -424,12 +424,12 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                 {/* Right: Selected user's favorites */}
                 <div className="flex-1 overflow-y-auto p-4">
                   {!selectedFollowed ? (
-                    <div className="text-center py-10 text-slate-500 text-xs space-y-2">
+                    <div className="text-center py-10 text-slate-300 text-xs space-y-2">
                       <Bookmark className="w-10 h-10 mx-auto text-slate-700" />
                       <p>Wähle einen Account, um dessen Favoriten zu sehen</p>
                     </div>
                   ) : followedFavs.length === 0 ? (
-                    <div className="text-center py-10 text-slate-500 text-xs space-y-2">
+                    <div className="text-center py-10 text-slate-300 text-xs space-y-2">
                       <HeartOff className="w-8 h-8 mx-auto text-slate-700" />
                       <p><strong className="text-slate-400">{selectedFollowed}</strong> hat noch keine öffentlichen Favoriten</p>
                     </div>
