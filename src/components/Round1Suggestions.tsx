@@ -3,6 +3,7 @@ import { Plus, Film, Trash2, ArrowRight, Star, Info, Users, Sparkles, Heart, Mes
 import { RoomState, Movie } from '../types/game.js';
 import { MovieSearchModal } from './MovieSearchModal.js';
 import { MovieDetailModal } from './MovieDetailModal.js';
+import { MoviePoster } from './MoviePoster.js';
 import { FavoritesModal } from './FavoritesModal.js';
 import { soundFx } from '../services/soundEffects.js';
 import { suppenstudiosAuth, FavoriteMovie } from '../services/suppenstudiosAuth.js';
@@ -90,10 +91,10 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
   return (
     <div className="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
       {/* ─── Header Banner ──────────────────────── */}
-      <div className="glass-panel glass-suggest rounded-3xl p-6 sm:p-8 border border-cinema-purple/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="glass-panel glass-suggest rounded-3xl p-6 sm:p-8 border border-cinema-gold/25 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cinema-purple/15 border border-cinema-purple/30 text-purple-300 text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="cinema-ticket-badge px-3.5 py-1 text-cinema-gold text-xs font-bold uppercase tracking-wider mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-cinema-red" />
             <span>Runde 1 von 2</span>
           </div>
           <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
@@ -198,13 +199,14 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
                 >
                   {/* Poster */}
                   <div
-                    className="relative h-48 bg-theater-950 overflow-hidden cursor-pointer poster-scanlines"
+                    className="relative h-48 bg-theater-950 overflow-hidden cursor-pointer poster-scanlines cinema-poster-frame"
                     onClick={() => setSelectedDetailMovie(movie)}
                   >
-                    <img
+                    <MoviePoster
                       src={movie.poster}
-                      alt={movie.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      title={movie.title}
+                      year={movie.year}
+                      imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-theater-950 via-theater-950/30 to-transparent" />
 

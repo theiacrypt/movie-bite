@@ -8,6 +8,7 @@ import { suppenstudiosAuth, UserSearchResult, FavoriteMovie, User, isChefUser } 
 import { searchMoviesUniversal } from '../services/movieSearch.js';
 import { tasteProfileService } from '../services/tasteProfile.js';
 import { soundFx } from '../services/soundEffects.js';
+import { MoviePoster } from './MoviePoster.js';
 
 interface MovieResult {
   id: string;
@@ -239,18 +240,14 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                     >
                       <div className="flex gap-3">
                         {/* Poster */}
-                        <div className="relative w-20 sm:w-24 aspect-[2/3] shrink-0 rounded-xl overflow-hidden poster-scanlines shadow-md bg-theater-950">
-                          {movie.poster ? (
-                            <img
-                              src={movie.poster.startsWith('http') ? movie.poster : `https://image.tmdb.org/t/p/w342${movie.poster}`}
-                              alt={movie.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-theater-800 flex items-center justify-center">
-                              <Film className="w-6 h-6 text-slate-600" />
-                            </div>
-                          )}
+                        <div className="relative w-20 sm:w-24 aspect-[2/3] shrink-0 rounded-xl overflow-hidden poster-scanlines shadow-md bg-theater-950 cinema-poster-frame">
+                          <MoviePoster
+                            src={movie.poster}
+                            title={movie.title}
+                            year={movie.year}
+                            tmdbSize="w342"
+                            imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
 
                           {/* Rating badge */}
                           <div className="absolute top-1.5 left-1.5 bg-theater-950/90 backdrop-blur-sm px-1.5 py-0.5 rounded-md text-[10px] font-bold text-cinema-gold flex items-center gap-0.5 border border-cinema-gold/30">

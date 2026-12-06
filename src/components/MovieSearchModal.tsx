@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Search, X, Star, Plus, Film, Loader2, Music, SlidersHorizontal, Clock, ArrowUpDown, Sparkles, RotateCcw, Check, Info, ChevronDown, ChevronUp } from 'lucide-react';
 import { SearchMovieResult } from '../types/game.js';
 import { soundFx } from '../services/soundEffects.js';
+import { MoviePoster } from './MoviePoster.js';
 import { searchMoviesUniversal } from '../services/movieSearch.js';
 import { MovieDetailModal } from './MovieDetailModal.js';
 
@@ -427,18 +428,16 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                     : 'bg-theater-900/70 border-white/10 hover:border-cinema-red/40 hover:bg-theater-850/80 shadow-md'
                 }`}
               >
-                <div 
-                  className="relative cursor-pointer shrink-0"
+                <div
+                  className="relative cursor-pointer shrink-0 w-16 sm:w-20 h-24 sm:h-28 rounded-xl overflow-hidden shadow-md bg-theater-950 cinema-poster-frame"
                   onClick={() => setPreviewMovie(movie)}
                   title="Klicken für Filmdetails"
                 >
-                  <img
+                  <MoviePoster
                     src={movie.poster}
-                    alt={movie.title}
-                    className="w-16 sm:w-20 h-24 sm:h-28 object-cover rounded-xl shadow-md bg-theater-950 hover:opacity-90 transition-opacity"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
+                    title={movie.title}
+                    year={movie.year}
+                    imgClassName="w-full h-full object-cover hover:opacity-90 transition-opacity"
                   />
                   <div className="absolute bottom-1 right-1 p-1 rounded-md bg-theater-950/80 text-slate-300 backdrop-blur-sm sm:hidden">
                     <Info className="w-3 h-3" />

@@ -66,9 +66,9 @@ export const ShareModal: React.FC<ShareModalProps> = ({ roomCode, isOpen, onClos
               loading="lazy"
             />
           </div>
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-2.5">
             <span className="text-xs text-slate-400 uppercase tracking-widest font-mono font-semibold">Raumcode:</span>
-            <span className="font-mono text-lg font-semibold text-cinema-gold tracking-widest bg-theater-800 px-3 py-0.5 rounded border border-cinema-gold/30">
+            <span className="cinema-ticket-badge font-mono text-lg font-semibold text-cinema-gold tracking-widest tabular-nums px-4 py-1">
               {roomCode}
             </span>
           </div>

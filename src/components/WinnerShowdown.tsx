@@ -5,6 +5,7 @@ import { MovieScore, Movie } from '../types/game.js';
 import { soundFx } from '../services/soundEffects.js';
 import { suppenstudiosAuth } from '../services/suppenstudiosAuth.js';
 import { MovieDetailModal } from './MovieDetailModal.js';
+import { MoviePoster } from './MoviePoster.js';
 
 interface WinnerShowdownProps {
   results: MovieScore[];
@@ -73,11 +74,11 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
 
         <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
           {/* Winner Poster */}
-          <div className="relative shrink-0 w-48 sm:w-56 rounded-2xl overflow-hidden shadow-2xl border-2 border-cinema-gold/40">
-            <img
+          <div className="relative shrink-0 w-48 sm:w-56 h-72 sm:h-80 rounded-2xl overflow-hidden shadow-2xl border-2 border-cinema-gold/50 cinema-poster-frame">
+            <MoviePoster
               src={winner.movie.poster}
-              alt={winner.movie.title}
-              className="w-full h-72 sm:h-80 object-cover"
+              title={winner.movie.title}
+              year={winner.movie.year}
             />
             <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-cinema-gold text-theater-950 px-3 py-1 rounded-xl text-xs font-semibold shadow-lg">
               <Trophy className="w-3.5 h-3.5 fill-theater-950" />
@@ -88,8 +89,8 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
           {/* Winner Details */}
           <div className="flex-1 text-center md:text-left space-y-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cinema-gold/15 border border-cinema-gold/30 text-yellow-300 text-xs font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="cinema-ticket-badge px-3.5 py-1 text-cinema-gold text-xs font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-3.5 h-3.5 text-cinema-gold" />
                 <span>Filmabend-Wahl entschieden</span>
               </div>
               <h2 className="font-display font-semibold text-3xl sm:text-4xl text-white tracking-tight">
@@ -245,12 +246,17 @@ export const WinnerShowdown: React.FC<WinnerShowdownProps> = ({
                   <span className="w-8 h-8 rounded-xl bg-theater-800 text-slate-300 font-semibold text-sm flex items-center justify-center shrink-0 border border-white/10">
                     #{idx + 2}
                   </span>
-                  <img
-                    src={item.movie.poster}
-                    alt={item.movie.title}
-                    className="w-12 h-16 object-cover rounded-lg shrink-0 shadow-md bg-theater-950 cursor-pointer"
+                  <div
+                    className="w-12 h-16 rounded-lg overflow-hidden shrink-0 shadow-md bg-theater-950 cursor-pointer cinema-poster-frame"
                     onClick={() => setSelectedDetailMovie(item.movie)}
-                  />
+                  >
+                    <MoviePoster
+                      src={item.movie.poster}
+                      title={item.movie.title}
+                      year={item.movie.year}
+                      compact
+                    />
+                  </div>
                   <div className="min-w-0">
                     <h4
                       onClick={() => setSelectedDetailMovie(item.movie)}

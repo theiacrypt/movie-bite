@@ -60,14 +60,14 @@ export const Header: React.FC<HeaderProps> = ({
   const getPhaseBadge = () => {
     switch (phase) {
       case 'LOBBY':
-        return <span className="bg-theater-800 text-slate-300 px-3 py-1 rounded-full text-xs font-semibold tracking-wide border border-white/10">Lobby</span>;
+        return <span className="cinema-ticket-badge px-3 py-0.5 text-[11px] font-semibold tracking-wide text-slate-200">Lobby</span>;
       case 'ROUND_1_SUGGEST':
-        return <span className="bg-cinema-purple/20 text-purple-300 px-3 py-1 rounded-full text-xs font-semibold tracking-wide border border-cinema-purple/30 animate-pulse">Runde 1: Vorschläge</span>;
+        return <span className="cinema-ticket-badge px-3 py-0.5 text-[11px] font-semibold tracking-wide text-amber-200">Runde 1: Vorschläge</span>;
       case 'ROUND_2_VOTE':
-        return <span className="bg-cinema-red/20 text-red-300 px-3 py-1 rounded-full text-xs font-semibold tracking-wide border border-cinema-red/30 animate-pulse">Runde 2: Voting</span>;
+        return <span className="cinema-ticket-badge px-3 py-0.5 text-[11px] font-semibold tracking-wide text-red-200">Runde 2: Voting</span>;
       case 'WINNER_SHOWDOWN':
         return (
-          <span className="bg-cinema-gold/20 text-yellow-300 px-3 py-1 rounded-full text-xs font-semibold tracking-wide border border-cinema-gold/30 inline-flex items-center gap-1.5 shadow-sm shadow-cinema-gold/10">
+          <span className="cinema-ticket-badge px-3 py-0.5 text-[11px] font-semibold tracking-wide text-cinema-gold">
             <Trophy className="w-3.5 h-3.5 text-cinema-gold" />
             <span>Gewinner</span>
           </span>
@@ -195,17 +195,17 @@ export const Header: React.FC<HeaderProps> = ({
             <>
               {playerCount !== undefined && (
                 <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-theater-900 border border-white/5 text-xs text-slate-300">
-                  <Users className="w-3.5 h-3.5 text-cinema-neon" />
-                  <span>{playerCount} {playerCount === 1 ? 'Spieler' : 'Spieler'}</span>
+                  <Users className="w-3.5 h-3.5 text-cinema-gold" />
+                  <span>{playerCount} Spieler</span>
                 </div>
               )}
               <button
                 onClick={onOpenShare}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-theater-850 hover:bg-theater-800 border border-cinema-red/30 hover:border-cinema-red/60 text-xs font-semibold text-cinema-red transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-sm active:scale-[0.97]"
+                className="cinema-ticket-badge px-3.5 py-1.5 text-xs font-semibold text-cinema-gold hover:brightness-110 transition-[filter,transform] duration-150 active:scale-[0.97]"
                 title="Einladungslink & Code teilen"
               >
-                <Share2 className="w-3.5 h-3.5" />
-                <span className="font-mono tracking-wider">{roomCode}</span>
+                <Share2 className="w-3.5 h-3.5 text-cinema-red" />
+                <span className="font-mono tracking-widest tabular-nums">{roomCode}</span>
               </button>
 
               {onLeaveRoom && (

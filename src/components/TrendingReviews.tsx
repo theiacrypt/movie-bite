@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { suppenstudiosAuth, Review, isChefUser } from '../services/suppenstudiosAuth.js';
 import { parseReviewContent, formatReviewDate, ReviewTagSentiment } from '../utils/reviewParser.js';
+import { MoviePoster } from './MoviePoster.js';
 
 const DISPLAY_COUNT = 6;
 
@@ -164,18 +165,13 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
               {/* Movie info row */}
               <div className="flex items-center gap-3 px-3 pt-3 pb-2">
                 {/* Poster thumbnail */}
-                <div className="w-9 h-12 rounded-lg overflow-hidden shrink-0 bg-theater-800 poster-scanlines">
-                  {review.movie_poster ? (
-                    <img
-                      src={review.movie_poster.startsWith('http') ? review.movie_poster : `https://image.tmdb.org/t/p/w92${review.movie_poster}`}
-                      alt={review.movie_title}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <Film className="w-4 h-4 text-slate-600" />
-                    </div>
-                  )}
+                <div className="w-9 h-12 rounded-lg overflow-hidden shrink-0 bg-theater-800 poster-scanlines cinema-poster-frame">
+                  <MoviePoster
+                    src={review.movie_poster}
+                    title={review.movie_title}
+                    tmdbSize="w92"
+                    compact
+                  />
                 </div>
 
                 <div className="flex-1 min-w-0">
@@ -256,7 +252,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                   <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0 ${
                     isChef
                       ? 'bg-cinema-gold text-theater-950'
-                      : 'bg-gradient-to-tr from-cinema-red/50 to-cinema-purple/50 text-white'
+                      : 'bg-gradient-to-tr from-cinema-red/70 to-amber-600/70 text-white'
                   }`}>
                     {isChef ? <Crown className="w-2.5 h-2.5" /> : (review.username?.substring(0, 1) ?? '?').toUpperCase()}
                   </div>

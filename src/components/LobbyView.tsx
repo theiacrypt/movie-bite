@@ -64,8 +64,8 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cinema-red/10 border border-cinema-red/30 text-cinema-red text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="cinema-ticket-badge px-3.5 py-1 text-cinema-gold text-xs font-bold uppercase tracking-wider mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-cinema-red" />
               <span>Warteraum</span>
             </div>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
@@ -294,7 +294,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
       {/* Rules / Guide Box */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="p-5 rounded-2xl bg-theater-900/50 border border-white/5 flex gap-3.5 items-start">
-          <div className="p-2.5 rounded-xl bg-cinema-purple/15 text-purple-300 shrink-0">
+          <div className="p-2.5 rounded-xl bg-cinema-gold/15 text-cinema-gold shrink-0">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>

@@ -6,6 +6,7 @@ import {
 import { AvatarPicker } from './AvatarPicker.js';
 import { DiscoverPanel } from './DiscoverPanel.js';
 import { TrendingReviews } from './TrendingReviews.js';
+import { MoviePoster } from './MoviePoster.js';
 import { soundFx } from '../services/soundEffects.js';
 import { suppenstudiosAuth, Review, User } from '../services/suppenstudiosAuth.js';
 import { tasteProfileService, WatchedMovieItem, UserTasteProfile } from '../services/tasteProfile.js';
@@ -129,21 +130,21 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       </div>
 
       {/* ─── Glow blobs ───────────────────────────── */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cinema-red/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cinema-purple/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cinema-red/12 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cinema-gold/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-4xl relative z-10 flex flex-col lg:flex-row gap-5 items-start justify-center">
 
         {/* ─── Main Card ───────────────────────────── */}
-        <div className="w-full lg:max-w-md glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl">
+        <div className="w-full lg:max-w-md glass-panel rounded-3xl p-6 sm:p-8 border border-cinema-gold/15 shadow-2xl">
           {/* Hero */}
           <div className="text-center mb-6">
-            <div className="inline-flex p-3.5 rounded-2xl bg-gradient-to-br from-cinema-red to-cinema-red-deep text-white shadow-xl shadow-cinema-red/30 mb-3 animate-float">
+            <div className="inline-flex p-3.5 rounded-2xl bg-gradient-to-br from-cinema-red to-cinema-red-deep text-cinema-champagne border border-cinema-gold/25 shadow-xl shadow-cinema-red/30 mb-3 animate-float">
               <Film className="w-8 h-8" />
             </div>
             <h2 className="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-white">
               Gemeinsam Filme{' '}
-              <span className="bg-gradient-to-r from-cinema-red to-cinema-green bg-clip-text text-transparent neon-text-red">
+              <span className="bg-gradient-to-r from-cinema-red via-amber-400 to-cinema-gold bg-clip-text text-transparent">
                 entscheiden
               </span>
             </h2>
@@ -289,7 +290,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               <span className="font-medium">Favoriten-Listen</span>
             </div>
             <div className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-theater-900/60 border border-white/5 text-slate-300 hover:text-white hover:border-white/10 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150">
-              <div className="p-1.5 rounded-lg bg-cinema-purple/15 text-cinema-purple">
+              <div className="p-1.5 rounded-lg bg-amber-500/15 text-amber-300">
                 <MessageSquare className="w-4 h-4" />
               </div>
               <span className="font-medium">Rezensionen</span>
@@ -324,7 +325,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   <p className="text-[10px] text-slate-300">Favoriten</p>
                 </div>
                 <div className="p-2 rounded-xl bg-theater-800/60 border border-white/5">
-                  <div className="flex items-center justify-center gap-1 text-cinema-purple font-semibold text-base">
+                  <div className="flex items-center justify-center gap-1 text-cinema-gold font-semibold text-base">
                     <Users className="w-3.5 h-3.5" />
                     {suppenstudiosAuth.getFollowing().length}
                   </div>
@@ -423,7 +424,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               <div className="space-y-3">
                 {[
                   { icon: PlusCircle, label: 'Raum erstellen', desc: 'Öffne einen Raum & lade Freunde ein', color: 'text-cinema-red' },
-                  { icon: Film,       label: 'Filme vorschlagen', desc: 'Jeder schlägt bis zu 3 Wunschfilme vor', color: 'text-cinema-purple' },
+                  { icon: Film,       label: 'Filme vorschlagen', desc: 'Jeder schlägt bis zu 3 Wunschfilme vor', color: 'text-amber-300' },
                   { icon: Sparkles,   label: 'Abstimmen & gewinnen', desc: 'Likes & Dislikes bestimmen den Sieger', color: 'text-cinema-gold' },
                 ].map(({ icon: Icon, label, desc, color }, i) => (
                   <div key={i} className="flex gap-3 items-start">
@@ -444,10 +445,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
       {/* ─── Ausstehende Film-Bewertungen ("Wie fandest du diesen Film?") ─── */}
       {unreviewedWatched.length > 0 && (
-        <div className="w-full max-w-4xl mx-auto p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-cinema-purple/20 via-theater-900 to-theater-950 border border-cinema-purple/30 shadow-2xl space-y-3 animate-slideUp">
+        <div className="w-full max-w-4xl mx-auto p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-cinema-red/20 via-theater-900 to-theater-950 border border-cinema-gold/30 shadow-2xl space-y-3 animate-slideUp">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-xl bg-cinema-purple/20 text-cinema-purple border border-cinema-purple/30">
+              <div className="p-2 rounded-xl bg-cinema-gold/15 text-cinema-gold border border-cinema-gold/30">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
@@ -459,8 +460,8 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cinema-purple/20 text-cinema-purple border border-cinema-purple/30 hidden sm:inline-block">
-              {unreviewedWatched.length} {unreviewedWatched.length === 1 ? 'Ausstehend' : 'Ausstehend'}
+            <span className="cinema-ticket-badge text-[10px] font-bold px-2.5 py-0.5 text-cinema-gold hidden sm:inline-flex">
+              {unreviewedWatched.length} Ausstehend
             </span>
           </div>
 
@@ -468,19 +469,13 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             {unreviewedWatched.slice(0, 2).map(item => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 p-3 rounded-2xl bg-theater-950/80 border border-white/10 hover:border-cinema-purple/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group"
+                className="flex items-center gap-3 p-3 rounded-2xl bg-theater-950/80 border border-white/10 hover:border-cinema-gold/40 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group"
               >
-                <div className="w-12 h-16 rounded-xl overflow-hidden bg-theater-900 shrink-0 poster-scanlines shadow">
-                  {item.poster ? (
-                    <img src={item.poster} alt={item.title} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <Film className="w-5 h-5 text-slate-600" />
-                    </div>
-                  )}
+                <div className="w-12 h-16 rounded-xl overflow-hidden bg-theater-900 shrink-0 cinema-poster-frame">
+                  <MoviePoster src={item.poster} title={item.title} compact />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-cinema-purple transition-colors">
+                  <h4 className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-cinema-gold transition-colors">
                     {item.title}
                   </h4>
                   <p className="text-[10px] text-slate-400">
@@ -488,7 +483,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                   </p>
                   <button
                     onClick={() => onOpenReview?.(item.id, item.title, item.poster)}
-                    className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cinema-purple hover:bg-purple-600 text-white text-[11px] font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-md shadow-cinema-purple/20 active:scale-[0.97]"
+                    className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white text-[11px] font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-md shadow-cinema-red/25 active:scale-[0.97]"
                   >
                     <MessageSquare className="w-3 h-3" />
                     Jetzt bewerten

@@ -7,6 +7,7 @@ import { RoomState, Movie, UserVote, VoteType } from '../types/game.js';
 import { MovieDetailModal } from './MovieDetailModal.js';
 import { soundFx } from '../services/soundEffects.js';
 import { AvatarBadge } from './AvatarPicker.js';
+import { MoviePoster } from './MoviePoster.js';
 
 interface Round2VotingProps {
   room: RoomState;
@@ -92,8 +93,8 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
       {/* Header Banner */}
       <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cinema-red/15 border border-cinema-red/30 text-red-300 text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="cinema-ticket-badge px-3.5 py-1 text-red-200 text-xs font-bold uppercase tracking-wider mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-cinema-gold" />
             <span>Runde 2 von 2</span>
           </div>
           <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
@@ -220,12 +221,17 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span className="text-xs font-mono font-bold text-slate-300 w-5">#{idx + 1}</span>
-                    <img
-                      src={movie.poster}
-                      alt={movie.title}
-                      className="w-12 h-16 object-cover rounded-xl shrink-0 shadow bg-theater-950 cursor-pointer"
+                    <div
+                      className="w-12 h-16 rounded-xl overflow-hidden shrink-0 shadow bg-theater-950 cursor-pointer cinema-poster-frame"
                       onClick={() => setSelectedDetailMovie(movie)}
-                    />
+                    >
+                      <MoviePoster
+                        src={movie.poster}
+                        title={movie.title}
+                        year={movie.year}
+                        compact
+                      />
+                    </div>
                     <div className="min-w-0">
                       <h4
                         onClick={() => setSelectedDetailMovie(movie)}
@@ -362,10 +368,10 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2">
                 {/* Poster & Backdrop */}
                 <div className="relative h-72 sm:h-96 md:h-full min-h-[320px] bg-theater-950 overflow-hidden">
-                  <img
+                  <MoviePoster
                     src={currentMovie.poster}
-                    alt={currentMovie.title}
-                    className="w-full h-full object-cover"
+                    title={currentMovie.title}
+                    year={currentMovie.year}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-theater-950 via-transparent to-transparent md:hidden" />
 

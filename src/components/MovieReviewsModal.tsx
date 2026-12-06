@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MoviePoster } from './MoviePoster.js';
 import {
   Star,
   MessageSquare,
@@ -232,19 +233,14 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
         {/* Header */}
         <div className="px-5 py-4 border-b border-white/10 bg-theater-950/80 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            {moviePoster ? (
-              <div className="poster-scanlines rounded-lg overflow-hidden shadow-md">
-                <img
-                  src={moviePoster.startsWith('http') ? moviePoster : `https://image.tmdb.org/t/p/w92${moviePoster}`}
-                  alt={movieTitle}
-                  className="w-10 h-14 object-cover"
-                />
-              </div>
-            ) : (
-              <div className="w-10 h-14 bg-theater-800 rounded-lg flex items-center justify-center">
-                <Film className="w-5 h-5 text-slate-300" />
-              </div>
-            )}
+            <div className="w-10 h-14 poster-scanlines rounded-lg overflow-hidden shadow-md shrink-0 cinema-poster-frame">
+              <MoviePoster
+                src={moviePoster}
+                title={movieTitle}
+                tmdbSize="w92"
+                compact
+              />
+            </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-base font-bold text-white">{movieTitle}</h2>
@@ -322,7 +318,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                 <div className="space-y-3 p-3.5 rounded-xl bg-theater-900/60 border border-white/8">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-cinema-purple" />
+                      <Sparkles className="w-3.5 h-3.5 text-cinema-gold" />
                       Detaillierte Kriterien
                     </span>
                     <button
@@ -605,7 +601,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                           <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-md ${
                             chef
                               ? 'bg-gradient-to-tr from-cinema-gold to-amber-500 text-theater-950'
-                              : 'bg-gradient-to-tr from-cinema-purple to-cinema-red'
+                              : 'bg-gradient-to-tr from-cinema-red to-amber-600'
                           }`}>
                             {rev.username ? rev.username.substring(0, 2).toUpperCase() : 'U'}
                           </div>

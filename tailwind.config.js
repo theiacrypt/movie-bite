@@ -8,7 +8,7 @@ export default {
     extend: {
       colors: {
         theater: {
-          950: '#07090e',
+          950: '#06080d',
           900: '#0b0f19',
           850: '#111726',
           800: '#161f33',
@@ -17,17 +17,19 @@ export default {
           600: '#2d3b5c',
         },
         cinema: {
-          red: '#9C1018',       // Kinosessel Rot — tiefes Kinorot (Samt-Sessel)
+          red: '#9C1018',       // Kinosessel Rot — tiefes Samt-Kinorot
           'red-hover': '#780C14',
           'red-deep': '#580008',
-          green: '#00FF41',     // Matrix Grün — Phosphor-Neon
-          'green-dim': '#00C230',
-          'green-dark': '#003B18',
-          gold: '#f5c518',
-          'gold-dark': '#e5a100',
+          velvet: '#3b0a12',
+          green: '#10b981',     // Kinosaal-Smaragd fuer positive Status-Badges
+          'green-dim': '#059669',
+          'green-dark': '#064e3b',
+          gold: '#f5c518',      // Marquee / Oscar Gold
+          'gold-dark': '#d4a106',
+          champagne: '#fde68a',
           crimson: '#9C1018',
           amber: '#d97706',
-          neon: '#00FF41',      // Matrix Grün (ersetzt Cyan)
+          neon: '#f5c518',      // Warmes Marquee-Gold statt grellem Matrix-Gruen
           emerald: '#10b981',
         }
       },

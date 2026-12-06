@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Star, Calendar, Clock, Film, ExternalLink, Play, MessageSquare, Sparkles } from 'lucide-react';
 import { Movie } from '../types/game.js';
+import { MoviePoster } from './MoviePoster.js';
 import { suppenstudiosAuth, ReviewsResponse } from '../services/suppenstudiosAuth.js';
 import { AvatarBadge } from './AvatarPicker.js';
 
@@ -41,19 +42,23 @@ export const MovieDetailModal: React.FC<MovieDetailModalProps> = ({ movie, onClo
         </button>
 
         <div className="relative h-48 sm:h-64 bg-theater-950 overflow-hidden shrink-0">
-          <img
+          <MoviePoster
             src={movie.backdrop || movie.poster}
-            alt={movie.title}
-            className="w-full h-full object-cover opacity-40 blur-sm scale-105"
+            title={movie.title}
+            year={movie.year}
+            compact
+            imgClassName="w-full h-full object-cover opacity-40 blur-sm scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-theater-950 via-theater-950/60 to-transparent" />
           
           <div className="absolute bottom-4 left-4 right-4 flex gap-4 items-end">
-            <img
-              src={movie.poster}
-              alt={movie.title}
-              className="w-24 sm:w-28 h-36 sm:h-40 object-cover rounded-xl shadow-2xl border-2 border-white/20 shrink-0 bg-theater-900"
-            />
+            <div className="w-24 sm:w-28 h-36 sm:h-40 rounded-xl overflow-hidden shadow-2xl border-2 border-cinema-gold/40 shrink-0 bg-theater-900 cinema-poster-frame">
+              <MoviePoster
+                src={movie.poster}
+                title={movie.title}
+                year={movie.year}
+              />
+            </div>
             <div className="min-w-0">
               <h3 className="font-display font-semibold text-xl sm:text-2xl text-white leading-tight drop-shadow-md">
                 {movie.title}

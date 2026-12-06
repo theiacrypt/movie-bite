@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { suppenstudiosAuth, FavoriteMovie, FollowedUser } from '../services/suppenstudiosAuth.js';
 import { soundFx } from '../services/soundEffects.js';
+import { MoviePoster } from './MoviePoster.js';
 
 interface FavoritesModalProps {
   isOpen: boolean;
@@ -247,18 +248,14 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                         onClick={() => !alreadyAdded && isPick && onPickMovie?.(movie)}
                       >
                         {/* Poster */}
-                        <div className="w-14 h-20 rounded-lg overflow-hidden shrink-0 bg-theater-800 poster-scanlines">
-                          {movie.poster ? (
-                            <img
-                              src={movie.poster.startsWith('http') ? movie.poster : `https://image.tmdb.org/t/p/w92${movie.poster}`}
-                              alt={movie.title}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center">
-                              <Film className="w-5 h-5 text-slate-600" />
-                            </div>
-                          )}
+                        <div className="w-14 h-20 rounded-lg overflow-hidden shrink-0 bg-theater-800 poster-scanlines cinema-poster-frame">
+                          <MoviePoster
+                            src={movie.poster}
+                            title={movie.title}
+                            year={movie.year}
+                            tmdbSize="w92"
+                            compact
+                          />
                         </div>
 
                         {/* Info */}
@@ -404,7 +401,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                             : 'hover:bg-white/5 border border-transparent'
                         }`}
                       >
-                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-cinema-purple to-cinema-neon flex items-center justify-center text-white text-xs font-bold shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-gradient-to-br from-cinema-red to-cinema-gold flex items-center justify-center text-white text-xs font-bold shrink-0">
                           {f.username.substring(0, 1).toUpperCase()}
                         </div>
                         <span className="text-xs text-white font-medium truncate flex-1">
@@ -441,10 +438,14 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                       </p>
                       {followedFavs.map(movie => (
                         <div key={movie.id} className="flex gap-2 p-2.5 rounded-xl bg-theater-850 border border-white/8 hover:border-cinema-red/30 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 cursor-pointer group">
-                          <div className="w-10 h-14 rounded-lg overflow-hidden shrink-0 bg-theater-800">
-                            {movie.poster && (
-                              <img src={movie.poster.startsWith('http') ? movie.poster : `https://image.tmdb.org/t/p/w92${movie.poster}`} alt={movie.title} className="w-full h-full object-cover" />
-                            )}
+                          <div className="w-10 h-14 rounded-lg overflow-hidden shrink-0 bg-theater-800 cinema-poster-frame">
+                            <MoviePoster
+                              src={movie.poster}
+                              title={movie.title}
+                              year={movie.year}
+                              tmdbSize="w92"
+                              compact
+                            />
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs font-bold text-white line-clamp-1">{movie.title}</p>
