@@ -9,7 +9,6 @@ import {
   Sparkles,
   AlertCircle,
   CheckCircle2,
-  Film,
   Crown,
   Eye,
   EyeOff,
@@ -24,7 +23,7 @@ import {
   Compass
 } from 'lucide-react';
 import { suppenstudiosAuth, Review, User, isChefUser } from '../services/suppenstudiosAuth.js';
-import { tasteProfileService, REVIEW_CATEGORIES, ReviewCategoryOption } from '../services/tasteProfile.js';
+import { tasteProfileService, REVIEW_CATEGORIES } from '../services/tasteProfile.js';
 import { parseReviewContent, resolveReviewTag, formatReviewDate } from '../utils/reviewParser.js';
 
 interface MovieReviewsModalProps {
@@ -59,7 +58,6 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  // Form state
   const [rating, setRating] = useState<number>(8);
   const [hoverRating, setHoverRating] = useState<number | null>(null);
   const [reviewText, setReviewText] = useState('');
@@ -68,7 +66,6 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
   const [hasSpoiler, setHasSpoiler] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'error' | 'success'; text: string; influenceText?: string } | null>(null);
 
-  // Spoiler reveal tracking
   const [revealedSpoilers, setRevealedSpoilers] = useState<Set<string>>(new Set());
 
   useEffect(() => {
@@ -81,7 +78,6 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
     setLoading(true);
     try {
       const res = await suppenstudiosAuth.getMovieReviews(movieId);
-      // Sort: Chef always first, then by date
       const sorted: ReviewWithLocal[] = (res.reviews || []).map(r => {
         const parsed = parseReviewContent(r.review_text);
         return {
@@ -99,18 +95,15 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
       setReviews(sorted);
       setAverageRating(res.averageRating);
 
-      // Record that user has seen/read these reviews for influence tracking
       sorted.forEach(rev => {
         tasteProfileService.recordReviewRead(rev, movieId);
       });
 
-      // Reset before populating my existing review for this movie
       setRating(7);
       setSelectedTags([]);
       setReviewText('');
       setHasSpoiler(false);
 
-      // Populate my existing review if any
       const enrichedList = tasteProfileService.getEnrichedReviews();
       const myLocal = enrichedList.find(e => String(e.movieId) === String(movieId));
       const myRev = currentUser ? sorted.find(r => r.user_id === currentUser.id) : undefined;
@@ -222,18 +215,52 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
     return { text: parsed.cleanText, hasSpoiler: parsed.hasSpoiler };
   };
 
-  // Star rating color
   const starColor = (star: number, current: number) =>
-    star <= current ? 'text-amber-400 fill-amber-400' : 'text-slate-600';
+    star <= current ? 'text-cinema-gold fill-cinema-gold' : 'text-ink-faint';
+
+  const renderCategoryGroup = (
+    title: string,
+    Icon: React.ComponentType<{ className?: string }>,
+    options: readonly { readonly id: string; readonly label: string }[],
+    compact = false
+  ) => (
+    <div>
+      <span className="font-mono text-[10px] font-bold text-ink-muted uppercase tracking-wider flex items-center gap-1 mb-1.5">
+        <Icon className="w-3 h-3 text-cinema-gold" /> {title}
+      </span>
+      <div className="flex flex-wrap gap-1.5">
+        {options.map(opt => {
+          const active = selectedTags.includes(opt.id);
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => toggleTag(opt.id)}
+              className={`font-medium rounded-md border transition-colors flex items-center gap-1 ${
+                compact ? 'text-[10px] px-2 py-0.5' : 'text-[11px] px-2.5 py-1'
+              } ${
+                active
+                  ? 'bg-cinema-gold/20 border-cinema-gold text-cinema-gold'
+                  : 'bg-theater-900 border-ink-primary/10 text-ink-muted hover:text-ink-primary hover:border-ink-primary/25'
+              }`}
+            >
+              {active && <Check className={compact ? 'w-2.5 h-2.5' : 'w-3 h-3'} />}
+              {opt.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-theater-900 border border-white/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-zoomIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fadeIn">
+      <div className="relative w-full max-w-2xl bg-theater-900 border border-ink-primary/15 rounded-xl overflow-hidden flex flex-col max-h-[90vh] animate-zoomIn">
 
         {/* Header */}
-        <div className="px-5 py-4 border-b border-white/10 bg-theater-950/80 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-14 poster-scanlines rounded-lg overflow-hidden shadow-md shrink-0 cinema-poster-frame">
+        <div className="px-5 py-4 border-b border-ink-primary/10 bg-theater-950 flex items-center justify-between shrink-0 gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-14 poster-scanlines rounded-md overflow-hidden shrink-0 cinema-poster-frame">
               <MoviePoster
                 src={moviePoster}
                 title={movieTitle}
@@ -241,64 +268,61 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                 compact
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-base font-bold text-white">{movieTitle}</h2>
+                <h2 className="font-display text-lg font-bold text-ink-primary truncate">{movieTitle}</h2>
                 {averageRating !== null && (
-                  <span className="text-xs font-bold text-amber-400 px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 inline-flex items-center gap-1">
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                    <span>{averageRating}/10 · {reviews.length} {reviews.length === 1 ? 'Rezension' : 'Rezensionen'}</span>
+                  <span className="font-mono text-[11px] font-bold text-cinema-gold px-2 py-0.5 rounded-md bg-cinema-gold/10 border border-cinema-gold/30 inline-flex items-center gap-1 tabular-nums">
+                    <Star className="w-3 h-3 fill-cinema-gold" />
+                    <span>{averageRating}/10 · {reviews.length}</span>
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">Community Rezensionen & Bewertungen</p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted mt-0.5">Community Rezensionen &amp; Bewertungen</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
-            <X className="w-5 h-5" />
+          <button onClick={onClose} className="p-1.5 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-theater-850 transition-colors shrink-0" aria-label="Schließen">
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Content */}
         <div className="p-5 overflow-y-auto space-y-5 flex-1">
-
-          {/* Feedback Banner */}
           {feedback && (
-            <div className={`p-3.5 rounded-xl flex items-center gap-2 text-xs animate-slideUp ${
+            <div className={`p-3.5 rounded-lg flex items-center gap-2 text-xs animate-slideUp border ${
               feedback.type === 'success'
-                ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
-                : 'bg-red-500/15 border border-red-500/30 text-red-300'
+                ? 'bg-cinema-green/15 border-cinema-green/40 text-ink-primary'
+                : 'bg-cinema-red/15 border-cinema-red/40 text-ink-primary'
             }`}>
               {feedback.type === 'success'
-                ? <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
-                : <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                ? <CheckCircle2 className="w-4 h-4 shrink-0 text-cinema-green" />
+                : <AlertCircle className="w-4 h-4 shrink-0 text-cinema-red" />
               }
               <span>{feedback.text}</span>
             </div>
           )}
 
-          {/* ─── Write Review Form ─────────────────── */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-theater-950/80 border border-white/10 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-200 flex items-center gap-2">
+          {/* Write Review Form */}
+          <div className="p-4 sm:p-5 rounded-xl bg-theater-950 border border-ink-primary/10 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-ink-primary flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-cinema-red" />
                 {currentUser ? 'Deine detaillierte Rezension' : 'Mit Suppenstudios-Account bewerten'}
               </span>
               {currentUser && (
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 font-mono">
-                  {hoverRating ?? rating} / 10 Punkte
+                <span className="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-cinema-gold/10 text-cinema-gold border border-cinema-gold/30 tabular-nums">
+                  {hoverRating ?? rating} / 10
                 </span>
               )}
             </div>
 
             {currentUser ? (
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* 1-10 Stars Rating */}
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-400 block mb-1.5">
+                  <label className="font-mono text-[10px] uppercase tracking-wider text-ink-muted block mb-1.5">
                     Gesamtbewertung
                   </label>
-                  <div className="flex items-center gap-1.5 flex-wrap p-2 rounded-xl bg-theater-900/90 border border-white/5">
+                  <div className="flex items-center gap-1 flex-wrap p-2 rounded-lg bg-theater-900 border border-ink-primary/10">
                     {[1,2,3,4,5,6,7,8,9,10].map(star => (
                       <button
                         key={star}
@@ -306,7 +330,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                         onMouseEnter={() => setHoverRating(star)}
                         onMouseLeave={() => setHoverRating(null)}
                         onClick={() => setRating(star)}
-                        className="p-1 transition-transform hover:scale-125 focus:outline-none"
+                        className="p-1 transition-transform hover:scale-110 focus:outline-none"
                       >
                         <Star className={`w-5 h-5 transition-colors ${starColor(star, hoverRating ?? rating)}`} />
                       </button>
@@ -314,256 +338,100 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                   </div>
                 </div>
 
-                {/* ─── Granular Categories Selector ─── */}
-                <div className="space-y-3 p-3.5 rounded-xl bg-theater-900/60 border border-white/8">
+                {/* Granular Categories */}
+                <div className="space-y-3 p-3.5 rounded-lg bg-theater-900 border border-ink-primary/10">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-ink-primary flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-cinema-gold" />
                       Detaillierte Kriterien
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowDetailedCategories(p => !p)}
-                      className="text-[10px] text-cinema-neon hover:underline font-semibold"
+                      className="font-mono text-[10px] uppercase tracking-wider text-cinema-gold hover:underline font-bold"
                     >
-                      {showDetailedCategories ? 'Einklappen' : 'Kategorien wählen'}
+                      {showDetailedCategories ? 'Einklappen' : 'Wählen'}
                     </button>
                   </div>
 
                   {showDetailedCategories && (
-                    <div className="space-y-3.5 pt-2">
-                      {/* Musik & Sound */}
-                      <div>
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mb-1.5">
-                          <Music className="w-3 h-3 text-amber-400" /> {REVIEW_CATEGORIES.music.title}
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {REVIEW_CATEGORIES.music.options.map(opt => {
-                            const active = selectedTags.includes(opt.id);
-                            return (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => toggleTag(opt.id)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
-                                  active
-                                    ? 'bg-amber-400/20 border-amber-400 text-amber-300 shadow-sm'
-                                    : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
-                                }`}
-                              >
-                                {active && <Check className="w-3 h-3" />}
-                                {opt.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Pacing & Dynamik */}
-                      <div>
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mb-1.5">
-                          <Zap className="w-3 h-3 text-cyan-400" /> {REVIEW_CATEGORIES.pacing.title}
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {REVIEW_CATEGORIES.pacing.options.map(opt => {
-                            const active = selectedTags.includes(opt.id);
-                            return (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => toggleTag(opt.id)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
-                                  active
-                                    ? 'bg-cyan-400/20 border-cyan-400 text-cyan-300 shadow-sm'
-                                    : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
-                                }`}
-                              >
-                                {active && <Check className="w-3 h-3" />}
-                                {opt.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Story & Plot */}
-                      <div>
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mb-1.5">
-                          <Brain className="w-3 h-3 text-purple-400" /> {REVIEW_CATEGORIES.story.title}
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {REVIEW_CATEGORIES.story.options.map(opt => {
-                            const active = selectedTags.includes(opt.id);
-                            return (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => toggleTag(opt.id)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
-                                  active
-                                    ? 'bg-purple-400/20 border-purple-400 text-purple-300 shadow-sm'
-                                    : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
-                                }`}
-                              >
-                                {active && <Check className="w-3 h-3" />}
-                                {opt.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Schauspiel & Cast */}
-                      <div>
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mb-1.5">
-                          <Smile className="w-3 h-3 text-emerald-400" /> {REVIEW_CATEGORIES.acting.title}
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {REVIEW_CATEGORIES.acting.options.map(opt => {
-                            const active = selectedTags.includes(opt.id);
-                            return (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => toggleTag(opt.id)}
-                                className={`text-[11px] font-medium px-2.5 py-1 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
-                                  active
-                                    ? 'bg-emerald-400/20 border-emerald-400 text-emerald-300 shadow-sm'
-                                    : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200 hover:border-white/20'
-                                }`}
-                              >
-                                {active && <Check className="w-3 h-3" />}
-                                {opt.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Visuals, Emotion & Empfehlung */}
+                    <div className="space-y-3.5 pt-2 editorial-ledger">
+                      {renderCategoryGroup(REVIEW_CATEGORIES.music.title, Music, REVIEW_CATEGORIES.music.options)}
+                      {renderCategoryGroup(REVIEW_CATEGORIES.pacing.title, Zap, REVIEW_CATEGORIES.pacing.options)}
+                      {renderCategoryGroup(REVIEW_CATEGORIES.story.title, Brain, REVIEW_CATEGORIES.story.options)}
+                      {renderCategoryGroup(REVIEW_CATEGORIES.acting.title, Smile, REVIEW_CATEGORIES.acting.options)}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mb-1.5">
-                            <Palette className="w-3 h-3 text-pink-400" /> {REVIEW_CATEGORIES.visuals.title}
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {REVIEW_CATEGORIES.visuals.options.map(opt => {
-                              const active = selectedTags.includes(opt.id);
-                              return (
-                                <button
-                                  key={opt.id}
-                                  type="button"
-                                  onClick={() => toggleTag(opt.id)}
-                                  className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
-                                    active
-                                      ? 'bg-pink-400/20 border-pink-400 text-pink-300 shadow-sm'
-                                      : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200'
-                                  }`}
-                                >
-                                  {active && <Check className="w-2.5 h-2.5" />}
-                                  {opt.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <div>
-                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1 mb-1.5">
-                            <Compass className="w-3 h-3 text-indigo-400" /> {REVIEW_CATEGORIES.recommendation.title}
-                          </span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {REVIEW_CATEGORIES.recommendation.options.map(opt => {
-                              const active = selectedTags.includes(opt.id);
-                              return (
-                                <button
-                                  key={opt.id}
-                                  type="button"
-                                  onClick={() => toggleTag(opt.id)}
-                                  className={`text-[10px] font-medium px-2 py-0.5 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] flex items-center gap-1 ${
-                                    active
-                                      ? 'bg-indigo-400/20 border-indigo-400 text-indigo-300 shadow-sm'
-                                      : 'bg-theater-850 border-white/10 text-slate-400 hover:text-slate-200'
-                                  }`}
-                                >
-                                  {active && <Check className="w-2.5 h-2.5" />}
-                                  {opt.label}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
+                        {renderCategoryGroup(REVIEW_CATEGORIES.visuals.title, Palette, REVIEW_CATEGORIES.visuals.options, true)}
+                        {renderCategoryGroup(REVIEW_CATEGORIES.recommendation.title, Compass, REVIEW_CATEGORIES.recommendation.options, true)}
                       </div>
                     </div>
                   )}
                 </div>
 
-                {/* Review Textarea */}
                 <textarea
                   rows={3}
                   placeholder="Deine Rezension: Was hat dich begeistert oder gestört? Wie war die Stimmung?"
                   value={reviewText}
                   onChange={e => setReviewText(e.target.value)}
-                  className="w-full p-3 text-xs text-white bg-theater-900 border border-white/15 rounded-xl focus:outline-none focus:border-cinema-red resize-none transition-colors"
+                  className="w-full p-3 font-serif text-sm text-ink-primary placeholder:text-ink-faint bg-theater-900 border border-ink-primary/15 rounded-lg focus:outline-none focus:border-cinema-red resize-none transition-colors"
                 />
 
-                {/* Options row */}
-                <div className="flex items-center justify-between pt-1">
+                <div className="flex items-center justify-between pt-1 gap-3">
                   <label className="flex items-center gap-2 cursor-pointer group">
                     <div
                       onClick={() => setHasSpoiler(p => !p)}
-                      className={`w-8 h-4 rounded-full transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 relative ${hasSpoiler ? 'bg-amber-500' : 'bg-slate-700'}`}
+                      className={`w-8 h-4 rounded-full transition-colors relative ${hasSpoiler ? 'bg-cinema-gold' : 'bg-theater-750'}`}
                     >
-                      <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-white shadow transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${hasSpoiler ? 'left-4' : 'left-0.5'}`} />
+                      <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-ink-primary transition-all ${hasSpoiler ? 'left-4' : 'left-0.5'}`} />
                     </div>
-                    <span className="text-[10px] text-slate-400 group-hover:text-slate-300 flex items-center gap-1 font-medium">
-                      <AlertTriangle className="w-3 h-3 text-amber-500" />
-                      Enthält Spoiler
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted group-hover:text-ink-primary flex items-center gap-1">
+                      <AlertTriangle className="w-3 h-3 text-cinema-gold" />
+                      Spoiler
                     </span>
                   </label>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-cinema-red/20 disabled:opacity-50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97]"
+                    className="py-2.5 px-5 rounded-lg bg-cinema-red hover:bg-cinema-red-hover text-ink-primary font-semibold text-xs flex items-center gap-2 border border-cinema-red disabled:opacity-50 transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    {submitting ? 'Wird analysiert & gespeichert...' : 'Rezension veröffentlichen'}
+                    {submitting ? 'Speichert...' : 'Veröffentlichen'}
                   </button>
                 </div>
               </form>
             ) : (
-              <div className="text-center py-4 space-y-2">
-                <p className="text-xs text-slate-400">
-                  Melde dich an, um Filmrezensionen zu schreiben und dein persönliches Geschmacksprofil zu schärfen.
+              <div className="text-center py-4 space-y-2.5">
+                <p className="font-serif text-sm text-ink-muted">
+                  Melde dich an, um Filmrezensionen zu schreiben und dein Geschmacksprofil zu schärfen.
                 </p>
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-theater-800 hover:bg-theater-750 text-xs font-semibold text-white border border-white/10 shadow-sm transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-theater-850 hover:bg-theater-800 text-xs font-semibold text-ink-primary border border-ink-primary/15 transition-colors"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <Sparkles className="w-3.5 h-3.5 text-cinema-gold" />
                   Jetzt anmelden / Konto erstellen
                 </button>
               </div>
             )}
           </div>
 
-          {/* ─── Reviews List ──────────────────────── */}
+          {/* Reviews List */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+            <h3 className="font-mono text-[11px] font-bold text-ink-muted uppercase tracking-wider flex items-center gap-2">
               Alle Rezensionen
-              <span className="font-mono text-slate-300">({reviews.length})</span>
+              <span className="tabular-nums">({reviews.length})</span>
             </h3>
 
             {loading ? (
               <div className="space-y-2">
-                {[1,2].map(i => <div key={i} className="h-20 rounded-xl shimmer" />)}
+                {[1,2].map(i => <div key={i} className="h-20 rounded-xl shimmer border border-ink-primary/5" />)}
               </div>
             ) : reviews.length === 0 ? (
-              <div className="text-center py-8 text-slate-300 text-xs space-y-1">
-                <MessageSquare className="w-8 h-8 mx-auto text-slate-700 mb-2" />
-                Noch keine Rezensionen. Sei der Erste!
+              <div className="text-center py-8 text-ink-muted text-xs space-y-1">
+                <MessageSquare className="w-7 h-7 mx-auto text-ink-faint mb-2" />
+                <p className="font-serif italic text-sm">Noch keine Rezensionen. Sei der Erste!</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -577,15 +445,14 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                   return (
                     <div
                       key={rev.id}
-                      className={`p-4 rounded-2xl border space-y-2.5 relative group transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
-                        chef ? 'chef-review-card' : 'bg-theater-950/60 border-white/10'
+                      className={`p-4 rounded-xl border space-y-2.5 relative group transition-colors ${
+                        chef ? 'chef-review-card' : 'bg-theater-950 border-ink-primary/10'
                       }`}
                     >
-                      {/* Chef Banner */}
                       {chef && (
-                        <div className="flex items-center gap-2 pb-2 border-b border-cinema-gold/20">
-                          <Crown className="w-4 h-4 text-cinema-gold fill-cinema-gold" />
-                          <span className="text-[11px] font-semibold text-cinema-gold uppercase tracking-widest neon-text-gold">
+                        <div className="flex items-center gap-2 pb-2 border-b border-cinema-gold/25">
+                          <Crown className="w-3.5 h-3.5 text-cinema-gold fill-cinema-gold" />
+                          <span className="font-mono text-[10px] font-bold text-cinema-gold uppercase tracking-widest">
                             Chef's Pick
                           </span>
                           <span className="chef-badge ml-auto">
@@ -595,39 +462,38 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                         </div>
                       )}
 
-                      {/* Author row */}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                          <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-md ${
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-bold ${
                             chef
-                              ? 'bg-gradient-to-tr from-cinema-gold to-amber-500 text-theater-950'
-                              : 'bg-gradient-to-tr from-cinema-red to-amber-600'
+                              ? 'bg-cinema-gold text-theater-950'
+                              : 'bg-cinema-red text-ink-primary'
                           }`}>
                             {rev.username ? rev.username.substring(0, 2).toUpperCase() : 'U'}
                           </div>
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className={`text-xs font-bold ${chef ? 'text-cinema-gold' : 'text-white'}`}>
+                              <span className={`text-xs font-bold ${chef ? 'text-cinema-gold' : 'text-ink-primary'}`}>
                                 {rev.username || 'Suppenstudios Nutzer'}
                               </span>
                             </div>
-                            <span className="text-[10px] text-slate-300">
+                            <span className="font-mono text-[10px] text-ink-faint">
                               {formatReviewDate(rev.created_at)}
                             </span>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className={`text-sm font-semibold flex items-center gap-1 ${chef ? 'text-cinema-gold neon-text-gold' : 'text-amber-400'}`}>
-                            <Star className={`w-3.5 h-3.5 ${chef ? 'fill-cinema-gold text-cinema-gold' : 'fill-amber-400 text-amber-400'}`} />
+                          <span className="font-mono text-sm font-bold flex items-center gap-1 text-cinema-gold tabular-nums">
+                            <Star className="w-3.5 h-3.5 fill-cinema-gold text-cinema-gold" />
                             <span>{rev.rating}</span>
-                            <span className="text-xs font-normal text-slate-300">/10</span>
+                            <span className="text-xs font-normal text-ink-muted">/10</span>
                           </span>
 
                           {isOwn && (
                             <button
                               onClick={() => handleDelete(rev.id)}
-                              className="p-1 text-slate-600 hover:text-red-400 rounded transition-colors opacity-0 group-hover:opacity-100"
+                              className="p-1 text-ink-faint hover:text-cinema-red rounded transition-colors opacity-0 group-hover:opacity-100"
                               title="Rezension löschen"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -636,28 +502,27 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                         </div>
                       </div>
 
-                      {/* Review text & tags */}
                       {spoiler && !revealed ? (
                         <button
                           onClick={() => toggleSpoilerReveal(rev.id)}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-amber-500/8 border border-amber-500/20 text-amber-400 text-xs font-semibold hover:bg-amber-500/15 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
+                          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg bg-cinema-gold/10 border border-cinema-gold/30 text-cinema-gold font-mono text-[10px] uppercase tracking-wider font-bold hover:bg-cinema-gold/15 transition-colors"
                         >
                           <EyeOff className="w-3.5 h-3.5" />
-                          Spoiler verborgen — klicke zum Anzeigen
+                          Spoiler verborgen · Anzeigen
                         </button>
                       ) : (
                         <>
                           {revText && (
                             <div className="relative">
-                              <p className={`text-xs leading-relaxed pl-1 ${chef ? 'text-amber-50' : 'text-slate-300'}`}>
+                              <p className={`font-serif text-sm leading-relaxed pl-0.5 ${chef ? 'text-ink-primary' : 'text-ink-secondary'}`}>
                                 {revText}
                               </p>
                               {spoiler && revealed && (
                                 <button
                                   onClick={() => toggleSpoilerReveal(rev.id)}
-                                  className="mt-1 text-[10px] text-amber-500 hover:text-amber-400 flex items-center gap-1 transition-colors"
+                                  className="mt-1 font-mono text-[10px] uppercase tracking-wider text-cinema-gold hover:underline flex items-center gap-1"
                                 >
-                                  <Eye className="w-3 h-3" /> Spoiler wieder verbergen
+                                  <Eye className="w-3 h-3" /> Spoiler verbergen
                                 </button>
                               )}
                             </div>
@@ -668,7 +533,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                               {parsedTags.map(tagId => (
                                 <span
                                   key={tagId}
-                                  className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-theater-900 border border-white/10 text-slate-300"
+                                  className="font-mono text-[9px] font-medium px-2 py-0.5 rounded bg-theater-900 border border-ink-primary/10 text-ink-secondary"
                                 >
                                   {resolveReviewTag(tagId).label}
                                 </span>
@@ -677,35 +542,34 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                           )}
 
                           {!revText && parsedTags.length === 0 && (
-                            <p className="text-[11px] text-slate-300 italic">Nur Sternebewertung</p>
+                            <p className="font-serif text-xs text-ink-muted italic">Nur Sternebewertung</p>
                           )}
 
                           {!revText && spoiler && revealed && (
                             <button
                               onClick={() => toggleSpoilerReveal(rev.id)}
-                              className="mt-1 text-[10px] text-amber-500 hover:text-amber-400 flex items-center gap-1 transition-colors"
+                              className="mt-1 font-mono text-[10px] uppercase tracking-wider text-cinema-gold hover:underline flex items-center gap-1"
                             >
-                              <Eye className="w-3 h-3" /> Spoiler wieder verbergen
+                              <Eye className="w-3 h-3" /> Spoiler verbergen
                             </button>
                           )}
                         </>
                       )}
 
-                      {/* Helpful vote */}
                       {!isOwn && (
-                        <div className="flex justify-end pt-1 border-t border-white/5">
+                        <div className="flex justify-end pt-2 border-t border-ink-primary/10">
                           <button
                             onClick={() => toggleHelpful(rev.id)}
-                            className={`flex items-center gap-1.5 text-[10px] font-semibold px-2.5 py-1 rounded-lg transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+                            className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-md border transition-colors ${
                               rev._helpfulLocal
-                                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25'
-                                : 'text-slate-300 hover:text-slate-300 border border-transparent hover:border-white/10'
+                                ? 'bg-cinema-green/15 text-cinema-green border-cinema-green/35'
+                                : 'text-ink-muted hover:text-ink-primary border-transparent hover:border-ink-primary/15'
                             }`}
                           >
-                            <ThumbsUp className={`w-3 h-3 ${rev._helpfulLocal ? 'fill-emerald-400' : ''}`} />
+                            <ThumbsUp className={`w-3 h-3 ${rev._helpfulLocal ? 'fill-cinema-green' : ''}`} />
                             Hilfreich
                             {(rev._helpfulCount ?? 0) > 0 && (
-                              <span className="ml-0.5 opacity-70">({rev._helpfulCount})</span>
+                              <span className="ml-0.5 opacity-80">({rev._helpfulCount})</span>
                             )}
                           </button>
                         </div>

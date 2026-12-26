@@ -57,7 +57,7 @@ export const MoviePoster: React.FC<MoviePosterProps> = ({
         } ${className}`}
       >
         <div
-          className={`rounded-full bg-cinema-red/25 border border-cinema-gold/40 text-cinema-gold flex items-center justify-center shrink-0 ${
+          className={`rounded-lg bg-cinema-red/15 border border-cinema-gold/40 text-cinema-gold flex items-center justify-center shrink-0 ${
             compact ? 'w-6 h-6' : 'w-10 h-10'
           }`}
         >
@@ -65,11 +65,11 @@ export const MoviePoster: React.FC<MoviePosterProps> = ({
         </div>
         {!compact && (
           <div className="space-y-0.5 max-w-full px-1">
-            <div className="font-display font-bold text-xs text-amber-100 leading-tight line-clamp-2">
+            <div className="font-display font-bold text-xs text-ink-primary leading-tight line-clamp-2">
               {title}
             </div>
             {year && (
-              <div className="font-mono text-[10px] tracking-widest text-cinema-gold/80 uppercase">
+              <div className="font-mono text-[10px] tracking-widest text-cinema-gold/90 uppercase">
                 {year}
               </div>
             )}

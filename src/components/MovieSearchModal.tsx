@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, X, Star, Plus, Film, Loader2, Music, SlidersHorizontal, Clock, ArrowUpDown, Sparkles, RotateCcw, Check, Info, ChevronDown, ChevronUp } from 'lucide-react';
+import { Search, X, Star, Plus, Film, Loader2, Music, SlidersHorizontal, Clock, ArrowUpDown, RotateCcw, Check, Info, ChevronDown, ChevronUp } from 'lucide-react';
 import { SearchMovieResult } from '../types/game.js';
 import { soundFx } from '../services/soundEffects.js';
 import { MoviePoster } from './MoviePoster.js';
@@ -64,7 +64,6 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
     });
   };
 
-  // Active filters count
   const activeFiltersCount = useMemo(() => {
     let count = 0;
     if (selectedGenre !== 'Alle') count++;
@@ -103,7 +102,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
         if (!cancelled) {
           setResults(data || []);
         }
-      } catch (err) {
+      } catch {
         if (!cancelled) {
           setError('Konnte Filme nicht laden');
         }
@@ -127,49 +126,49 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 animate-in fade-in">
-      {/* Backdrop */}
-      <div 
-        className="fixed -inset-10 bg-black/80 backdrop-blur-md cursor-pointer"
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 animate-fadeIn">
+      <div
+        className="fixed -inset-10 bg-black/80 cursor-pointer"
         onClick={onClose}
       />
 
-      <div className="relative z-10 w-full max-w-3xl max-h-[90vh] glass-panel rounded-2xl sm:rounded-3xl flex flex-col border border-white/10 shadow-2xl overflow-hidden">
+      <div className="relative z-10 w-full max-w-3xl max-h-[90vh] glass-panel rounded-xl flex flex-col border-ink-primary/15 overflow-hidden">
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 border-b border-white/10 relative bg-theater-900/60 shrink-0">
+        <div className="p-4 sm:p-5 border-b border-ink-primary/10 bg-theater-900 shrink-0">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-cinema-red/20 border border-cinema-red/30 flex items-center justify-center text-cinema-red">
+              <div className="w-8 h-8 rounded-lg bg-cinema-red/15 border border-cinema-red/40 flex items-center justify-center text-cinema-red">
                 <Film className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-display font-bold text-base sm:text-lg text-white">Film suchen & vorschlagen</h3>
-                <p className="text-[11px] text-slate-400">Finde Filme mit vollständiger Beschreibung & Details</p>
+                <h3 className="font-display font-bold text-base sm:text-lg text-ink-primary">Film suchen &amp; vorschlagen</h3>
+                <p className="text-[11px] text-ink-muted">Finde Filme mit vollständiger Beschreibung &amp; Details</p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-white rounded-lg bg-theater-900/80 hover:bg-theater-800 border border-white/5 transition-colors"
+              className="p-1.5 text-ink-muted hover:text-ink-primary rounded-lg bg-theater-950 hover:bg-theater-850 border border-ink-primary/10 transition-colors"
+              aria-label="Schließen"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Search Input Bar */}
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" />
             <input
               type="text"
               autoFocus
               placeholder="Film oder Serie suchen..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full bg-theater-950 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cinema-red transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
+              className="w-full bg-theater-950 border border-ink-primary/15 rounded-lg pl-10 pr-10 py-2.5 text-sm text-ink-primary placeholder:text-ink-faint focus:outline-none focus:border-cinema-red transition-colors"
             />
             {query ? (
               <button
                 onClick={() => setQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-ink-muted hover:text-ink-primary"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -180,23 +179,21 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
 
           {/* Quick Filter Row */}
           <div className="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar py-1">
-            {/* Toggle Advanced Filters Button */}
             <button
               onClick={() => {
                 soundFx.playPop();
                 setShowAdvancedFilters(prev => !prev);
               }}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-wider font-bold shrink-0 transition-colors border ${
                 showAdvancedFilters || activeFiltersCount > 0
-                  ? 'bg-theater-800 border-cinema-red/40 text-cinema-red'
-                  : 'bg-theater-900 border-white/10 text-slate-300 hover:text-white hover:bg-theater-850'
+                  ? 'bg-cinema-red/15 border-cinema-red/50 text-cinema-red'
+                  : 'bg-theater-950 border-ink-primary/10 text-ink-secondary hover:text-ink-primary hover:bg-theater-850'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Filter {activeFiltersCount > 0 && `(${activeFiltersCount})`}</span>
             </button>
 
-            {/* Quick Genre Chips */}
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {GENRES.slice(0, 8).map((genre) => {
                 const isSelected = selectedGenre === genre;
@@ -207,10 +204,10 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                       soundFx.playPop();
                       setSelectedGenre(genre);
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border ${
+                    className={`px-2.5 py-1 rounded-md font-mono text-[10px] uppercase tracking-wider font-medium whitespace-nowrap transition-colors border ${
                       isSelected
-                        ? 'bg-cinema-red text-white border-cinema-red shadow-sm shadow-cinema-red/20'
-                        : 'bg-theater-900/90 text-slate-400 border-white/5 hover:text-slate-200 hover:bg-theater-850'
+                        ? 'bg-cinema-red text-ink-primary border-cinema-red'
+                        : 'bg-theater-950 text-ink-muted border-ink-primary/10 hover:text-ink-primary hover:bg-theater-850'
                     }`}
                   >
                     {genre}
@@ -222,10 +219,9 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
 
           {/* Collapsible Advanced Filters Drawer */}
           {showAdvancedFilters && (
-            <div className="mt-3 p-3.5 rounded-2xl bg-theater-950/80 border border-white/10 space-y-3 animate-in fade-in slide-in-from-top-2">
-              {/* All Genres Row */}
+            <div className="mt-3 p-3.5 rounded-lg bg-theater-950 border border-ink-primary/10 space-y-3 animate-fadeIn">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted block mb-1.5">
                   Kategorie / Genre
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -238,10 +234,10 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                           soundFx.playPop();
                           setSelectedGenre(genre);
                         }}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 border ${
+                        className={`px-2.5 py-1 rounded-md font-mono text-[10px] uppercase tracking-wider font-medium transition-colors border ${
                           isSelected
-                            ? 'bg-cinema-red text-white border-cinema-red shadow-sm'
-                            : 'bg-theater-900 text-slate-400 border-white/5 hover:text-slate-200 hover:bg-theater-850'
+                            ? 'bg-cinema-red text-ink-primary border-cinema-red'
+                            : 'bg-theater-900 text-ink-muted border-ink-primary/10 hover:text-ink-primary hover:bg-theater-850'
                         }`}
                       >
                         {genre}
@@ -251,47 +247,39 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 border-t border-white/5">
-                {/* Soundtrack / Filmmusik */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-ink-primary/10">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1 mb-1.5">
-                    <Music className="w-3 h-3 text-purple-400" /> Filmmusik
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1 mb-1.5">
+                    <Music className="w-3 h-3 text-cinema-gold" /> Filmmusik
                   </span>
                   <div className="grid grid-cols-2 gap-1">
                     <button
-                      onClick={() => {
-                        soundFx.playPop();
-                        setSoundtrackOnly(false);
-                      }}
-                      className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center ${
+                      onClick={() => { soundFx.playPop(); setSoundtrackOnly(false); }}
+                      className={`py-1 px-1 rounded-md font-mono text-[10px] font-bold border transition-colors text-center ${
                         !soundtrackOnly
-                          ? 'bg-theater-800 text-white border-white/20'
-                          : 'bg-theater-900 text-slate-400 border-white/5 hover:text-white hover:bg-theater-850'
+                          ? 'bg-theater-800 text-ink-primary border-ink-primary/25'
+                          : 'bg-theater-900 text-ink-muted border-ink-primary/10 hover:text-ink-primary'
                       }`}
                     >
                       Alle
                     </button>
                     <button
-                      onClick={() => {
-                        soundFx.playPop();
-                        setSoundtrackOnly(true);
-                      }}
-                      className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center flex items-center justify-center gap-1 ${
+                      onClick={() => { soundFx.playPop(); setSoundtrackOnly(true); }}
+                      className={`py-1 px-1 rounded-md font-mono text-[10px] font-bold border transition-colors text-center flex items-center justify-center gap-1 ${
                         soundtrackOnly
-                          ? 'bg-purple-600 text-white border-purple-400 font-semibold shadow-sm shadow-purple-500/30'
-                          : 'bg-theater-900 text-slate-400 border-white/5 hover:text-white hover:bg-theater-850'
+                          ? 'bg-cinema-gold text-theater-950 border-cinema-gold'
+                          : 'bg-theater-900 text-ink-muted border-ink-primary/10 hover:text-ink-primary'
                       }`}
                     >
                       <Music className="w-3 h-3" />
-                      <span>Highlights</span>
+                      <span>Score</span>
                     </button>
                   </div>
                 </div>
 
-                {/* Min Rating */}
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1 mb-1.5">
-                    <Star className="w-3 h-3 text-cinema-gold" /> Mindestbewertung
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1 mb-1.5">
+                    <Star className="w-3 h-3 text-cinema-gold" /> Bewertung
                   </span>
                   <div className="grid grid-cols-4 gap-1">
                     {[
@@ -302,14 +290,11 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                     ].map((item) => (
                       <button
                         key={item.val}
-                        onClick={() => {
-                          soundFx.playPop();
-                          setMinRating(item.val);
-                        }}
-                        className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center ${
+                        onClick={() => { soundFx.playPop(); setMinRating(item.val); }}
+                        className={`py-1 px-1 rounded-md font-mono text-[10px] font-bold border transition-colors text-center ${
                           minRating === item.val
-                            ? 'bg-cinema-gold text-theater-950 border-cinema-gold font-semibold'
-                            : 'bg-theater-900 text-slate-400 border-white/5 hover:text-white hover:bg-theater-850'
+                            ? 'bg-cinema-gold text-theater-950 border-cinema-gold'
+                            : 'bg-theater-900 text-ink-muted border-ink-primary/10 hover:text-ink-primary'
                         }`}
                       >
                         {item.label}
@@ -318,28 +303,24 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                   </div>
                 </div>
 
-                {/* Runtime / Length */}
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1 mb-1.5">
-                    <Clock className="w-3 h-3 text-cinema-neon" /> Spielfilmlänge
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1 mb-1.5">
+                    <Clock className="w-3 h-3 text-cinema-red" /> Länge
                   </span>
                   <div className="grid grid-cols-4 gap-1">
                     {[
                       { val: 'all', label: 'Alle' },
-                      { val: 'short', label: '< 100m' },
+                      { val: 'short', label: '<100' },
                       { val: 'medium', label: '100-140' },
-                      { val: 'long', label: '> 140m' }
+                      { val: 'long', label: '>140' }
                     ].map((item) => (
                       <button
                         key={item.val}
-                        onClick={() => {
-                          soundFx.playPop();
-                          setRuntimeFilter(item.val as RuntimeFilter);
-                        }}
-                        className={`py-1 px-1 rounded-lg text-[11px] font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 text-center ${
+                        onClick={() => { soundFx.playPop(); setRuntimeFilter(item.val as RuntimeFilter); }}
+                        className={`py-1 px-1 rounded-md font-mono text-[10px] font-bold border transition-colors text-center ${
                           runtimeFilter === item.val
-                            ? 'bg-cinema-neon text-theater-950 border-cinema-neon font-semibold'
-                            : 'bg-theater-900 text-slate-400 border-white/5 hover:text-white hover:bg-theater-850'
+                            ? 'bg-cinema-red text-ink-primary border-cinema-red'
+                            : 'bg-theater-900 text-ink-muted border-ink-primary/10 hover:text-ink-primary'
                         }`}
                       >
                         {item.label}
@@ -348,18 +329,14 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                   </div>
                 </div>
 
-                {/* Sort Option */}
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1 mb-1.5">
-                    <ArrowUpDown className="w-3 h-3 text-slate-300" /> Sortierung
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1 mb-1.5">
+                    <ArrowUpDown className="w-3 h-3 text-ink-secondary" /> Sortierung
                   </span>
                   <select
                     value={sortBy}
-                    onChange={(e) => {
-                      soundFx.playPop();
-                      setSortBy(e.target.value as SortOption);
-                    }}
-                    className="w-full bg-theater-900 text-xs font-semibold text-white border border-white/10 rounded-lg p-1.5 focus:outline-none focus:border-cinema-red"
+                    onChange={(e) => { soundFx.playPop(); setSortBy(e.target.value as SortOption); }}
+                    className="w-full bg-theater-900 text-xs font-semibold text-ink-primary border border-ink-primary/15 rounded-md p-1.5 focus:outline-none focus:border-cinema-red"
                   >
                     <option value="popularity">Beliebteste</option>
                     <option value="rating">Beste Bewertung</option>
@@ -369,18 +346,15 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                 </div>
               </div>
 
-              {/* Reset Bar */}
               {activeFiltersCount > 0 && (
-                <div className="flex items-center justify-between pt-2 border-t border-white/5 text-xs">
-                  <span className="text-slate-400 text-[11px]">
-                    {activeFiltersCount} {activeFiltersCount === 1 ? 'Filter' : 'Filter'} aktiv
-                  </span>
+                <div className="flex items-center justify-between pt-2 border-t border-ink-primary/10 font-mono text-[10px] uppercase tracking-wider">
+                  <span className="text-ink-muted">{activeFiltersCount} Filter aktiv</span>
                   <button
                     onClick={handleResetFilters}
-                    className="flex items-center gap-1 text-cinema-red hover:text-red-400 font-semibold"
+                    className="flex items-center gap-1 text-cinema-red hover:underline font-bold"
                   >
                     <RotateCcw className="w-3 h-3" />
-                    <span>Alle Filter zurücksetzen</span>
+                    <span>Zurücksetzen</span>
                   </button>
                 </div>
               )}
@@ -391,20 +365,20 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
         {/* Results List */}
         <div className="flex-1 overflow-y-auto p-3 sm:p-5 space-y-3">
           {error && (
-            <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-xs text-center">
+            <div className="p-4 rounded-lg bg-cinema-red/10 border border-cinema-red/35 text-ink-primary text-xs text-center">
               {error}
             </div>
           )}
 
           {!loading && results.length === 0 && (
-            <div className="py-12 text-center text-slate-400">
-              <Film className="w-10 h-10 mx-auto text-slate-600 mb-2" />
+            <div className="py-12 text-center text-ink-muted">
+              <Film className="w-9 h-9 mx-auto text-ink-faint mb-2" />
               <p className="text-sm font-medium">Keine passenden Filme für diese Kriterien gefunden</p>
-              <p className="text-xs text-slate-300 mt-1">Versuche andere Filter oder einen kürzeren Suchbegriff</p>
+              <p className="text-xs text-ink-faint mt-1">Versuche andere Filter oder einen kürzeren Suchbegriff</p>
               {activeFiltersCount > 0 && (
                 <button
                   onClick={handleResetFilters}
-                  className="mt-3 px-3 py-1.5 bg-theater-800 hover:bg-theater-700 text-xs text-white rounded-lg border border-white/10 inline-flex items-center gap-1.5"
+                  className="mt-3 px-3 py-1.5 bg-theater-850 hover:bg-theater-800 text-xs text-ink-primary rounded-lg border border-ink-primary/15 inline-flex items-center gap-1.5"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Filter zurücksetzen</span>
@@ -416,20 +390,20 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
           {results.map((movie) => {
             const isAdded = alreadyAddedIds.includes(movie.id);
             const isExpanded = expandedPlotIds.has(movie.id);
-            const plotText = movie.plot || "Keine Inhaltsangabe verfügbar.";
+            const plotText = movie.plot || 'Keine Inhaltsangabe verfügbar.';
             const isLongPlot = plotText.length > 110;
 
             return (
               <div
                 key={movie.id}
-                className={`flex gap-3.5 p-3 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+                className={`flex gap-3.5 p-3 rounded-xl border transition-colors ${
                   isAdded
-                    ? 'bg-theater-900/40 border-white/5 opacity-60'
-                    : 'bg-theater-900/70 border-white/10 hover:border-cinema-red/40 hover:bg-theater-850/80 shadow-md'
+                    ? 'bg-theater-950 border-ink-primary/5 opacity-60'
+                    : 'bg-theater-950 border-ink-primary/10 hover:border-cinema-gold/40'
                 }`}
               >
                 <div
-                  className="relative cursor-pointer shrink-0 w-16 sm:w-20 h-24 sm:h-28 rounded-xl overflow-hidden shadow-md bg-theater-950 cinema-poster-frame"
+                  className="relative cursor-pointer shrink-0 w-16 sm:w-20 h-24 sm:h-28 rounded-lg overflow-hidden bg-theater-900 cinema-poster-frame"
                   onClick={() => setPreviewMovie(movie)}
                   title="Klicken für Filmdetails"
                 >
@@ -439,7 +413,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                     year={movie.year}
                     imgClassName="w-full h-full object-cover hover:opacity-90 transition-opacity"
                   />
-                  <div className="absolute bottom-1 right-1 p-1 rounded-md bg-theater-950/80 text-slate-300 backdrop-blur-sm sm:hidden">
+                  <div className="absolute bottom-1 right-1 p-1 rounded bg-theater-950/90 text-ink-secondary sm:hidden">
                     <Info className="w-3 h-3" />
                   </div>
                 </div>
@@ -447,28 +421,27 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                 <div className="flex-1 min-w-0 flex flex-col justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h4 
+                      <h4
                         onClick={() => setPreviewMovie(movie)}
-                        className="font-display font-bold text-sm sm:text-base text-white hover:text-cinema-red cursor-pointer truncate transition-colors"
+                        className="font-display font-bold text-sm sm:text-base text-ink-primary hover:text-cinema-red cursor-pointer truncate transition-colors"
                         title="Klicken für Filmdetails"
                       >
                         {movie.title}
                       </h4>
-                      <span className="text-xs font-semibold text-slate-400 bg-theater-950 px-2 py-0.5 rounded-md shrink-0 border border-white/5">
+                      <span className="font-mono text-[11px] font-semibold text-ink-muted bg-theater-900 px-2 py-0.5 rounded-md shrink-0 border border-ink-primary/10 tabular-nums">
                         {movie.year}
                       </span>
                     </div>
 
-                    {/* Badges & Meta */}
                     <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
-                      <div className="flex items-center gap-1 text-cinema-gold text-xs font-bold bg-theater-950 px-2 py-0.5 rounded border border-cinema-gold/20">
-                        <Star className="w-3.5 h-3.5 fill-cinema-gold" />
+                      <div className="flex items-center gap-1 text-cinema-gold font-mono text-[11px] font-bold bg-theater-900 px-2 py-0.5 rounded-md border border-cinema-gold/30 tabular-nums">
+                        <Star className="w-3 h-3 fill-cinema-gold" />
                         <span>{movie.rating}</span>
                       </div>
 
                       {movie.runtime && (
-                        <div className="flex items-center gap-1 text-slate-300 text-[11px] bg-theater-950 px-2 py-0.5 rounded border border-white/5">
-                          <Clock className="w-3 h-3 text-slate-400" />
+                        <div className="flex items-center gap-1 text-ink-secondary font-mono text-[10px] bg-theater-900 px-2 py-0.5 rounded-md border border-ink-primary/10">
+                          <Clock className="w-3 h-3 text-ink-muted" />
                           <span>{movie.runtime}</span>
                         </div>
                       )}
@@ -476,22 +449,21 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                       {movie.genre.slice(0, 2).map((g) => (
                         <span
                           key={g}
-                          className="text-[10px] bg-theater-800 text-slate-300 px-1.5 py-0.5 rounded border border-white/5"
+                          className="font-mono text-[9px] uppercase tracking-wider bg-theater-850 text-ink-secondary px-1.5 py-0.5 rounded-md border border-ink-primary/10"
                         >
                           {g}
                         </span>
                       ))}
 
                       {movie.soundtrackHighlight && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold bg-purple-950/80 text-purple-300 px-2 py-0.5 rounded border border-purple-500/30">
-                          <Music className="w-2.5 h-2.5 text-purple-400" />
+                        <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider font-semibold bg-cinema-gold/10 text-cinema-gold px-2 py-0.5 rounded-md border border-cinema-gold/30">
+                          <Music className="w-2.5 h-2.5 text-cinema-gold" />
                           <span>{movie.soundtrackHighlight}</span>
                         </span>
                       )}
                     </div>
 
-                    {/* Movie Plot with Expand / Collapse */}
-                    <div className="mt-2 text-xs text-slate-300 leading-relaxed bg-theater-950/40 p-2 rounded-xl border border-white/5">
+                    <div className="mt-2 font-serif text-xs text-ink-secondary leading-relaxed bg-theater-900 p-2.5 rounded-lg border border-ink-primary/10">
                       <p className={isExpanded ? '' : 'line-clamp-2'}>
                         {plotText}
                       </p>
@@ -499,7 +471,7 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                         <button
                           type="button"
                           onClick={(e) => togglePlot(movie.id, e)}
-                          className="mt-1 text-[11px] font-bold text-cinema-red hover:text-red-300 flex items-center gap-0.5 transition-colors"
+                          className="mt-1 font-sans text-[11px] font-bold text-cinema-gold hover:underline flex items-center gap-0.5 transition-colors"
                         >
                           {isExpanded ? (
                             <>
@@ -521,10 +493,10 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setPreviewMovie(movie)}
-                      className="text-xs text-slate-400 hover:text-white flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-theater-800 transition-colors"
+                      className="text-xs text-ink-muted hover:text-ink-primary flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-theater-850 transition-colors"
                     >
-                      <Info className="w-3.5 h-3.5 text-cinema-neon" />
-                      <span>Details & Besetzung</span>
+                      <Info className="w-3.5 h-3.5 text-cinema-gold" />
+                      <span>Details &amp; Besetzung</span>
                     </button>
 
                     <button
@@ -533,10 +505,10 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
                         soundFx.playPop();
                         onSelectMovie(movie);
                       }}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-colors ${
                         isAdded
-                          ? 'bg-slate-800 text-slate-300 cursor-not-allowed'
-                          : 'bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white shadow-md shadow-cinema-red/20 active:scale-[0.97]'
+                          ? 'bg-theater-850 text-ink-muted border-ink-primary/10 cursor-not-allowed'
+                          : 'bg-cinema-red hover:bg-cinema-red-hover text-ink-primary border-cinema-red'
                       }`}
                     >
                       {isAdded ? (
@@ -568,4 +540,3 @@ export const MovieSearchModal: React.FC<MovieSearchModalProps> = ({
     </div>
   );
 };
-

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Copy, Check, QrCode, MessageCircle, Sparkles } from 'lucide-react';
+import { X, Copy, Check, QrCode, MessageCircle } from 'lucide-react';
 import { soundFx } from '../services/soundEffects.js';
 
 interface ShareModalProps {
@@ -29,36 +29,36 @@ export const ShareModal: React.FC<ShareModalProps> = ({ roomCode, isOpen, onClos
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
-  // QR code image URL from public api
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(shareUrl)}&color=ffffff&bgcolor=111726`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(shareUrl)}&color=F6F1EA&bgcolor=16181D`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-in fade-in">
-      <div 
-        className="fixed -inset-10 bg-black/75 backdrop-blur-md cursor-pointer"
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 animate-fadeIn">
+      <div
+        className="fixed -inset-10 bg-black/80 cursor-pointer"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-md glass-panel rounded-2xl p-6 border border-white/10 shadow-2xl">
+      <div className="relative z-10 w-full max-w-md glass-panel rounded-xl p-6 border-ink-primary/15">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-lg bg-theater-900/60 hover:bg-theater-800 transition-colors"
+          className="absolute top-4 right-4 p-2 text-ink-muted hover:text-ink-primary rounded-lg bg-theater-950 hover:bg-theater-850 border border-ink-primary/10 transition-colors"
+          aria-label="Schließen"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         <div className="text-center mb-6">
-          <div className="inline-flex p-3 rounded-2xl bg-cinema-red/10 border border-cinema-red/20 text-cinema-red mb-3">
-            <QrCode className="w-7 h-7" />
+          <div className="inline-flex p-2.5 rounded-lg bg-cinema-red/10 border border-cinema-red/40 text-cinema-red mb-3">
+            <QrCode className="w-6 h-6" />
           </div>
-          <h3 className="font-display font-bold text-xl text-white">Freunde einladen</h3>
-          <p className="text-sm text-slate-400 mt-1">
-            Teile den Link oder lass deine Freunde den QR-Code mit dem Handy scannen!
+          <h3 className="font-display font-bold text-2xl text-ink-primary">Freunde einladen</h3>
+          <p className="font-serif text-sm text-ink-muted mt-1">
+            Teile den Link oder lass deine Freunde den QR-Code scannen.
           </p>
         </div>
 
         {/* QR Code */}
-        <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-theater-900/80 border border-white/5 mb-6">
-          <div className="p-3 bg-theater-850 rounded-lg border border-white/10 shadow-inner">
+        <div className="flex flex-col items-center justify-center p-4 rounded-lg bg-theater-950 border border-ink-primary/10 mb-5">
+          <div className="p-2.5 bg-theater-900 rounded-lg border border-ink-primary/10">
             <img
               src={qrUrl}
               alt="Room QR Code"
@@ -66,29 +66,29 @@ export const ShareModal: React.FC<ShareModalProps> = ({ roomCode, isOpen, onClos
               loading="lazy"
             />
           </div>
-          <div className="mt-3 flex items-center gap-2.5">
-            <span className="text-xs text-slate-400 uppercase tracking-widest font-mono font-semibold">Raumcode:</span>
-            <span className="cinema-ticket-badge font-mono text-lg font-semibold text-cinema-gold tracking-widest tabular-nums px-4 py-1">
+          <div className="mt-4 flex items-center gap-2.5">
+            <span className="font-mono text-[10px] text-ink-muted uppercase tracking-widest">Raumcode:</span>
+            <span className="cinema-ticket-badge font-mono text-base font-bold text-cinema-gold tracking-[0.2em] tabular-nums px-4 py-1">
               {roomCode}
             </span>
           </div>
         </div>
 
         {/* Copy Link Input */}
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           <div className="flex items-center gap-2">
             <input
               type="text"
               readOnly
               value={shareUrl}
-              className="w-full bg-theater-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-slate-300 font-mono focus:outline-none focus:border-cinema-red select-all"
+              className="w-full bg-theater-950 border border-ink-primary/15 rounded-lg px-3.5 py-2.5 text-xs text-ink-secondary font-mono focus:outline-none focus:border-cinema-red select-all"
             />
             <button
               onClick={handleCopy}
-              className={`px-4 py-2.5 rounded-xl font-medium text-xs flex items-center gap-1.5 shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+              className={`px-4 py-2.5 rounded-lg font-semibold text-xs flex items-center gap-1.5 shrink-0 border transition-colors ${
                 copied
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-cinema-red hover:bg-red-700 text-white shadow-lg shadow-cinema-red/20 active:scale-[0.97]'
+                  ? 'bg-cinema-green/15 text-cinema-green border-cinema-green/40'
+                  : 'bg-cinema-red hover:bg-cinema-red-hover text-ink-primary border-cinema-red'
               }`}
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -98,7 +98,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ roomCode, isOpen, onClos
 
           <button
             onClick={handleWhatsApp}
-            className="w-full py-2.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#25D366] text-xs font-semibold flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-98"
+            className="w-full py-2.5 rounded-lg bg-cinema-green/15 hover:bg-cinema-green/25 border border-cinema-green/40 text-cinema-green text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Über WhatsApp teilen</span>

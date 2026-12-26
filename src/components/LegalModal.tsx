@@ -18,8 +18,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, initial
       appName="Movie-Bite"
       extraAttribution={
         <div className="pt-2 border-t border-white/10">
-          <h4 className="font-semibold text-slate-100">TMDB Attribution</h4>
-          <p className="text-xs text-slate-400 mt-1">
+          <h4 className="font-semibold text-ink-primary">TMDB Attribution</h4>
+          <p className="text-xs text-ink-muted mt-1">
             This product uses the TMDB API but is not endorsed or certified by TMDB.
           </p>
         </div>

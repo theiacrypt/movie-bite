@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  Flame, RefreshCw, Crown, Star, Heart, MessageSquare,
-  ThumbsUp, Film, Sparkles, Quote, AlertTriangle
+  Flame, RefreshCw, Crown, Star, MessageSquare,
+  ThumbsUp, Sparkles, Quote, AlertTriangle
 } from 'lucide-react';
 import { suppenstudiosAuth, Review, isChefUser } from '../services/suppenstudiosAuth.js';
 import { parseReviewContent, formatReviewDate, ReviewTagSentiment } from '../utils/reviewParser.js';
@@ -13,15 +13,12 @@ interface TrendingReviewsProps {
   onOpenReview?: (movieId: string, movieTitle: string, moviePoster?: string) => void;
 }
 
-/** Weighted shuffle: Reviews mit mehr helpful_count erscheinen öfter, aber nie deterministisch */
 function weightedShuffle(reviews: Review[], count: number): Review[] {
   if (reviews.length === 0) return [];
 
-  // Gewichtete Zufalls-Scores: helpful_count * Gewichtsfaktor + Zufall
   const scored = reviews.map(r => {
     const likes   = (r as any).helpful_count ?? 0;
     const isChef  = isChefUser(r);
-    // Chef bekommt +4 Bonus, dann weighted random
     const score   = (likes * 2.5) + (isChef ? 4 : 0) + Math.random() * 6;
     return { review: r, score };
   });
@@ -33,17 +30,16 @@ function weightedShuffle(reviews: Review[], count: number): Review[] {
 }
 
 function tagPillClass(type: ReviewTagSentiment) {
-  if (type === 'positive') return 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20';
-  if (type === 'negative') return 'bg-red-500/10 text-red-300 border-red-500/20';
-  return 'bg-white/5 text-slate-300 border-white/10';
+  if (type === 'positive') return 'bg-cinema-green/10 text-cinema-green border-cinema-green/30';
+  if (type === 'negative') return 'bg-cinema-red/10 text-cinema-red border-cinema-red/30';
+  return 'bg-theater-850 text-ink-secondary border-ink-primary/10';
 }
 
-/** Gibt eine farbige Klasse basierend auf der Bewertung zurück */
 function ratingColor(rating: number) {
-  if (rating >= 8) return 'text-emerald-400';
+  if (rating >= 8) return 'text-cinema-green';
   if (rating >= 6) return 'text-cinema-gold';
-  if (rating >= 4) return 'text-amber-500';
-  return 'text-red-400';
+  if (rating >= 4) return 'text-cinema-amber';
+  return 'text-cinema-red';
 }
 
 export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }) => {
@@ -66,7 +62,6 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
     return () => { cancelled = true; };
   }, []);
 
-  // Re-shuffle whenever allReviews loads or shuffleCount changes
   useEffect(() => {
     if (allReviews.length > 0) {
       setDisplayed(weightedShuffle(allReviews, DISPLAY_COUNT));
@@ -91,13 +86,13 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
   if (loading) {
     return (
       <div className="w-full max-w-4xl mx-auto mt-8">
-        <div className="flex items-center gap-3 mb-4 px-1">
-          <Flame className="w-5 h-5 text-cinema-red animate-pulse" />
-          <span className="text-sm font-bold text-slate-300">Beliebte Rezensionen</span>
+        <div className="flex items-center gap-2.5 mb-4 px-1">
+          <Flame className="w-4 h-4 text-cinema-red animate-pulse" />
+          <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">Beliebte Rezensionen</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-44 rounded-2xl shimmer" />
+            <div key={i} className="h-44 rounded-xl shimmer border border-ink-primary/5" />
           ))}
         </div>
       </div>
@@ -108,22 +103,21 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
 
   return (
     <div className="w-full max-w-4xl mx-auto mt-8">
-
       {/* ─── Section header ───────────────────────── */}
-      <div className="flex items-center justify-between mb-4 px-1">
+      <div className="flex items-center justify-between mb-4 px-1 pt-4 editorial-ledger">
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-xl bg-cinema-red/15 border border-cinema-red/25">
+          <div className="p-1.5 rounded-lg bg-cinema-red/10 border border-cinema-red/35">
             <Flame className="w-4 h-4 text-cinema-red" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-white tracking-tight">Beliebte Rezensionen</h3>
-            <p className="text-[10px] text-slate-300">Täglich neu gemischt — Zufall entscheidet</p>
+            <h3 className="font-display text-base font-bold text-ink-primary tracking-tight">Beliebte Rezensionen</h3>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">Zufällig aus dem Archiv gemischt</p>
           </div>
         </div>
 
         <button
           onClick={handleShuffle}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-theater-800/80 hover:bg-theater-750 border border-white/8 hover:border-cinema-green/30 text-xs font-semibold text-slate-300 hover:text-cinema-green transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] group"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-theater-900 hover:bg-theater-850 border border-ink-primary/15 hover:border-cinema-gold/50 font-mono text-[10px] uppercase tracking-wider font-bold text-ink-secondary hover:text-ink-primary transition-colors group"
         >
           <RefreshCw className={`w-3.5 h-3.5 transition-transform duration-500 ${spinning ? 'rotate-180' : 'group-hover:rotate-90'}`} />
           Neu mischen
@@ -144,18 +138,17 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
             <div
               key={`${review.id}-${shuffleCount}`}
               onClick={() => onOpenReview?.(review.movie_id, review.movie_title, review.movie_poster)}
-              className={`flex flex-col rounded-2xl border overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 group animate-fadeIn cursor-pointer
-                ${isChef
-                  ? 'bg-theater-900/90 border-cinema-gold/30 hover:border-cinema-gold/60 shadow-sm shadow-cinema-gold/10'
-                  : 'bg-theater-900/60 border-white/8 hover:border-cinema-red/30'
-                }`}
-              style={{ animationDelay: `${idx * 60}ms` }}
+              className={`flex flex-col rounded-xl border overflow-hidden transition-colors group animate-fadeIn cursor-pointer bg-theater-900 ${
+                isChef
+                  ? 'border-cinema-gold/40 hover:border-cinema-gold'
+                  : 'border-ink-primary/10 hover:border-cinema-red/45'
+              }`}
+              style={{ animationDelay: `${idx * 50}ms` }}
             >
-              {/* Chef banner */}
               {isChef && (
-                <div className="flex items-center gap-1.5 px-3 py-1.5 bg-cinema-gold/8 border-b border-cinema-gold/15">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 bg-cinema-gold/10 border-b border-cinema-gold/25">
                   <Crown className="w-3 h-3 text-cinema-gold fill-cinema-gold" />
-                  <span className="text-[10px] font-semibold text-cinema-gold uppercase tracking-widest neon-text-gold">
+                  <span className="font-mono text-[10px] font-bold text-cinema-gold uppercase tracking-widest">
                     Chef's Pick
                   </span>
                   <Sparkles className="w-2.5 h-2.5 text-cinema-gold ml-auto" />
@@ -164,8 +157,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
 
               {/* Movie info row */}
               <div className="flex items-center gap-3 px-3 pt-3 pb-2">
-                {/* Poster thumbnail */}
-                <div className="w-9 h-12 rounded-lg overflow-hidden shrink-0 bg-theater-800 poster-scanlines cinema-poster-frame">
+                <div className="w-9 h-12 rounded-md overflow-hidden shrink-0 bg-theater-850 poster-scanlines cinema-poster-frame">
                   <MoviePoster
                     src={review.movie_poster}
                     title={review.movie_title}
@@ -175,19 +167,19 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <p className={`text-xs font-bold line-clamp-1 group-hover:text-cinema-red transition-colors ${isChef ? 'text-cinema-gold' : 'text-white'}`}>
+                  <p className={`font-display text-xs font-bold line-clamp-1 group-hover:text-cinema-red transition-colors ${isChef ? 'text-cinema-gold' : 'text-ink-primary'}`}>
                     {review.movie_title}
                   </p>
-                  <div className="flex items-center gap-1.5 mt-0.5">
+                  <div className="flex items-center gap-1 mt-0.5 font-mono tabular-nums">
                     <Star className={`w-3 h-3 ${ratingColor(review.rating)}`} />
-                    <span className={`text-xs font-semibold ${ratingColor(review.rating)}`}>
+                    <span className={`text-xs font-bold ${ratingColor(review.rating)}`}>
                       {review.rating}
                     </span>
-                    <span className="text-[10px] text-slate-300">/10</span>
+                    <span className="text-[10px] text-ink-muted">/10</span>
                   </div>
                 </div>
 
-                <MessageSquare className="w-3.5 h-3.5 text-slate-600 group-hover:text-cinema-red transition-colors shrink-0" />
+                <MessageSquare className="w-3.5 h-3.5 text-ink-faint group-hover:text-cinema-red transition-colors shrink-0" />
               </div>
 
               {/* Review text & tags */}
@@ -197,17 +189,17 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); toggleSpoiler(review.id); }}
-                      className="w-full text-[10px] text-amber-400 bg-amber-500/8 border border-amber-500/20 rounded-lg py-1.5 font-semibold hover:bg-amber-500/15 transition-colors flex items-center justify-center gap-1.5"
+                      className="w-full font-mono text-[10px] uppercase tracking-wider text-cinema-gold bg-cinema-gold/10 border border-cinema-gold/30 rounded-lg py-1.5 font-bold hover:bg-cinema-gold/15 transition-colors flex items-center justify-center gap-1.5"
                     >
-                      <AlertTriangle className="w-3 h-3 text-amber-400" />
-                      <span>Spoiler — Tippen zum Anzeigen</span>
+                      <AlertTriangle className="w-3 h-3 text-cinema-gold" />
+                      <span>Spoiler · Anzeigen</span>
                     </button>
                   ) : (
                     <div className="space-y-1.5">
                       {text && (
                         <div>
-                          <Quote className="w-3 h-3 text-slate-700 mb-1" />
-                          <p className={`text-[11px] leading-relaxed line-clamp-3 ${isChef ? 'text-amber-50' : 'text-slate-300'}`}>
+                          <Quote className="w-3 h-3 text-ink-faint mb-1" />
+                          <p className={`font-serif text-[12px] leading-relaxed line-clamp-3 ${isChef ? 'text-ink-primary' : 'text-ink-secondary'}`}>
                             {text}
                           </p>
                         </div>
@@ -217,13 +209,13 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                           {visibleTags.map(tag => (
                             <span
                               key={tag.id}
-                              className={`text-[9px] font-medium px-1.5 py-0.5 rounded-md border ${tagPillClass(tag.type)}`}
+                              className={`font-mono text-[9px] font-medium px-1.5 py-0.5 rounded border ${tagPillClass(tag.type)}`}
                             >
                               {tag.label}
                             </span>
                           ))}
                           {extraTagCount > 0 && (
-                            <span className="text-[9px] font-medium px-1.5 py-0.5 rounded-md bg-white/5 text-slate-400 border border-white/10">
+                            <span className="font-mono text-[9px] font-medium px-1.5 py-0.5 rounded bg-theater-850 text-ink-muted border border-ink-primary/10">
                               +{extraTagCount}
                             </span>
                           )}
@@ -233,7 +225,7 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                         <button
                           type="button"
                           onClick={(e) => { e.stopPropagation(); toggleSpoiler(review.id); }}
-                          className="text-[9px] text-amber-500 mt-1 hover:text-amber-400"
+                          className="font-mono text-[9px] uppercase tracking-wider text-cinema-gold mt-1 hover:underline"
                         >
                           Spoiler verbergen
                         </button>
@@ -241,32 +233,30 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
                     </div>
                   )
                 ) : (
-                  <p className="text-[11px] text-slate-300 italic">Nur Sternebewertung</p>
+                  <p className="font-serif text-[11px] text-ink-muted italic">Nur Sternebewertung</p>
                 )}
               </div>
 
               {/* Footer */}
-              <div className="flex items-center justify-between px-3 py-2 border-t border-white/5 mt-auto">
-                {/* Author */}
-                <div className="flex items-center gap-1.5">
-                  <div className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0 ${
+              <div className="flex items-center justify-between px-3 py-2 border-t border-ink-primary/10 mt-auto">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <div className={`w-5 h-5 rounded flex items-center justify-center font-mono text-[9px] font-bold shrink-0 ${
                     isChef
                       ? 'bg-cinema-gold text-theater-950'
-                      : 'bg-gradient-to-tr from-cinema-red/70 to-amber-600/70 text-white'
+                      : 'bg-cinema-red text-ink-primary'
                   }`}>
                     {isChef ? <Crown className="w-2.5 h-2.5" /> : (review.username?.substring(0, 1) ?? '?').toUpperCase()}
                   </div>
-                  <span className={`text-[10px] font-semibold ${isChef ? 'text-cinema-gold' : 'text-slate-300'}`}>
+                  <span className={`text-[10px] font-semibold truncate ${isChef ? 'text-cinema-gold' : 'text-ink-secondary'}`}>
                     {review.username ?? 'Anonym'}
                   </span>
-                  <span className="text-[9px] text-slate-600">
+                  <span className="font-mono text-[9px] text-ink-faint shrink-0">
                     · {formatReviewDate(review.created_at)}
                   </span>
                 </div>
 
-                {/* Helpful count */}
                 {likes > 0 && (
-                  <div className="flex items-center gap-1 text-[10px] text-slate-400 font-semibold">
+                  <div className="flex items-center gap-1 font-mono text-[10px] text-ink-muted font-semibold tabular-nums shrink-0">
                     <ThumbsUp className="w-3 h-3 text-cinema-green" />
                     <span>{likes}</span>
                   </div>
@@ -277,9 +267,8 @@ export const TrendingReviews: React.FC<TrendingReviewsProps> = ({ onOpenReview }
         })}
       </div>
 
-      {/* Footer hint */}
-      <p className="text-center text-[10px] text-slate-600 mt-4">
-        Klicke auf eine Karte · um alle Rezensionen zum Film zu sehen
+      <p className="text-center font-mono text-[10px] uppercase tracking-wider text-ink-faint mt-4">
+        Karten anklicken · alle Rezensionen öffnen
       </p>
     </div>
   );

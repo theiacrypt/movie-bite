@@ -4,9 +4,8 @@ import {
   X, Loader2, Clapperboard, Sparkles, Crown, TrendingUp,
   BookOpen, MessageSquare
 } from 'lucide-react';
-import { suppenstudiosAuth, UserSearchResult, FavoriteMovie, User, isChefUser } from '../services/suppenstudiosAuth.js';
+import { suppenstudiosAuth, UserSearchResult, User, isChefUser } from '../services/suppenstudiosAuth.js';
 import { searchMoviesUniversal } from '../services/movieSearch.js';
-import { tasteProfileService } from '../services/tasteProfile.js';
 import { soundFx } from '../services/soundEffects.js';
 import { MoviePoster } from './MoviePoster.js';
 
@@ -34,13 +33,11 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
 
-  // Movie state
   const [movieResults, setMovieResults] = useState<MovieResult[]>([]);
   const [movieLoading, setMovieLoading] = useState(false);
   const [movieError, setMovieError] = useState<string | null>(null);
-  const [favChanged, setFavChanged] = useState(0); // force re-render on fav toggle
+  const [favChanged, setFavChanged] = useState(0);
 
-  // User state
   const [userResults, setUserResults] = useState<UserSearchResult[]>([]);
   const [userLoading, setUserLoading] = useState(false);
   const [followChanged, setFollowChanged] = useState(0);
@@ -53,13 +50,11 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
     return unsub;
   }, []);
 
-  // Debounce query
   useEffect(() => {
     const t = setTimeout(() => setDebouncedQuery(query), 300);
     return () => clearTimeout(t);
   }, [query]);
 
-  // Search movies
   useEffect(() => {
     if (tab !== 'movies') return;
     if (!debouncedQuery.trim()) { setMovieResults([]); return; }
@@ -85,7 +80,6 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
     return () => { cancelled = true; };
   }, [debouncedQuery, tab]);
 
-  // Search users
   useEffect(() => {
     if (tab !== 'users') return;
     if (!debouncedQuery.trim()) { setUserResults([]); return; }
@@ -95,7 +89,6 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
 
     suppenstudiosAuth.searchUsers(debouncedQuery).then(results => {
       if (!cancelled) {
-        // If API returns empty, synthesize a "try follow" placeholder
         setUserResults(results);
         setUserLoading(false);
       }
@@ -137,19 +130,24 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
   const isLoading  = tab === 'movies' ? movieLoading : userLoading;
   const showEmpty  = debouncedQuery.trim() && !isLoading && !hasResults;
 
+  // keep counters referenced to preserve reactive re-renders
+  void favChanged;
+  void followChanged;
+  void movieError;
+
   return (
-    <div className="w-full max-w-4xl mx-auto mt-6 space-y-4">
-      {/* ─── Search Bar Capsule ─────────────────────── */}
-      <div className="glass-panel p-2 rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl space-y-2 sm:space-y-0 sm:flex sm:items-center sm:gap-2.5 focus-within:border-cinema-red/50 focus-within:ring-2 focus-within:ring-cinema-red/15 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150">
-        {/* Tab pills */}
-        <div className="flex p-1 bg-theater-950/80 rounded-xl sm:rounded-2xl border border-white/5 shrink-0">
+    <div className="w-full max-w-4xl mx-auto mt-8 space-y-4">
+      {/* ─── Search Bar ─────────────────────────────── */}
+      <div className="glass-panel p-2 rounded-xl space-y-2 sm:space-y-0 sm:flex sm:items-center sm:gap-2.5 focus-within:border-cinema-red/60 transition-colors">
+        {/* Tab segmented control */}
+        <div className="flex bg-theater-950 rounded-lg border border-ink-primary/15 overflow-hidden divide-x divide-ink-primary/15 shrink-0">
           <button
             type="button"
             onClick={() => { setTab('movies'); soundFx.playPop(); inputRef.current?.focus(); }}
-            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider font-bold transition-colors ${
               tab === 'movies'
-                ? 'bg-gradient-to-r from-cinema-red to-cinema-red-deep text-white shadow-md shadow-cinema-red/30'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-cinema-red text-ink-primary'
+                : 'text-ink-muted hover:text-ink-primary hover:bg-theater-850'
             }`}
           >
             <Film className="w-3.5 h-3.5" />
@@ -158,10 +156,10 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
           <button
             type="button"
             onClick={() => { setTab('users'); soundFx.playPop(); inputRef.current?.focus(); }}
-            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg sm:rounded-xl text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+            className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider font-bold transition-colors ${
               tab === 'users'
-                ? 'bg-cinema-green/20 text-cinema-green border border-cinema-green/30 shadow-md shadow-cinema-green/10'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-cinema-green text-ink-primary'
+                : 'text-ink-muted hover:text-ink-primary hover:bg-theater-850'
             }`}
           >
             <Users className="w-3.5 h-3.5" />
@@ -169,22 +167,19 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
           </button>
         </div>
 
-        {/* Desktop Divider */}
-        <div className="hidden sm:block w-px h-6 bg-white/10 shrink-0" />
+        <div className="hidden sm:block w-px h-6 bg-ink-primary/10 shrink-0" />
 
-        {/* Input Field */}
         <div className="relative flex-1 flex items-center">
-          <Search className="w-4 h-4 absolute left-3 text-slate-400 pointer-events-none" />
+          <Search className="w-4 h-4 absolute left-3 text-ink-muted pointer-events-none" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder={tab === 'movies' ? 'Film suchen — Titel, Genre, Regie...' : 'Nutzer suchen — Username eingeben...'}
-            className="w-full bg-theater-950/50 sm:bg-transparent border sm:border-0 border-white/5 rounded-xl sm:rounded-none pl-9 pr-9 py-2.5 sm:py-2 text-sm text-white placeholder-slate-500 focus:outline-none"
+            className="w-full bg-theater-950 sm:bg-transparent border sm:border-0 border-ink-primary/10 rounded-lg sm:rounded-none pl-9 pr-9 py-2 text-sm text-ink-primary placeholder:text-ink-faint focus:outline-none"
           />
 
-          {/* Right Icon / Clear / Spinner */}
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center">
             {isLoading ? (
               <Loader2 className="w-4 h-4 text-cinema-red animate-spin" />
@@ -192,7 +187,7 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
               <button
                 type="button"
                 onClick={() => { setQuery(''); soundFx.playPop(); inputRef.current?.focus(); }}
-                className="p-1 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                className="p-1 text-ink-muted hover:text-ink-primary hover:bg-theater-850 rounded-md transition-colors"
                 title="Löschen"
               >
                 <X className="w-3.5 h-3.5" />
@@ -202,15 +197,15 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
         </div>
       </div>
 
-      {/* ─── Quick Searches (movie tab, no query) ───── */}
+      {/* ─── Quick Searches ─────────────────────────── */}
       {tab === 'movies' && !query && (
         <div className="flex items-center gap-2 flex-wrap px-1">
-          <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">Quick:</span>
+          <span className="font-mono text-[10px] font-bold text-ink-muted uppercase tracking-wider">Quick:</span>
           {QUICK_SEARCHES.map(term => (
             <button
               key={term}
               onClick={() => { setQuery(term); soundFx.playPop(); }}
-              className="text-[11px] font-semibold px-3 py-1 rounded-full bg-theater-900/80 border border-white/10 text-slate-300 hover:border-cinema-red/40 hover:text-white hover:bg-theater-800 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] shadow-sm"
+              className="font-mono text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-md bg-theater-900 border border-ink-primary/15 text-ink-secondary hover:border-cinema-red/60 hover:text-ink-primary hover:bg-theater-850 transition-colors"
             >
               {term}
             </button>
@@ -221,26 +216,22 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
       {/* ─── Results ────────────────────────────────── */}
       {hasResults && (
         <div className="animate-slideUp">
-
-          {/* MOVIE RESULTS */}
           {tab === 'movies' && (
             <div>
-              <p className="text-[10px] text-slate-300 uppercase tracking-wider mb-3 px-1">
-                {movieResults.length} Ergebnisse für „{debouncedQuery}"
+              <p className="font-mono text-[10px] text-ink-muted uppercase tracking-wider mb-3 px-1">
+                {movieResults.length} Ergebnisse für „{debouncedQuery}“
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {movieResults.map(movie => {
                   const isFav = suppenstudiosAuth.isFavorite(movie.id);
-                  const match = tasteProfileService.calculateMovieMatch(movie as any);
                   return (
                     <div
                       key={movie.id}
                       onClick={() => onOpenReview?.(movie)}
-                      className="group relative rounded-2xl overflow-hidden bg-theater-900/90 border border-white/10 hover:border-cinema-red/50 hover:bg-theater-850 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 cursor-pointer flex flex-col p-3 shadow-lg"
+                      className="group relative rounded-xl overflow-hidden bg-theater-900 border border-ink-primary/10 hover:border-cinema-gold/45 transition-colors cursor-pointer flex flex-col p-3"
                     >
                       <div className="flex gap-3">
-                        {/* Poster */}
-                        <div className="relative w-20 sm:w-24 aspect-[2/3] shrink-0 rounded-xl overflow-hidden poster-scanlines shadow-md bg-theater-950 cinema-poster-frame">
+                        <div className="relative w-20 sm:w-24 aspect-[2/3] shrink-0 rounded-lg overflow-hidden poster-scanlines bg-theater-950 cinema-poster-frame">
                           <MoviePoster
                             src={movie.poster}
                             title={movie.title}
@@ -249,60 +240,55 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                             imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
 
-                          {/* Rating badge */}
-                          <div className="absolute top-1.5 left-1.5 bg-theater-950/90 backdrop-blur-sm px-1.5 py-0.5 rounded-md text-[10px] font-bold text-cinema-gold flex items-center gap-0.5 border border-cinema-gold/30">
+                          <div className="absolute top-1.5 left-1.5 bg-theater-950/90 px-1.5 py-0.5 rounded font-mono text-[10px] font-bold text-cinema-gold flex items-center gap-0.5 border border-cinema-gold/40 tabular-nums">
                             <Star className="w-2.5 h-2.5 fill-cinema-gold" />
                             {movie.rating}
                           </div>
                         </div>
 
-                        {/* Details */}
                         <div className="flex-1 min-w-0 flex flex-col justify-between">
                           <div>
                             <div className="flex items-start justify-between gap-1">
-                              <h4 className="text-xs sm:text-sm font-bold text-white line-clamp-1 group-hover:text-cinema-red transition-colors">
+                              <h4 className="font-display text-sm font-bold text-ink-primary line-clamp-1 group-hover:text-cinema-red transition-colors">
                                 {movie.title}
                               </h4>
-                              {/* Favorite button */}
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleToggleFav(movie); }}
-                                className={`p-1.5 rounded-full border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shrink-0 ${
+                                className={`p-1.5 rounded-md border transition-colors shrink-0 ${
                                   isFav
-                                    ? 'bg-cinema-red text-white border-cinema-red shadow-sm'
-                                    : 'bg-theater-950/80 border-white/15 text-slate-400 hover:text-cinema-red hover:border-cinema-red/50'
+                                    ? 'bg-cinema-red text-ink-primary border-cinema-red'
+                                    : 'bg-theater-950 border-ink-primary/15 text-ink-muted hover:text-cinema-red hover:border-cinema-red/50'
                                 }`}
                                 title={isFav ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
                               >
-                                <Heart className={`w-3 h-3 ${isFav ? 'fill-white' : ''}`} />
+                                <Heart className={`w-3 h-3 ${isFav ? 'fill-ink-primary' : ''}`} />
                               </button>
                             </div>
 
-                            <div className="flex items-center gap-2 text-[10px] text-slate-400 mt-0.5 flex-wrap">
+                            <div className="flex items-center gap-2 font-mono text-[10px] text-ink-muted mt-0.5 flex-wrap">
                               <span>{movie.year}</span>
                               {movie.genre?.[0] && <span>· {movie.genre.slice(0, 2).join(', ')}</span>}
                             </div>
 
-                            {/* Description snippet */}
-                            <p className="text-[11px] text-slate-300/80 line-clamp-2 mt-1.5 leading-relaxed">
+                            <p className="text-[11px] text-ink-muted line-clamp-2 mt-1.5 leading-relaxed">
                               {movie.plot || 'Keine Beschreibung verfügbar.'}
                             </p>
                           </div>
 
-                          {/* Action Button */}
-                          <div className="pt-2 flex items-center justify-between border-t border-white/5 mt-1">
-                            <span className="text-[10px] text-slate-300 flex items-center gap-1">
+                          <div className="pt-2 flex items-center justify-between border-t border-ink-primary/10 mt-1">
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted flex items-center gap-1">
                               <BookOpen className="w-3 h-3" />
-                              Details & Handlung
+                              Details
                             </span>
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
                                 onOpenReview?.(movie);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cinema-red/15 hover:bg-cinema-red/25 border border-cinema-red/30 text-cinema-red text-[10px] font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cinema-red/15 hover:bg-cinema-red/25 border border-cinema-red/40 text-cinema-red font-mono text-[10px] font-bold transition-colors"
                             >
                               <MessageSquare className="w-3 h-3" />
-                              Rezension
+                              Review
                             </button>
                           </div>
                         </div>
@@ -314,10 +300,9 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
             </div>
           )}
 
-          {/* USER RESULTS */}
           {tab === 'users' && (
             <div>
-              <p className="text-[10px] text-slate-300 uppercase tracking-wider mb-3 px-1">
+              <p className="font-mono text-[10px] text-ink-muted uppercase tracking-wider mb-3 px-1">
                 {userResults.length} Nutzer gefunden
               </p>
               <div className="space-y-2">
@@ -327,25 +312,23 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                   return (
                     <div
                       key={user.username}
-                      className={`flex items-center gap-4 p-3.5 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+                      className={`flex items-center gap-4 p-3.5 rounded-xl border transition-colors ${
                         isChef
-                          ? 'bg-theater-900/80 border-cinema-gold/30 shadow-sm shadow-cinema-gold/10'
-                          : 'bg-theater-900/60 border-white/8 hover:border-cinema-green/30'
+                          ? 'bg-theater-900 border-cinema-gold/40'
+                          : 'bg-theater-900 border-ink-primary/10 hover:border-cinema-green/40'
                       }`}
                     >
-                      {/* Avatar */}
-                      <div className={`w-11 h-11 rounded-full flex items-center justify-center text-lg font-semibold shrink-0 shadow-md ${
+                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-base font-bold shrink-0 ${
                         isChef
-                          ? 'bg-gradient-to-br from-cinema-gold to-amber-600 text-theater-950'
-                          : 'bg-gradient-to-br from-cinema-green/30 to-cinema-green/10 text-cinema-green border border-cinema-green/30'
+                          ? 'bg-cinema-gold text-theater-950'
+                          : 'bg-cinema-green/15 text-cinema-green border border-cinema-green/40'
                       }`}>
                         {isChef ? <Crown className="w-5 h-5" /> : user.username.substring(0, 1).toUpperCase()}
                       </div>
 
-                      {/* Info */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className={`text-sm font-bold ${isChef ? 'text-cinema-gold neon-text-gold' : 'text-white'}`}>
+                          <span className={`font-display text-sm font-bold ${isChef ? 'text-cinema-gold' : 'text-ink-primary'}`}>
                             {user.username}
                           </span>
                           {isChef && (
@@ -355,20 +338,19 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
                           )}
                         </div>
                         {user.favoriteCount !== undefined && (
-                          <p className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                          <p className="font-mono text-[10px] text-ink-muted flex items-center gap-1 mt-0.5">
                             <Heart className="w-2.5 h-2.5 text-cinema-red" />
                             {user.favoriteCount} Favoriten
                           </p>
                         )}
                       </div>
 
-                      {/* Follow button */}
                       <button
                         onClick={() => handleToggleFollow(user)}
-                        className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 active:scale-[0.97] ${
+                        className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                           following
-                            ? 'bg-cinema-green/10 border-cinema-green/30 text-cinema-green hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-400'
-                            : 'bg-theater-800 border-white/10 text-slate-200 hover:border-cinema-green/40 hover:text-cinema-green'
+                            ? 'bg-cinema-green/15 border-cinema-green/40 text-cinema-green hover:bg-cinema-red/10 hover:border-cinema-red/40 hover:text-cinema-red'
+                            : 'bg-theater-850 border-ink-primary/15 text-ink-secondary hover:border-cinema-green/50 hover:text-cinema-green'
                         }`}
                       >
                         {following
@@ -389,23 +371,23 @@ export const DiscoverPanel: React.FC<DiscoverPanelProps> = ({ onOpenAuth, onOpen
       {showEmpty && (
         <div className="text-center py-8 space-y-2 animate-slideUp">
           {tab === 'movies'
-            ? <><Clapperboard className="w-10 h-10 mx-auto text-slate-700 mb-2" /><p className="text-sm text-slate-400">Keine Filme für „{debouncedQuery}“ gefunden</p></>
-            : <><Users className="w-10 h-10 mx-auto text-slate-700 mb-2" /><p className="text-sm text-slate-400">Kein Suppenstudios-Nutzer namens „{debouncedQuery}“ gefunden</p><p className="text-xs text-slate-300">Es kann nur registrierten Accounts gefolgt werden.</p></>
+            ? <><Clapperboard className="w-9 h-9 mx-auto text-ink-faint mb-2" /><p className="text-sm text-ink-muted">Keine Filme für „{debouncedQuery}“ gefunden</p></>
+            : <><Users className="w-9 h-9 mx-auto text-ink-faint mb-2" /><p className="text-sm text-ink-muted">Kein Suppenstudios-Nutzer namens „{debouncedQuery}“ gefunden</p><p className="text-xs text-ink-faint">Es kann nur registrierten Accounts gefolgt werden.</p></>
           }
         </div>
       )}
 
-      {/* ─── Empty / hero state (no query) ─────────── */}
+      {/* ─── Footer hint (no query) ─────────────────── */}
       {!query && !hasResults && (
-        <div className="flex items-center justify-center gap-4 py-2 text-[11px] text-slate-300">
+        <div className="flex items-center justify-center gap-4 py-1 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
           <span className="flex items-center gap-1.5">
-            <TrendingUp className="w-3.5 h-3.5 text-cinema-red" />
-            Durchsuche Millionen Filme
+            <TrendingUp className="w-3 h-3 text-cinema-red" />
+            Millionen Filme
           </span>
-          <span className="text-slate-700">·</span>
+          <span className="text-ink-faint">·</span>
           <span className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-cinema-green" />
-            Folge anderen Nutzern
+            <Sparkles className="w-3 h-3 text-cinema-gold" />
+            Community folgen
           </span>
         </div>
       )}

@@ -80,11 +80,10 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-theater-950 text-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-theater-950 text-ink-primary flex flex-col font-sans">
       <Header
         roomCode={room?.code}
         phase={room?.phase}
-        playerCount={room?.players.length}
         onOpenShare={() => setIsShareOpen(true)}
         onOpenAuth={() => suppenstudiosAuth.redirectToSSO()}
         onOpenFavorites={() => setIsFavoritesOpen(true)}
@@ -128,7 +127,6 @@ export function App() {
             isHost={room.hostId === playerId}
             onRestartGame={restartGame}
             onOpenReview={openReview}
-            onLeaveRoom={leaveRoom}
           />
         )}
       </main>
@@ -171,37 +169,37 @@ export function App() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-white/5 py-5 px-6 text-center text-xs text-slate-400 bg-theater-950/60">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-400">
-          <p className="flex items-center gap-2 flex-wrap">
+      <footer className="border-t border-ink-primary/10 py-5 px-6 text-center text-xs text-ink-muted bg-theater-950">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="flex items-center gap-2 flex-wrap font-mono uppercase tracking-wider text-[11px]">
             <span>© {new Date().getFullYear()} Movie-Bite</span>
-            <span>•</span>
-            <span className="text-slate-300 font-medium">Suppenstudios</span>
+            <span className="text-ink-faint">·</span>
+            <span className="text-ink-secondary">Suppenstudios Cinema</span>
           </p>
           <div className="flex items-center gap-4 flex-wrap justify-center">
             <a
               href="https://account.suppenstudios.work"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-400/90 hover:text-amber-300 transition font-medium"
+              className="text-cinema-gold hover:text-ink-primary transition-colors font-medium"
             >
               Suppenstudios Account
             </a>
             <button
               onClick={() => { setLegalTab('impressum'); setLegalModalOpen(true); }}
-              className="text-slate-400 hover:text-slate-200 transition underline underline-offset-4"
+              className="text-ink-muted hover:text-ink-primary transition-colors underline underline-offset-4"
             >
               Impressum
             </button>
             <button
               onClick={() => { setLegalTab('datenschutz'); setLegalModalOpen(true); }}
-              className="text-slate-400 hover:text-slate-200 transition underline underline-offset-4"
+              className="text-ink-muted hover:text-ink-primary transition-colors underline underline-offset-4"
             >
               Datenschutz
             </button>
             <button
               onClick={() => { setLegalTab('tmdb'); setLegalModalOpen(true); }}
-              className="text-slate-400 hover:text-slate-200 transition underline underline-offset-4"
+              className="text-ink-muted hover:text-ink-primary transition-colors underline underline-offset-4"
             >
               TMDB Lizenz
             </button>

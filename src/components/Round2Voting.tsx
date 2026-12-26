@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
-  Heart, ThumbsDown, Star, Sparkles, CheckCircle2, ChevronRight, ChevronLeft,
-  Info, Users, MinusCircle, ListFilter, RotateCcw, Send, Check
+  Heart, ThumbsDown, Star, CheckCircle2, ChevronRight, ChevronLeft,
+  Info, Users, MinusCircle, ListFilter, RotateCcw, Send
 } from 'lucide-react';
 import { RoomState, Movie, UserVote, VoteType } from '../types/game.js';
 import { MovieDetailModal } from './MovieDetailModal.js';
@@ -35,7 +35,6 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
   const currentMovie = movies[currentIndex];
   const totalMovies = movies.length;
 
-  const superVoteUsed = Object.values(votes).includes('superlike');
   const finishedVotersCount = room.players.filter(p => p.hasFinishedVoting).length;
 
   const handleVote = (type: VoteType, targetMovieId?: string) => {
@@ -47,8 +46,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
     else if (type === 'superlike') soundFx.playSuperlike();
     else soundFx.playPop();
 
-    // If changing superlike, clear previous superlike if set on other movie
-    let newVotes = { ...votes };
+    const newVotes = { ...votes };
     if (type === 'superlike') {
       Object.keys(newVotes).forEach(id => {
         if (newVotes[id] === 'superlike' && id !== movieId) {
@@ -64,7 +62,6 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
       if (currentIndex < totalMovies - 1) {
         setCurrentIndex(prev => prev + 1);
       } else {
-        // Automatically show summary review when all movies have been voted
         setViewMode('summary');
       }
     }
@@ -74,7 +71,7 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
     soundFx.playPop();
     const formattedVotes: UserVote[] = movies.map(m => ({
       movieId: m.id,
-      type: votes[m.id] || 'neutral' // default to neutral if unvoted
+      type: votes[m.id] || 'neutral'
     }));
     onSubmitVotes(formattedVotes);
   };
@@ -91,27 +88,29 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Header Banner */}
-      <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="cinema-ticket-badge px-3.5 py-1 text-red-200 text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-cinema-gold" />
-            <span>Runde 2 von 2</span>
-          </div>
-          <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
-            Favoriten wählen & abstimmen
-          </h2>
-          <p className="text-sm text-slate-400 mt-1">
-            Bewerte jeden Film mit Like (+1), Neutral (0), Dislike (-1) oder 1x Super-Vote (+2)!
-          </p>
-        </div>
-
-        {/* Live Voting Progress */}
-        <div className="bg-theater-900/80 px-4 py-3 rounded-2xl border border-white/5 flex items-center gap-3">
-          <Users className="w-5 h-5 text-cinema-gold shrink-0" />
+      <div className="glass-panel glass-vote rounded-xl p-6 sm:p-8 relative overflow-hidden">
+        <div className="hero-grid-bg" aria-hidden="true" />
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-xs text-slate-400 font-semibold uppercase">Abgestimmt</div>
-            <div className="font-display font-bold text-white text-sm">
-              {finishedVotersCount} / {room.players.length} Spieler
+            <div className="cinema-ticket-badge cinema-ticket-badge--vermilion px-3 py-1 text-[10px] font-bold mb-3">
+              <span>Runde 02 // Voting</span>
+            </div>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary tracking-tight">
+              Favoriten wählen &amp; <em className="italic text-cinema-red">abstimmen</em>
+            </h2>
+            <p className="font-serif text-sm text-ink-muted mt-1.5">
+              Bewerte jeden Film mit Like (+1), Neutral (0), Dislike (-1) oder 1× Super-Vote (+2).
+            </p>
+          </div>
+
+          {/* Live Voting Progress */}
+          <div className="bg-theater-950 px-4 py-3 rounded-lg border border-ink-primary/10 flex items-center gap-3 shrink-0">
+            <Users className="w-4 h-4 text-cinema-gold shrink-0" />
+            <div>
+              <div className="font-mono text-[10px] text-ink-muted uppercase tracking-wider">Abgestimmt</div>
+              <div className="font-mono font-bold text-ink-primary text-sm tabular-nums">
+                {finishedVotersCount} / {room.players.length}
+              </div>
             </div>
           </div>
         </div>
@@ -119,28 +118,28 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
 
       {isSubmitted ? (
         /* Waiting for other players */
-        <div className="glass-panel rounded-3xl p-8 sm:p-12 text-center border border-white/10 space-y-4 animate-in fade-in">
-          <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto border border-emerald-500/30">
-            <CheckCircle2 className="w-8 h-8" />
+        <div className="glass-panel rounded-xl p-8 sm:p-12 text-center space-y-4 animate-fadeIn">
+          <div className="w-14 h-14 bg-cinema-green/15 text-cinema-green rounded-lg flex items-center justify-center mx-auto border border-cinema-green/40">
+            <CheckCircle2 className="w-7 h-7" />
           </div>
-          <h3 className="font-display font-bold text-2xl text-white">Deine Stimmen sind abgegeben!</h3>
-          <p className="text-sm text-slate-400 max-w-md mx-auto">
-            Wir warten auf die restlichen Teilnehmer. Sobald alle fertig sind, wird der Gewinnerfilm enthüllt!
+          <h3 className="font-display font-bold text-2xl text-ink-primary">Deine Stimmen sind abgegeben</h3>
+          <p className="font-serif text-sm text-ink-muted max-w-md mx-auto">
+            Wir warten auf die restlichen Teilnehmer. Sobald alle fertig sind, wird der Gewinnerfilm enthüllt.
           </p>
 
           <div className="pt-4 flex flex-wrap gap-2 justify-center">
             {room.players.map(p => (
               <div
                 key={p.id}
-                className={`px-3 py-1.5 rounded-full border text-xs font-medium flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg border font-mono text-[11px] flex items-center gap-1.5 ${
                   p.hasFinishedVoting
-                    ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
-                    : 'bg-theater-900 border-white/5 text-slate-400'
+                    ? 'bg-cinema-green/15 border-cinema-green/40 text-ink-primary'
+                    : 'bg-theater-950 border-ink-primary/10 text-ink-muted'
                 }`}
               >
                 <AvatarBadge avatar={p.avatar} className="w-3.5 h-3.5" />
                 <span>{p.name}</span>
-                {p.hasFinishedVoting && <CheckCircle2 className="w-3.5 h-3.5" />}
+                {p.hasFinishedVoting && <CheckCircle2 className="w-3.5 h-3.5 text-cinema-green" />}
               </div>
             ))}
           </div>
@@ -152,77 +151,78 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                   soundFx.playPop();
                   onForceShowdown();
                 }}
-                className="px-6 py-3 rounded-2xl bg-theater-800 hover:bg-theater-700 text-slate-300 hover:text-white border border-white/10 text-xs font-semibold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-md active:scale-[0.97]"
+                className="px-6 py-3 rounded-lg bg-theater-850 hover:bg-theater-800 text-ink-primary border border-ink-primary/15 hover:border-cinema-gold/50 text-xs font-semibold transition-colors"
               >
-                Voting jetzt beenden & Gewinner enthüllen (Host)
+                Voting jetzt beenden &amp; Gewinner enthüllen (Host)
               </button>
             </div>
           )}
         </div>
       ) : viewMode === 'summary' ? (
         /* Summary / Review Table before Final Submission */
-        <div className="glass-panel rounded-3xl p-5 sm:p-7 border border-white/10 space-y-6 animate-in fade-in">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-4">
+        <div className="glass-panel rounded-xl p-5 sm:p-7 space-y-6 animate-fadeIn">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-ink-primary/10">
             <div>
-              <h3 className="font-display font-bold text-xl text-white flex items-center gap-2">
+              <h3 className="font-display font-bold text-xl text-ink-primary flex items-center gap-2">
                 <ListFilter className="w-5 h-5 text-cinema-red" />
                 <span>Überprüfe deine Bewertungen</span>
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Hier siehst du all deine Entscheidungen auf einen Blick. Du kannst jede Bewertung noch anpassen!
+              <p className="text-xs text-ink-muted mt-0.5">
+                Alle Entscheidungen auf einen Blick — jede Stimme lässt sich noch anpassen.
               </p>
             </div>
 
             <button
               onClick={() => setViewMode('card')}
-              className="px-3.5 py-2 rounded-xl bg-theater-900 hover:bg-theater-850 border border-white/10 text-xs font-semibold text-slate-300 flex items-center gap-1.5 self-start sm:self-auto transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
+              className="px-3.5 py-2 rounded-lg bg-theater-950 hover:bg-theater-850 border border-ink-primary/15 text-xs font-semibold text-ink-secondary hover:text-ink-primary flex items-center gap-1.5 self-start sm:self-auto transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Zur Kartenansicht</span>
             </button>
           </div>
 
-          {/* Stats Bar */}
+          {/* Stats Ledger */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center">
-              <div className="flex items-center justify-center gap-1.5 text-emerald-400 font-bold text-sm">
-                <Heart className="w-4 h-4 fill-emerald-400" />
-                <span>{stats.likes} Likes (+1)</span>
+            <div className="p-3 rounded-lg bg-cinema-green/10 border border-cinema-green/35 text-center">
+              <div className="flex items-center justify-center gap-1.5 text-cinema-green font-mono font-bold text-xs tabular-nums">
+                <Heart className="w-3.5 h-3.5 fill-cinema-green" />
+                <span>{stats.likes} Like (+1)</span>
               </div>
             </div>
-            <div className="p-3 rounded-2xl bg-slate-500/10 border border-slate-500/20 text-center">
-              <div className="flex items-center justify-center gap-1.5 text-slate-300 font-bold text-sm">
-                <MinusCircle className="w-4 h-4" />
+            <div className="p-3 rounded-lg bg-theater-950 border border-ink-primary/15 text-center">
+              <div className="flex items-center justify-center gap-1.5 text-ink-secondary font-mono font-bold text-xs tabular-nums">
+                <MinusCircle className="w-3.5 h-3.5" />
                 <span>{stats.neutrals} Neutral (0)</span>
               </div>
             </div>
-            <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-center">
-              <div className="flex items-center justify-center gap-1.5 text-red-400 font-bold text-sm">
-                <ThumbsDown className="w-4 h-4" />
-                <span>{stats.dislikes} Dislikes (-1)</span>
+            <div className="p-3 rounded-lg bg-cinema-red/10 border border-cinema-red/35 text-center">
+              <div className="flex items-center justify-center gap-1.5 text-cinema-red font-mono font-bold text-xs tabular-nums">
+                <ThumbsDown className="w-3.5 h-3.5" />
+                <span>{stats.dislikes} Dislike (-1)</span>
               </div>
             </div>
-            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-center">
-              <div className="flex items-center justify-center gap-1.5 text-yellow-400 font-bold text-sm">
-                <Star className="w-4 h-4 fill-yellow-400" />
+            <div className="p-3 rounded-lg bg-cinema-gold/10 border border-cinema-gold/35 text-center">
+              <div className="flex items-center justify-center gap-1.5 text-cinema-gold font-mono font-bold text-xs tabular-nums">
+                <Star className="w-3.5 h-3.5 fill-cinema-gold" />
                 <span>{stats.superlikes} Super (+2)</span>
               </div>
             </div>
           </div>
 
           {/* Interactive Review Table */}
-          <div className="divide-y divide-white/5 overflow-hidden rounded-2xl border border-white/10 bg-theater-900/60">
+          <div className="divide-y divide-ink-primary/10 overflow-hidden rounded-lg border border-ink-primary/10 bg-theater-950">
             {movies.map((movie, idx) => {
               const currentVote = votes[movie.id] || 'neutral';
+              const numLabel = `${String(idx + 1).padStart(2, '0')}.`;
               return (
                 <div
                   key={movie.id}
-                  className="p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-theater-850/50 transition-colors"
+                  className="p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-theater-900 transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs font-mono font-bold text-slate-300 w-5">#{idx + 1}</span>
+                    <span className="font-mono text-xs font-bold text-ink-muted w-7 shrink-0 tabular-nums">{numLabel}</span>
                     <div
-                      className="w-12 h-16 rounded-xl overflow-hidden shrink-0 shadow bg-theater-950 cursor-pointer cinema-poster-frame"
+                      className="w-12 h-16 rounded-md overflow-hidden shrink-0 bg-theater-900 cursor-pointer cinema-poster-frame"
                       onClick={() => setSelectedDetailMovie(movie)}
                     >
                       <MoviePoster
@@ -235,20 +235,20 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <div className="min-w-0">
                       <h4
                         onClick={() => setSelectedDetailMovie(movie)}
-                        className="font-display font-bold text-sm sm:text-base text-white hover:text-cinema-red cursor-pointer truncate transition-colors"
+                        className="font-display font-bold text-sm sm:text-base text-ink-primary hover:text-cinema-red cursor-pointer truncate transition-colors"
                       >
                         {movie.title}
                       </h4>
-                      <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-2">
+                      <p className="font-mono text-[11px] text-ink-muted mt-0.5 flex items-center gap-2 tabular-nums">
                         <span>{movie.year}</span>
-                        <span>•</span>
+                        <span>·</span>
                         <span className="flex items-center gap-1 text-cinema-gold">
                           <Star className="w-3 h-3 fill-cinema-gold" />
                           {movie.rating}
                         </span>
                         {movie.runtime && (
                           <>
-                            <span>•</span>
+                            <span>·</span>
                             <span>{movie.runtime}</span>
                           </>
                         )}
@@ -256,66 +256,62 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     </div>
                   </div>
 
-                  {/* 4-Option Vote Buttons in Table Row */}
+                  {/* 4-Option Vote Buttons */}
                   <div className="grid grid-cols-4 gap-1.5 shrink-0 self-end md:self-center w-full md:w-auto">
-                    {/* Dislike */}
                     <button
                       type="button"
                       onClick={() => handleVote('dislike', movie.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+                      className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-bold flex items-center justify-center gap-1 border transition-colors ${
                         currentVote === 'dislike'
-                          ? 'bg-red-600/30 border-red-500 text-red-300 shadow-md shadow-red-500/20'
-                          : 'bg-theater-900 text-slate-400 hover:text-red-400 border-white/5'
+                          ? 'bg-cinema-red/20 border-cinema-red text-ink-primary'
+                          : 'bg-theater-900 text-ink-muted hover:text-cinema-red border-ink-primary/10'
                       }`}
                     >
                       <ThumbsDown className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">Dislike</span>
-                      <span className="text-[10px]">(-1)</span>
+                      <span className="text-[10px]">-1</span>
                     </button>
 
-                    {/* Neutral */}
                     <button
                       type="button"
                       onClick={() => handleVote('neutral', movie.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+                      className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-bold flex items-center justify-center gap-1 border transition-colors ${
                         currentVote === 'neutral'
-                          ? 'bg-slate-700/50 border-slate-400 text-white shadow-md'
-                          : 'bg-theater-900 text-slate-400 hover:text-slate-200 border-white/5'
+                          ? 'bg-theater-800 border-ink-primary/40 text-ink-primary'
+                          : 'bg-theater-900 text-ink-muted hover:text-ink-primary border-ink-primary/10'
                       }`}
                     >
                       <MinusCircle className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">Neutral</span>
-                      <span className="text-[10px]">(0)</span>
+                      <span className="text-[10px]">0</span>
                     </button>
 
-                    {/* Like */}
                     <button
                       type="button"
                       onClick={() => handleVote('like', movie.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+                      className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-bold flex items-center justify-center gap-1 border transition-colors ${
                         currentVote === 'like'
-                          ? 'bg-emerald-600/30 border-emerald-500 text-emerald-300 shadow-md shadow-emerald-500/20'
-                          : 'bg-theater-900 text-slate-400 hover:text-emerald-400 border-white/5'
+                          ? 'bg-cinema-green/20 border-cinema-green text-ink-primary'
+                          : 'bg-theater-900 text-ink-muted hover:text-cinema-green border-ink-primary/10'
                       }`}
                     >
                       <Heart className="w-3.5 h-3.5 fill-current" />
                       <span className="hidden sm:inline">Like</span>
-                      <span className="text-[10px]">(+1)</span>
+                      <span className="text-[10px]">+1</span>
                     </button>
 
-                    {/* Superlike */}
                     <button
                       type="button"
                       onClick={() => handleVote('superlike', movie.id)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 ${
+                      className={`px-2.5 py-1.5 rounded-lg font-mono text-[11px] font-bold flex items-center justify-center gap-1 border transition-colors ${
                         currentVote === 'superlike'
-                          ? 'bg-cinema-gold/30 border-cinema-gold text-yellow-300 shadow-md shadow-cinema-gold/20'
-                          : 'bg-theater-900 text-slate-400 hover:text-yellow-300 border-white/5'
+                          ? 'bg-cinema-gold/20 border-cinema-gold text-cinema-gold'
+                          : 'bg-theater-900 text-ink-muted hover:text-cinema-gold border-ink-primary/10'
                       }`}
                     >
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <span className="hidden sm:inline">Super</span>
-                      <span className="text-[10px]">(+2)</span>
+                      <span className="text-[10px]">+2</span>
                     </button>
                   </div>
                 </div>
@@ -325,15 +321,15 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
 
           {/* Confirm & Submit Button */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-slate-400">
+            <p className="font-mono text-[11px] text-ink-muted">
               {allVotedLocally
                 ? 'Alle Filme bewertet'
-                : `Hinweis: Noch ${movies.length - Object.keys(votes).length} Filme unbewertet (zählen als Neutral).`}
+                : `Noch ${movies.length - Object.keys(votes).length} unbewertet (zählen als Neutral).`}
             </p>
 
             <button
               onClick={handleFinalSubmit}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-600/30 active:scale-[0.97] transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-cinema-red hover:bg-cinema-red-hover text-ink-primary font-bold text-sm flex items-center justify-center gap-2 border border-cinema-red transition-colors"
             >
               <Send className="w-4 h-4" />
               <span>Stimmen endgültig abschicken</span>
@@ -342,31 +338,31 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
         </div>
       ) : (
         /* Interactive Voting Card Deck */
-        <div className="space-y-6 animate-in fade-in">
+        <div className="space-y-5 animate-fadeIn">
           {/* Progress bar */}
-          <div className="w-full bg-theater-900 rounded-full h-2 overflow-hidden border border-white/5">
+          <div className="w-full bg-theater-950 rounded-full h-1.5 overflow-hidden border border-ink-primary/10">
             <div
-              className="bg-gradient-to-r from-cinema-red to-cinema-gold h-full transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 duration-300"
+              className="bg-cinema-red h-full transition-[width] duration-300"
               style={{ width: `${((currentIndex + (votes[currentMovie?.id] ? 1 : 0)) / totalMovies) * 100}%` }}
             />
           </div>
 
-          <div className="flex items-center justify-between text-xs text-slate-400 font-semibold px-1">
-            <span>Film {currentIndex + 1} von {totalMovies}</span>
+          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-ink-muted px-1">
+            <span className="tabular-nums">Film {currentIndex + 1} von {totalMovies}</span>
             <button
               onClick={() => setViewMode('summary')}
-              className="text-cinema-red hover:underline flex items-center gap-1 font-bold"
+              className="text-cinema-gold hover:text-ink-primary flex items-center gap-1.5 font-bold transition-colors"
             >
               <ListFilter className="w-3.5 h-3.5" />
-              <span>Tabelle & Zusammenfassung ({Object.keys(votes).length}/{totalMovies})</span>
+              <span>Übersicht ({Object.keys(votes).length}/{totalMovies})</span>
             </button>
           </div>
 
           {/* Current Movie Vote Card */}
           {currentMovie && (
-            <div className="glass-panel rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative">
+            <div className="glass-panel rounded-xl overflow-hidden relative">
               <div className="grid grid-cols-1 md:grid-cols-2">
-                {/* Poster & Backdrop */}
+                {/* Poster */}
                 <div className="relative h-72 sm:h-96 md:h-full min-h-[320px] bg-theater-950 overflow-hidden">
                   <MoviePoster
                     src={currentMovie.poster}
@@ -375,15 +371,16 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-theater-950 via-transparent to-transparent md:hidden" />
 
-                  {/* Badges */}
-                  <div className="absolute top-4 left-4 flex items-center gap-1 bg-theater-950/80 backdrop-blur-md px-3 py-1 rounded-xl border border-cinema-gold/30 text-cinema-gold text-xs font-bold shadow-lg">
-                    <Star className="w-4 h-4 fill-cinema-gold" />
+                  {/* Rating badge */}
+                  <div className="absolute top-3.5 left-3.5 flex items-center gap-1 bg-theater-950/90 px-2.5 py-1 rounded-md border border-cinema-gold/40 text-cinema-gold font-mono text-xs font-bold tabular-nums">
+                    <Star className="w-3.5 h-3.5 fill-cinema-gold" />
                     <span>{currentMovie.rating}</span>
                   </div>
 
                   <button
                     onClick={() => setSelectedDetailMovie(currentMovie)}
-                    className="absolute top-4 right-4 p-2 rounded-xl bg-theater-950/80 backdrop-blur-md border border-white/10 text-slate-300 hover:text-white transition-colors"
+                    className="absolute top-3.5 right-3.5 p-2 rounded-lg bg-theater-950/90 border border-ink-primary/15 text-ink-secondary hover:text-ink-primary hover:border-cinema-gold/50 transition-colors"
+                    aria-label="Filmdetails anzeigen"
                   >
                     <Info className="w-4 h-4" />
                   </button>
@@ -392,56 +389,56 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                 {/* Details & Voting Controls */}
                 <div className="p-6 sm:p-8 flex flex-col justify-between space-y-6">
                   <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-xs font-semibold text-slate-400 bg-theater-900 px-2.5 py-0.5 rounded-lg">
+                    <div className="flex flex-wrap items-center gap-1.5 mb-3">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-ink-secondary bg-theater-950 border border-ink-primary/10 px-2 py-0.5 rounded-md tabular-nums">
                         {currentMovie.year}
                       </span>
                       {currentMovie.genre.map((g) => (
-                        <span key={g} className="text-xs bg-theater-900 text-slate-300 px-2.5 py-0.5 rounded-lg">
+                        <span key={g} className="font-mono text-[10px] uppercase tracking-wider bg-theater-950 border border-ink-primary/10 text-ink-muted px-2 py-0.5 rounded-md">
                           {g}
                         </span>
                       ))}
                     </div>
 
-                    <h3 className="font-display font-semibold text-2xl sm:text-3xl text-white tracking-tight leading-tight">
+                    <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink-primary tracking-tight leading-tight">
                       {currentMovie.title}
                     </h3>
 
-                    <p className="text-sm text-slate-300 mt-4 leading-relaxed line-clamp-4 bg-theater-900/40 p-4 rounded-2xl border border-white/5">
+                    <p className="font-serif text-sm text-ink-secondary mt-4 leading-relaxed line-clamp-4 bg-theater-950 p-4 rounded-lg border border-ink-primary/10">
                       {currentMovie.plot}
                     </p>
 
                     {currentMovie.suggestedBy && (
-                      <p className="text-xs text-slate-400 mt-3 flex items-center gap-1.5">
-                        <AvatarBadge avatar={currentMovie.suggestedBy.avatar} className="w-3.5 h-3.5 text-slate-300" />
-                        <span>Vorgeschlagen von <strong className="text-slate-200">{currentMovie.suggestedBy.name}</strong></span>
+                      <p className="text-xs text-ink-muted mt-3 flex items-center gap-1.5">
+                        <AvatarBadge avatar={currentMovie.suggestedBy.avatar} className="w-3.5 h-3.5 text-cinema-gold" />
+                        <span>Vorgeschlagen von <strong className="text-ink-primary">{currentMovie.suggestedBy.name}</strong></span>
                       </p>
                     )}
                   </div>
 
                   {/* Current Choice Indicator */}
                   {votes[currentMovie.id] && (
-                    <div className="p-3 rounded-2xl bg-theater-900 border border-white/10 text-center">
-                      <span className="text-xs text-slate-400">Deine Wahl für diesen Film: </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-white inline-flex items-center gap-1.5 ml-1">
+                    <div className="p-2.5 rounded-lg bg-theater-950 border border-ink-primary/10 text-center font-mono text-[11px] uppercase tracking-wider">
+                      <span className="text-ink-muted">Deine Wahl: </span>
+                      <span className="font-bold text-ink-primary inline-flex items-center gap-1.5 ml-1">
                         {votes[currentMovie.id] === 'dislike' && (
-                          <span className="text-red-400 inline-flex items-center gap-1">
-                            <ThumbsDown className="w-3.5 h-3.5 inline" /> Dislike (-1)
+                          <span className="text-cinema-red inline-flex items-center gap-1">
+                            <ThumbsDown className="w-3.5 h-3.5" /> Dislike (-1)
                           </span>
                         )}
                         {votes[currentMovie.id] === 'neutral' && (
-                          <span className="text-slate-300 inline-flex items-center gap-1">
-                            <MinusCircle className="w-3.5 h-3.5 inline" /> Neutral (0)
+                          <span className="text-ink-secondary inline-flex items-center gap-1">
+                            <MinusCircle className="w-3.5 h-3.5" /> Neutral (0)
                           </span>
                         )}
                         {votes[currentMovie.id] === 'like' && (
-                          <span className="text-emerald-400 inline-flex items-center gap-1">
-                            <Heart className="w-3.5 h-3.5 fill-emerald-400 inline" /> Like (+1)
+                          <span className="text-cinema-green inline-flex items-center gap-1">
+                            <Heart className="w-3.5 h-3.5 fill-cinema-green" /> Like (+1)
                           </span>
                         )}
                         {votes[currentMovie.id] === 'superlike' && (
-                          <span className="text-yellow-400 inline-flex items-center gap-1">
-                            <Star className="w-3.5 h-3.5 fill-yellow-400 inline" /> Super-Vote (+2)
+                          <span className="text-cinema-gold inline-flex items-center gap-1">
+                            <Star className="w-3.5 h-3.5 fill-cinema-gold" /> Super (+2)
                           </span>
                         )}
                       </span>
@@ -450,80 +447,76 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
 
                   {/* 4 Voting Buttons */}
                   <div className="grid grid-cols-4 gap-2">
-                    {/* Dislike */}
                     <button
                       type="button"
                       onClick={() => handleVote('dislike')}
-                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] border ${
+                      className={`py-3 rounded-lg font-bold text-xs flex flex-col items-center justify-center gap-1 transition-colors border ${
                         votes[currentMovie.id] === 'dislike'
-                          ? 'bg-red-600/30 border-red-500 text-red-300 scale-105 shadow-red-500/30'
-                          : 'bg-theater-900 hover:bg-theater-850 text-slate-400 hover:text-red-400 border-white/5'
+                          ? 'bg-cinema-red/20 border-cinema-red text-ink-primary'
+                          : 'bg-theater-950 hover:bg-theater-850 text-ink-muted hover:text-cinema-red border-ink-primary/10'
                       }`}
                     >
-                      <ThumbsDown className="w-5 h-5 text-red-400" />
+                      <ThumbsDown className="w-4 h-4 text-cinema-red" />
                       <span>Dislike</span>
-                      <span className="text-[10px] text-slate-300">(-1)</span>
+                      <span className="font-mono text-[10px] text-ink-muted">(-1)</span>
                     </button>
 
-                    {/* Neutral */}
                     <button
                       type="button"
                       onClick={() => handleVote('neutral')}
-                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] border ${
+                      className={`py-3 rounded-lg font-bold text-xs flex flex-col items-center justify-center gap-1 transition-colors border ${
                         votes[currentMovie.id] === 'neutral'
-                          ? 'bg-slate-700/50 border-slate-400 text-white scale-105 shadow-slate-500/30'
-                          : 'bg-theater-900 hover:bg-theater-850 text-slate-400 hover:text-slate-200 border-white/5'
+                          ? 'bg-theater-800 border-ink-primary/40 text-ink-primary'
+                          : 'bg-theater-950 hover:bg-theater-850 text-ink-muted hover:text-ink-primary border-ink-primary/10'
                       }`}
                     >
-                      <MinusCircle className="w-5 h-5 text-slate-300" />
+                      <MinusCircle className="w-4 h-4 text-ink-secondary" />
                       <span>Neutral</span>
-                      <span className="text-[10px] text-slate-300">(0)</span>
+                      <span className="font-mono text-[10px] text-ink-muted">(0)</span>
                     </button>
 
-                    {/* Like */}
                     <button
                       type="button"
                       onClick={() => handleVote('like')}
-                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] border ${
+                      className={`py-3 rounded-lg font-bold text-xs flex flex-col items-center justify-center gap-1 transition-colors border ${
                         votes[currentMovie.id] === 'like'
-                          ? 'bg-emerald-600/30 border-emerald-500 text-emerald-300 scale-105 shadow-emerald-500/30'
-                          : 'bg-theater-900 hover:bg-theater-850 text-slate-400 hover:text-emerald-400 border-white/5'
+                          ? 'bg-cinema-green/20 border-cinema-green text-ink-primary'
+                          : 'bg-theater-950 hover:bg-theater-850 text-ink-muted hover:text-cinema-green border-ink-primary/10'
                       }`}
                     >
-                      <Heart className="w-5 h-5 text-emerald-400 fill-emerald-400" />
+                      <Heart className="w-4 h-4 text-cinema-green fill-cinema-green" />
                       <span>Like</span>
-                      <span className="text-[10px] text-slate-300">(+1)</span>
+                      <span className="font-mono text-[10px] text-ink-muted">(+1)</span>
                     </button>
 
-                    {/* Superlike */}
                     <button
                       type="button"
                       onClick={() => handleVote('superlike')}
-                      className={`py-3.5 rounded-2xl font-bold text-xs flex flex-col items-center justify-center gap-1 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-lg active:scale-[0.97] border ${
+                      className={`py-3 rounded-lg font-bold text-xs flex flex-col items-center justify-center gap-1 transition-colors border ${
                         votes[currentMovie.id] === 'superlike'
-                          ? 'bg-cinema-gold/30 border-cinema-gold text-yellow-300 scale-105 shadow-cinema-gold/30'
-                          : 'bg-theater-900 hover:bg-theater-850 text-slate-400 hover:text-yellow-300 border-white/5'
+                          ? 'bg-cinema-gold/20 border-cinema-gold text-cinema-gold'
+                          : 'bg-theater-950 hover:bg-theater-850 text-ink-muted hover:text-cinema-gold border-ink-primary/10'
                       }`}
                     >
-                      <Star className="w-5 h-5 text-cinema-gold fill-cinema-gold" />
+                      <Star className="w-4 h-4 text-cinema-gold fill-cinema-gold" />
                       <span>Super</span>
-                      <span className="text-[10px] text-slate-300">(+2)</span>
+                      <span className="font-mono text-[10px] text-ink-muted">(+2)</span>
                     </button>
                   </div>
 
                   {/* Navigation & Table Review link */}
-                  <div className="flex items-center justify-between pt-2">
+                  <div className="flex items-center justify-between pt-2 editorial-ledger">
                     <button
                       disabled={currentIndex === 0}
                       onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
-                      className="p-2 rounded-xl bg-theater-900 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="p-2 rounded-lg bg-theater-950 border border-ink-primary/10 text-ink-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     >
-                      <ChevronLeft className="w-5 h-5" />
+                      <ChevronLeft className="w-4 h-4" />
                     </button>
 
                     <button
                       onClick={() => setViewMode('summary')}
-                      className="px-4 py-2 rounded-xl bg-theater-850 hover:bg-theater-800 text-slate-200 border border-white/10 text-xs font-semibold flex items-center gap-1.5 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow"
+                      className="px-4 py-2 rounded-lg bg-theater-850 hover:bg-theater-800 text-ink-primary border border-ink-primary/15 text-xs font-semibold flex items-center gap-1.5 transition-colors"
                     >
                       <ListFilter className="w-3.5 h-3.5 text-cinema-red" />
                       <span>Tabelle / Übersicht</span>
@@ -532,9 +525,9 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
                     <button
                       disabled={currentIndex === totalMovies - 1}
                       onClick={() => setCurrentIndex(prev => Math.min(totalMovies - 1, prev + 1))}
-                      className="p-2 rounded-xl bg-theater-900 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="p-2 rounded-lg bg-theater-950 border border-ink-primary/10 text-ink-muted hover:text-ink-primary disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     >
-                      <ChevronRight className="w-5 h-5" />
+                      <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
@@ -551,4 +544,3 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
     </div>
   );
 };
-

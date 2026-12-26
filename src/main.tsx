@@ -7,7 +7,7 @@ import '@suppenstudios/ui/overlay.css';
 import '@suppenstudios/ui/feedback.css';
 import '@suppenstudios/ui/layout.css';
 import '@suppenstudios/ui/themes/cinema-dark.css';
-import '@suppenstudios/ui/themes/cinema-dark/fonts.css';
+import '@suppenstudios/ui/themes/editorial-riso/fonts.css';
 import App from './App.js';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
