@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Header } from './components/Header.js';
 import { WelcomeScreen } from './components/WelcomeScreen.js';
-import { LobbyView } from './components/LobbyView.js';
 import { Round1Suggestions } from './components/Round1Suggestions.js';
 import { Round2Voting } from './components/Round2Voting.js';
 import { WinnerShowdown } from './components/WinnerShowdown.js';
@@ -33,7 +32,6 @@ export function App() {
     createRoom,
     joinRoom,
     updateSettings,
-    toggleReady,
     startPhase,
     addMovie,
     removeMovie,
@@ -106,17 +104,6 @@ export function App() {
               setReviewMovie({ id: movieId, title: movieTitle, poster: moviePoster } as Movie)
             }
           />
-        ) : room.phase === 'LOBBY' ? (
-          <LobbyView
-            room={room}
-            currentPlayerId={playerId}
-            onToggleReady={toggleReady}
-            onStartRound1={() => startPhase('ROUND_1_SUGGEST')}
-            onOpenShare={() => setIsShareOpen(true)}
-            onUpdateSettings={updateSettings}
-            onOpenAuth={() => suppenstudiosAuth.redirectToSSO()}
-            onLeaveRoom={leaveRoom}
-          />
         ) : room.phase === 'ROUND_1_SUGGEST' ? (
           <Round1Suggestions
             room={room}
@@ -125,6 +112,8 @@ export function App() {
             onRemoveMovie={removeMovie}
             onStartVoting={() => startPhase('ROUND_2_VOTE')}
             onOpenReview={openReview}
+            onOpenShare={() => setIsShareOpen(true)}
+            onUpdateSettings={updateSettings}
           />
         ) : room.phase === 'ROUND_2_VOTE' ? (
           <Round2Voting

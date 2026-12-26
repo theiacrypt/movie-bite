@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
-import { Plus, Film, Trash2, ArrowRight, Star, Info, Users, Sparkles, Heart, MessageSquare } from 'lucide-react';
-import { RoomState, Movie } from '../types/game.js';
+import { Plus, Film, Trash2, ArrowRight, Star, Info, Users, Sparkles, Heart, MessageSquare, Share2, Sliders, Crown, X } from 'lucide-react';
+import { RoomState, Movie, RoomSettings } from '../types/game.js';
 import { MovieSearchModal } from './MovieSearchModal.js';
 import { MovieDetailModal } from './MovieDetailModal.js';
 import { MoviePoster } from './MoviePoster.js';
@@ -16,6 +16,8 @@ interface Round1SuggestionsProps {
   onRemoveMovie: (movieId: string) => void;
   onStartVoting: () => void;
   onOpenReview?: (movie: Movie) => void;
+  onOpenShare?: () => void;
+  onUpdateSettings?: (settings: Partial<RoomSettings>) => void;
 }
 
 export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
@@ -24,10 +26,14 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
   onAddMovie,
   onRemoveMovie,
   onStartVoting,
-  onOpenReview
+  onOpenReview,
+  onOpenShare,
+  onUpdateSettings
 }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isFavoritesOpen, setIsFavoritesOpen] = useState(false);
+  const [showPlayersModal, setShowPlayersModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [selectedDetailMovie, setSelectedDetailMovie] = useState<Movie | null>(null);
   const [justFavorited, setJustFavorited] = useState<Set<string>>(new Set());
 
@@ -36,6 +42,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
   const maxLimit = room.settings?.maxSuggestionsPerPlayer ?? 3;
   const isUnlimited = maxLimit === 0;
   const canAddMore = isUnlimited || myMovies.length < maxLimit;
+  const isOverLimit = !isUnlimited && myMovies.length > maxLimit;
   const canStartVoting = isHost && room.movies.length >= 2;
   const alreadyAddedIds = room.movies.map(m => m.id);
 
@@ -91,70 +98,110 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
   return (
     <div className="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
       {/* ─── Header Banner ──────────────────────── */}
-      <div className="glass-panel glass-suggest rounded-3xl p-6 sm:p-8 border border-cinema-gold/25 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <div className="cinema-ticket-badge px-3.5 py-1 text-cinema-gold text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-cinema-red" />
-            <span>Runde 1 von 2</span>
+      <div className="glass-panel glass-suggest rounded-3xl p-6 sm:p-8 border border-cinema-gold/25 flex flex-col gap-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <div className="cinema-ticket-badge px-3.5 py-1 text-cinema-gold text-xs font-bold uppercase tracking-wider mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-cinema-red" />
+              <span>Runde 1 von 2</span>
+            </div>
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
+              Filme vorschlagen
+            </h2>
+            <p className="text-sm text-slate-400 mt-1 max-w-lg">
+              Lade Freunde ein und schlagt Wunschfilme vor — oder wählt direkt aus euren{' '}
+              <span className="text-cinema-red font-semibold">Favoriten</span>!
+            </p>
           </div>
-          <h2 className="font-display font-semibold text-2xl sm:text-3xl text-white">
-            Filme vorschlagen
-          </h2>
-          <p className="text-sm text-slate-400 mt-1 max-w-lg">
-            Suche nach deinen Wunschfilmen — oder wähle direkt aus deinen{' '}
-            <span className="text-cinema-red font-semibold">Favoriten</span>!
-          </p>
-        </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          {/* Search button */}
-          <button
-            onClick={() => { soundFx.playPop(); setIsSearchOpen(true); }}
-            disabled={!canAddMore}
-            className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] ${
-              canAddMore
-                ? 'bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white shadow-cinema-red/30'
-                : 'bg-theater-800 text-slate-300 border border-white/5 cursor-not-allowed'
-            }`}
-          >
-            <Plus className="w-4 h-4" />
-            <span>
-              {canAddMore
-                ? isUnlimited
-                  ? `Film suchen (${myMovies.length})`
-                  : `Film suchen (${myMovies.length}/${maxLimit})`
-                : `Limit (${maxLimit}/${maxLimit})`}
-            </span>
-          </button>
-
-          {/* Favorites button */}
-          <button
-            onClick={() => { soundFx.playPop(); setIsFavoritesOpen(true); }}
-            disabled={!canAddMore}
-            className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] border ${
-              canAddMore
-                ? 'bg-theater-850 hover:bg-theater-800 text-cinema-red border-cinema-red/30 hover:border-cinema-red/60 shadow-cinema-red/10'
-                : 'bg-theater-900 text-slate-600 border-white/5 cursor-not-allowed'
-            }`}
-          >
-            <Heart className={`w-4 h-4 ${canAddMore ? 'fill-cinema-red' : ''}`} />
-            <span>Aus Favoriten</span>
-          </button>
-
-          {/* Start voting (host only) */}
-          {isHost && (
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            {/* Search button */}
             <button
-              onClick={() => { soundFx.playPop(); onStartVoting(); }}
-              disabled={!canStartVoting}
-              className={`px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] ${
-                canStartVoting
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/30'
-                  : 'bg-theater-900 text-slate-300 border border-white/5 cursor-not-allowed'
+              onClick={() => { soundFx.playPop(); setIsSearchOpen(true); }}
+              disabled={!canAddMore}
+              className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] ${
+                canAddMore
+                  ? 'bg-gradient-to-r from-cinema-red to-cinema-red-deep hover:from-cinema-red-hover hover:to-cinema-red text-white shadow-cinema-red/30'
+                  : 'bg-theater-800 text-slate-300 border border-white/5 cursor-not-allowed'
               }`}
             >
-              <span>Runde 2: Voting starten</span>
-              <ArrowRight className="w-4 h-4" />
+              <Plus className="w-4 h-4" />
+              <span>
+                {canAddMore
+                  ? isUnlimited
+                    ? `Film suchen (${myMovies.length})`
+                    : `Film suchen (${myMovies.length}/${maxLimit})`
+                  : `Limit (${myMovies.length}/${maxLimit})`}
+              </span>
             </button>
+
+            {/* Favorites button */}
+            <button
+              onClick={() => { soundFx.playPop(); setIsFavoritesOpen(true); }}
+              disabled={!canAddMore}
+              className={`px-5 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] border ${
+                canAddMore
+                  ? 'bg-theater-850 hover:bg-theater-800 text-cinema-red border-cinema-red/30 hover:border-cinema-red/60 shadow-cinema-red/10'
+                  : 'bg-theater-900 text-slate-600 border-white/5 cursor-not-allowed'
+              }`}
+            >
+              <Heart className={`w-4 h-4 ${canAddMore ? 'fill-cinema-red' : ''}`} />
+              <span>Aus Favoriten</span>
+            </button>
+
+            {/* Start voting (host only) */}
+            {isHost && (
+              <button
+                onClick={() => { soundFx.playPop(); onStartVoting(); }}
+                disabled={!canStartVoting}
+                className={`px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-150 shadow-xl active:scale-[0.97] ${
+                  canStartVoting
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/30'
+                    : 'bg-theater-900 text-slate-300 border border-white/5 cursor-not-allowed'
+                }`}
+              >
+                <span>Runde 2: Voting starten</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Compact mobile-friendly room chips */}
+        <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
+          {onOpenShare && (
+            <button
+              onClick={() => { soundFx.playPop(); onOpenShare(); }}
+              className="px-3.5 py-2 rounded-xl bg-theater-900/90 hover:bg-theater-850 border border-white/10 hover:border-cinema-red/40 text-xs font-semibold text-slate-200 flex items-center gap-2 transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]"
+            >
+              <Share2 className="w-3.5 h-3.5 text-cinema-red" />
+              <span>Einladen</span>
+            </button>
+          )}
+
+          <button
+            onClick={() => { soundFx.playPop(); setShowPlayersModal(true); }}
+            className="px-3.5 py-2 rounded-xl bg-theater-900/90 hover:bg-theater-850 border border-white/10 hover:border-cinema-neon/40 text-xs font-semibold text-slate-200 flex items-center gap-2 transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]"
+          >
+            <Users className="w-3.5 h-3.5 text-cinema-neon" />
+            <span>{room.players.length}</span>
+            <span className="hidden sm:inline text-slate-400 font-medium">Teilnehmer</span>
+          </button>
+
+          {isHost && onUpdateSettings && (
+            <button
+              onClick={() => { soundFx.playPop(); setShowSettingsModal(true); }}
+              className="px-3.5 py-2 rounded-xl bg-theater-900/90 hover:bg-theater-850 border border-white/10 hover:border-cinema-gold/40 text-xs font-semibold text-slate-200 flex items-center gap-2 transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]"
+            >
+              <Sliders className="w-3.5 h-3.5 text-cinema-gold" />
+              <span>Limit: {isUnlimited ? '∞' : maxLimit}</span>
+            </button>
+          )}
+
+          {isOverLimit && (
+            <span className="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-xl font-medium">
+              Dein bestehendes Kontingent bleibt erhalten – keine weiteren Vorschläge möglich.
+            </span>
           )}
         </div>
       </div>
@@ -323,6 +370,159 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
           onOpenReview(m);
         } : undefined}
       />
+
+      {/* Participants Modal */}
+      {showPlayersModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          onClick={() => setShowPlayersModal(false)}
+        >
+          <div
+            className="w-full max-w-md glass-panel rounded-3xl p-6 border border-white/10 shadow-2xl space-y-4"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Users className="w-5 h-5 text-cinema-neon" />
+                <h3 className="font-display font-bold text-lg text-white">
+                  Teilnehmer ({room.players.length})
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowPlayersModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                aria-label="Schließen"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+              {room.players.map(player => {
+                const isMe = player.id === currentPlayerId;
+                const playerCount = room.movies.filter(m => m.suggestedBy?.id === player.id).length;
+                return (
+                  <div
+                    key={player.id}
+                    className={`p-3 rounded-2xl border flex items-center justify-between gap-3 ${
+                      isMe
+                        ? 'bg-theater-850/90 border-cinema-red/40'
+                        : 'bg-theater-900/70 border-white/5'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-xl bg-theater-950 border border-white/10 flex items-center justify-center text-slate-200 shrink-0">
+                        <AvatarBadge avatar={player.avatar} className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-semibold text-sm text-white truncate">{player.name}</span>
+                          {isMe && (
+                            <span className="text-[10px] bg-cinema-red/20 text-red-300 font-bold px-1.5 py-0.5 rounded border border-cinema-red/30">
+                              Du
+                            </span>
+                          )}
+                        </div>
+                        {player.isHost && (
+                          <span className="inline-flex items-center gap-1 text-[10px] text-cinema-gold font-semibold">
+                            <Crown className="w-3 h-3 fill-cinema-gold" />
+                            <span>Host</span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <span className="text-xs text-slate-400 font-medium shrink-0">
+                      {playerCount} {playerCount === 1 ? 'Film' : 'Filme'}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {onOpenShare && (
+              <button
+                onClick={() => {
+                  setShowPlayersModal(false);
+                  onOpenShare();
+                }}
+                className="w-full py-2.5 rounded-xl bg-cinema-red/20 hover:bg-cinema-red text-red-200 hover:text-white border border-cinema-red/30 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>Weitere Freunde einladen</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Host Settings Modal */}
+      {showSettingsModal && isHost && onUpdateSettings && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          onClick={() => setShowSettingsModal(false)}
+        >
+          <div
+            className="w-full max-w-md glass-panel rounded-3xl p-6 border border-cinema-gold/30 shadow-2xl space-y-4"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-cinema-gold">
+                <Sliders className="w-5 h-5" />
+                <h3 className="font-display font-bold text-lg text-white">
+                  Raum-Einstellungen
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowSettingsModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                aria-label="Schließen"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-slate-300">
+                Vorschlagslimit pro Teilnehmer
+              </label>
+              <div className="grid grid-cols-5 gap-1 p-1 bg-theater-900 rounded-xl border border-white/5">
+                {[
+                  { val: 1, label: '1' },
+                  { val: 2, label: '2' },
+                  { val: 3, label: '3' },
+                  { val: 5, label: '5' },
+                  { val: 0, label: '∞' }
+                ].map(opt => (
+                  <button
+                    key={opt.val}
+                    onClick={() => {
+                      soundFx.playPop();
+                      onUpdateSettings({ maxSuggestionsPerPlayer: opt.val });
+                    }}
+                    className={`py-2 rounded-lg text-xs font-bold transition-[color,background-color,box-shadow] duration-150 ${
+                      maxLimit === opt.val
+                        ? 'bg-gradient-to-r from-cinema-red to-red-600 text-white shadow-md'
+                        : 'text-slate-400 hover:text-white bg-theater-950/40 hover:bg-theater-850'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed pt-1">
+                Hinweis: Wenn das Limit während Runde 1 gesenkt wird, bleiben bereits eingereichte Vorschläge erhalten. Es werden nur weitere Vorschläge über dem neuen Limit blockiert.
+              </p>
+            </div>
+
+            <button
+              onClick={() => setShowSettingsModal(false)}
+              className="w-full py-2.5 rounded-xl bg-theater-850 hover:bg-theater-800 border border-white/10 text-xs font-bold text-white transition-colors"
+            >
+              Fertig
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

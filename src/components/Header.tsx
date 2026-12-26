@@ -59,8 +59,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   const getPhaseBadge = () => {
     switch (phase) {
-      case 'LOBBY':
-        return <span className="cinema-ticket-badge px-3 py-0.5 text-[11px] font-semibold tracking-wide text-slate-200">Lobby</span>;
       case 'ROUND_1_SUGGEST':
         return <span className="cinema-ticket-badge px-3 py-0.5 text-[11px] font-semibold tracking-wide text-amber-200">Runde 1: Vorschläge</span>;
       case 'ROUND_2_VOTE':

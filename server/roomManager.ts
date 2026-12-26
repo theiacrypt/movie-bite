@@ -18,7 +18,7 @@ export class RoomManager {
     const room: RoomState = {
       code,
       hostId: host.id,
-      phase: 'LOBBY',
+      phase: 'ROUND_1_SUGGEST',
       players: [host],
       movies: [],
       votes: {},
@@ -274,7 +274,7 @@ export class RoomManager {
     const room = this.getRoom(code);
     if (!room) return undefined;
 
-    room.phase = 'LOBBY';
+    room.phase = 'ROUND_1_SUGGEST';
     room.movies = [];
     room.votes = {};
     room.results = undefined;

@@ -15,9 +15,14 @@ export class RoomDurableObject {
     this.state = state;
     this.state.blockConcurrencyWhile(async () => {
       try {
-        const stored = await this.state.storage.get<RoomState>('room');
+        const stored = await this.state.storage.get<RoomState & { phase: GamePhase | 'LOBBY' }>('room');
         if (stored) {
-          this.room = stored;
+          if (stored.phase === 'LOBBY') {
+            stored.phase = 'ROUND_1_SUGGEST';
+            await this.state.storage.put('room', stored);
+            console.log(`[DO] Legacy-Raum [${stored.code}] von LOBBY zu ROUND_1_SUGGEST migriert.`);
+          }
+          this.room = stored as RoomState;
         }
       } catch (_) {}
     });
@@ -53,6 +58,12 @@ export class RoomDurableObject {
 
     const attachment: ClientAttachment = { playerId, name: playerName, avatar };
     this.sockets.set(server, attachment);
+
+    if (this.room) {
+      try {
+        server.send(JSON.stringify({ event: 'room_updated', data: this.room }));
+      } catch (_) {}
+    }
 
     server.addEventListener('message', async (event) => {
       try {
@@ -129,7 +140,7 @@ export class RoomDurableObject {
         this.room = {
           code,
           hostId: host.id,
-          phase: 'LOBBY',
+          phase: 'ROUND_1_SUGGEST',
           players: [host],
           movies: [],
           votes: {},
@@ -321,7 +332,7 @@ export class RoomDurableObject {
 
       case 'restart_game': {
         if (!this.room) return;
-        this.room.phase = 'LOBBY';
+        this.room.phase = 'ROUND_1_SUGGEST';
         this.room.movies = [];
         this.room.votes = {};
         this.room.results = undefined;

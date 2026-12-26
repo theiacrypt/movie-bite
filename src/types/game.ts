@@ -37,7 +37,7 @@ export interface UserVote {
   type: VoteType;
 }
 
-export type GamePhase = 'LOBBY' | 'ROUND_1_SUGGEST' | 'ROUND_2_VOTE' | 'WINNER_SHOWDOWN';
+export type GamePhase = 'ROUND_1_SUGGEST' | 'ROUND_2_VOTE' | 'WINNER_SHOWDOWN';
 
 export interface RoomSettings {
   maxSuggestionsPerPlayer: number; // 0 = unlimited / keine Grenze
