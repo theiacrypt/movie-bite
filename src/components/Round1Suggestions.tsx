@@ -327,7 +327,7 @@ export const Round1Suggestions: React.FC<Round1SuggestionsProps> = ({
                       className={`absolute bottom-2.5 right-2.5 p-1.5 rounded-lg border transition-colors duration-150 z-10 ${
                         isFav
                           ? 'bg-cinema-red border-cinema-red text-ink-primary'
-                          : 'bg-theater-950/90 border-ink-primary/20 text-ink-muted hover:text-cinema-red hover:border-cinema-red/60 opacity-0 group-hover:opacity-100'
+                          : 'bg-theater-950/90 border-ink-primary/20 text-ink-muted hover:text-cinema-red hover:border-cinema-red/60 opacity-100 sm:opacity-0 sm:group-hover:opacity-100'
                       } ${popping ? 'heart-pop' : ''}`}
                       title={isFav ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
                     >

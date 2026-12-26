@@ -435,7 +435,6 @@ export function getSocket(): UnifiedSocket {
 
     if (isWorker) {
       socketInstance = new CloudflareWorkerSocket(serverUrl);
-      socketInstance.connect();
     } else {
       // Standard Socket.IO Node.js connection
       const socket = io(serverUrl || undefined, {

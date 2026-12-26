@@ -67,6 +67,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
   const [feedback, setFeedback] = useState<{ type: 'error' | 'success'; text: string; influenceText?: string } | null>(null);
 
   const [revealedSpoilers, setRevealedSpoilers] = useState<Set<string>>(new Set());
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     const unsub = suppenstudiosAuth.subscribe(setCurrentUser);
@@ -130,6 +131,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
     if (isOpen && movieId) {
       setFeedback(null);
       setRevealedSpoilers(new Set());
+      setConfirmDeleteId(null);
       loadReviews();
     }
   }, [isOpen, movieId, currentUser?.id]);
@@ -173,7 +175,7 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
   };
 
   const handleDelete = async (reviewId: string) => {
-    if (!confirm('Rezension wirklich löschen?')) return;
+    setConfirmDeleteId(null);
     try {
       await suppenstudiosAuth.deleteReview(reviewId);
       setFeedback({ type: 'success', text: 'Rezension gelöscht.' });
@@ -491,13 +493,37 @@ export const MovieReviewsModal: React.FC<MovieReviewsModalProps> = ({
                           </span>
 
                           {isOwn && (
-                            <button
-                              onClick={() => handleDelete(rev.id)}
-                              className="p-1 text-ink-faint hover:text-cinema-red rounded transition-colors opacity-0 group-hover:opacity-100"
-                              title="Rezension löschen"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                            confirmDeleteId === rev.id ? (
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                                  Löschen?
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete(rev.id)}
+                                  className="px-2 py-0.5 rounded bg-cinema-red hover:bg-cinema-red-hover text-ink-primary font-mono text-[10px] uppercase font-bold transition-colors"
+                                >
+                                  Ja
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteId(null)}
+                                  className="px-2 py-0.5 rounded bg-theater-850 hover:bg-theater-800 text-ink-secondary border border-ink-primary/15 font-mono text-[10px] uppercase transition-colors"
+                                >
+                                  Nein
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(rev.id)}
+                                className="p-1 text-ink-faint hover:text-cinema-red rounded transition-colors opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                                title="Rezension löschen"
+                                aria-label="Rezension löschen"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )
                           )}
                         </div>
                       </div>

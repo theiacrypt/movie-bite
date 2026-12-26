@@ -87,6 +87,14 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
+  const handleLogoClick = () => {
+    if (roomCode && onLeaveRoom) {
+      setShowLeaveConfirm(true);
+    } else if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const phaseProgress = getPhaseProgress();
 
   return (
@@ -100,9 +108,14 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-        {/* Brand Lockup */}
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-lg bg-cinema-red border border-cinema-red flex items-center justify-center shrink-0">
+        {/* Brand Lockup (clickable) */}
+        <button
+          type="button"
+          onClick={handleLogoClick}
+          className="flex items-center gap-2.5 min-w-0 text-left group"
+          title={roomCode ? 'Zurück zur Startseite' : 'Nach oben scrollen'}
+        >
+          <div className="w-9 h-9 rounded-lg bg-cinema-red group-hover:bg-cinema-red-hover border border-cinema-red flex items-center justify-center shrink-0 transition-colors">
             <Film className="w-4 h-4 text-ink-primary" />
           </div>
           <div className="min-w-0">
@@ -116,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="hidden sm:inline-flex">{getPhaseBadge()}</span>
             </div>
           </div>
-        </div>
+        </button>
 
         {/* Right actions (decluttered) */}
         <div className="flex items-center gap-2">

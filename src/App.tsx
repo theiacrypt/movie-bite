@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AlertCircle, X } from 'lucide-react';
 import { Header } from './components/Header.js';
 import { WelcomeScreen } from './components/WelcomeScreen.js';
 import { Round1Suggestions } from './components/Round1Suggestions.js';
@@ -28,6 +29,7 @@ export function App() {
     room,
     playerId,
     error,
+    clearError,
     loading,
     createRoom,
     joinRoom,
@@ -41,6 +43,14 @@ export function App() {
   } = useRoom();
 
   const prevPhaseRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!room || !error) return;
+    const t = setTimeout(() => {
+      clearError();
+    }, 5000);
+    return () => clearTimeout(t);
+  }, [room, error, clearError]);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -218,6 +228,32 @@ export function App() {
         onClose={() => setLegalModalOpen(false)}
         initialTab={legalTab}
       />
+
+      {/* Editorial Print Error Toast (replaces browser alert()) */}
+      {room && error && (
+        <div
+          role="alert"
+          className="fixed bottom-4 right-4 z-50 max-w-sm w-[calc(100%-2rem)] bg-theater-900 border border-cinema-red/60 rounded-xl p-3.5 flex items-start justify-between gap-3 animate-slideUp"
+        >
+          <div className="flex items-start gap-2.5 min-w-0">
+            <AlertCircle className="w-4 h-4 text-cinema-red shrink-0 mt-0.5" />
+            <div className="min-w-0">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-cinema-red font-bold leading-none mb-1">
+                Hinweis
+              </p>
+              <p className="text-xs text-ink-primary leading-snug">{error}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={clearError}
+            className="p-1 rounded-md text-ink-muted hover:text-ink-primary hover:bg-theater-850 transition-colors shrink-0"
+            aria-label="Hinweis schließen"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

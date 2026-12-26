@@ -135,7 +135,9 @@ io.on('connection', (socket) => {
   });
 
   socket.on('start_phase', (phase) => {
-    if (!currentRoomCode) return;
+    if (!currentRoomCode || !currentPlayerId) return;
+    const currentRoom = roomManager.getRoom(currentRoomCode);
+    if (!currentRoom || currentRoom.hostId !== currentPlayerId) return;
     const updated = roomManager.setPhase(currentRoomCode, phase);
     if (updated) {
       io.to(currentRoomCode).emit('room_updated', updated);
@@ -173,7 +175,9 @@ io.on('connection', (socket) => {
   });
 
   socket.on('restart_game', () => {
-    if (!currentRoomCode) return;
+    if (!currentRoomCode || !currentPlayerId) return;
+    const currentRoom = roomManager.getRoom(currentRoomCode);
+    if (!currentRoom || currentRoom.hostId !== currentPlayerId) return;
     const updated = roomManager.restartGame(currentRoomCode);
     if (updated) {
       io.to(currentRoomCode).emit('room_updated', updated);

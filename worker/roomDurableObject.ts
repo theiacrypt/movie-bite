@@ -236,10 +236,12 @@ export class RoomDurableObject {
 
       case 'start_phase': {
         if (!this.room) return;
+        if (this.room.hostId !== client.playerId) return;
         const phase: GamePhase = data;
         this.room.phase = phase;
 
         if (phase === 'ROUND_2_VOTE') {
+          this.room.votes = {};
           this.room.players.forEach(p => p.hasFinishedVoting = false);
         } else if (phase === 'WINNER_SHOWDOWN') {
           this.calculateResults();
@@ -332,6 +334,7 @@ export class RoomDurableObject {
 
       case 'restart_game': {
         if (!this.room) return;
+        if (this.room.hostId !== client.playerId) return;
         this.room.phase = 'ROUND_1_SUGGEST';
         this.room.movies = [];
         this.room.votes = {};

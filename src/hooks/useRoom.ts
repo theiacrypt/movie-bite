@@ -76,24 +76,25 @@ export function useRoom() {
     socket.on('disconnect', onDisconnect);
     socket.on('room_updated', handleRoomUpdated);
 
-    let hasCodeToJoin = false;
-
-    // Auto-reconnect if active room was stored in localStorage or URL
+    // Auto-reconnect ONLY when returning/reloading the user's own saved room.
+    // For a fresh invite link (?room=XXXX where savedCode !== urlCode), stay on
+    // WelcomeScreen with the code pre-filled so the friend can pick name & avatar.
     if (typeof window !== 'undefined') {
       const urlParams = new URLSearchParams(window.location.search);
       const urlCode = urlParams.get('room')?.toUpperCase().trim();
       const savedCode = localStorage.getItem('movie_bite_active_room')?.toUpperCase().trim();
-      const codeToJoin = urlCode || savedCode;
+      const codeToReconnect = urlCode
+        ? (savedCode === urlCode ? urlCode : '')
+        : (savedCode || '');
 
       const savedName = localStorage.getItem('movie_bite_player_name') || 'Gast';
       const savedAvatar = localStorage.getItem('movie_bite_player_avatar') || 'film';
 
-      if (codeToJoin && !activeRoomCodeRef.current) {
-        hasCodeToJoin = true;
+      if (codeToReconnect && !activeRoomCodeRef.current) {
         isLeavingRef.current = false;
-        console.log(`[useRoom] Automatische Wiederverbindung zu Raum [${codeToJoin}]...`);
+        console.log(`[useRoom] Automatische Wiederverbindung zu Raum [${codeToReconnect}]...`);
         socket.emit('join_room', {
-          code: codeToJoin,
+          code: codeToReconnect,
           name: savedName,
           avatar: savedAvatar,
           playerId: getStoredPlayerId()
@@ -117,15 +118,15 @@ export function useRoom() {
       }
     }
 
-    if (!hasCodeToJoin && !socket.connected) {
-      socket.connect();
-    }
-
     return () => {
       socket.off('connect', onConnect);
       socket.off('disconnect', onDisconnect);
       socket.off('room_updated', handleRoomUpdated);
     };
+  }, []);
+
+  const clearError = useCallback(() => {
+    setError(null);
   }, []);
 
   const createRoom = useCallback((name: string, avatar: string, settings?: Partial<RoomSettings>) => {
@@ -213,7 +214,7 @@ export function useRoom() {
     const socket = socketRef.current;
     socket.emit('update_settings', settings, (res: any) => {
       if (res && !res.success && res.error) {
-        alert(res.error);
+        setError(res.error);
       }
     });
   }, []);
@@ -232,7 +233,7 @@ export function useRoom() {
     const socket = socketRef.current;
     socket.emit('add_movie', movie, (res: any) => {
       if (res && !res.success && res.error) {
-        alert(res.error);
+        setError(res.error);
       }
     });
   }, []);
@@ -271,6 +272,7 @@ export function useRoom() {
     room,
     playerId,
     error,
+    clearError,
     loading,
     isConnected,
     createRoom,

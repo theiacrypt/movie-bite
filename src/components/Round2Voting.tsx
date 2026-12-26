@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Heart, ThumbsDown, Star, CheckCircle2, ChevronRight, ChevronLeft,
-  Info, Users, MinusCircle, ListFilter, RotateCcw, Send
+  Info, Users, MinusCircle, ListFilter, RotateCcw, Send, X
 } from 'lucide-react';
 import { RoomState, Movie, UserVote, VoteType } from '../types/game.js';
 import { MovieDetailModal } from './MovieDetailModal.js';
@@ -30,6 +30,22 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
   const [votes, setVotes] = useState<Record<string, VoteType>>({});
   const [selectedDetailMovie, setSelectedDetailMovie] = useState<Movie | null>(null);
   const [viewMode, setViewMode] = useState<'card' | 'summary'>('card');
+  const [superVoteNotice, setSuperVoteNotice] = useState<string | null>(null);
+  const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    };
+  }, []);
+
+  const showSuperVoteNotice = (message: string) => {
+    setSuperVoteNotice(message);
+    if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = setTimeout(() => {
+      setSuperVoteNotice(null);
+    }, 4500);
+  };
 
   const movies = room.movies;
   const currentMovie = movies[currentIndex];
@@ -48,11 +64,16 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
 
     const newVotes = { ...votes };
     if (type === 'superlike') {
+      let replacedTitle: string | null = null;
       Object.keys(newVotes).forEach(id => {
         if (newVotes[id] === 'superlike' && id !== movieId) {
           newVotes[id] = 'like';
+          replacedTitle = movies.find(m => m.id === id)?.title || 'Vorheriger Film';
         }
       });
+      if (replacedTitle) {
+        showSuperVoteNotice(`„${replacedTitle}“ wurde auf Like (+1) zurückgestuft (max. 1× Super-Vote).`);
+      }
     }
 
     newVotes[movieId] = type;
@@ -115,6 +136,31 @@ export const Round2Voting: React.FC<Round2VotingProps> = ({
           </div>
         </div>
       </div>
+
+      {superVoteNotice && (
+        <div
+          role="status"
+          className="bg-theater-950 border border-cinema-gold/45 rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2.5 animate-fadeIn"
+        >
+          <div className="flex items-start gap-2.5 min-w-0">
+            <Star className="w-4 h-4 text-cinema-gold fill-cinema-gold shrink-0 mt-0.5" />
+            <div className="min-w-0">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-cinema-gold font-bold leading-none mb-1">
+                Super-Vote verschoben
+              </p>
+              <p className="text-xs text-ink-secondary leading-snug">{superVoteNotice}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSuperVoteNotice(null)}
+            className="p-1 rounded-md text-ink-muted hover:text-ink-primary hover:bg-theater-850 transition-colors shrink-0"
+            aria-label="Hinweis schließen"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {isSubmitted ? (
         /* Waiting for other players */
