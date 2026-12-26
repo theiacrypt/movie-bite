@@ -180,7 +180,8 @@ io.on('connection', (socket) => {
     }
   });
 
-  socket.on('leave_room', (callback) => {
+  socket.on('leave_room', (dataOrCallback?: any, maybeCallback?: any) => {
+    const callback = typeof dataOrCallback === 'function' ? dataOrCallback : maybeCallback;
     if (currentRoomCode && currentPlayerId) {
       const roomCode = currentRoomCode;
       const playerId = currentPlayerId;

@@ -97,6 +97,7 @@ class CloudflareWorkerSocket implements UnifiedSocket {
   private pendingCallbacks: Map<string, Function> = new Map();
   private queuedPayloads: string[] = [];
   private reconnectTimer: any = null;
+  private leaveCloseTimer: any = null;
   private pingInterval: any = null;
   private url: string;
   private roomCode: string = '';
@@ -205,8 +206,39 @@ class CloudflareWorkerSocket implements UnifiedSocket {
     }
   }
 
+  private closeRoomSocket(clearRoom = true) {
+    if (this.leaveCloseTimer) {
+      clearTimeout(this.leaveCloseTimer);
+      this.leaveCloseTimer = null;
+    }
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    this.queuedPayloads = [];
+    this.stopHeartbeat();
+    if (clearRoom) {
+      this.roomCode = '';
+    }
+    if (this.ws) {
+      this.ws.onclose = null;
+      this.ws.onerror = null;
+      this.ws.onmessage = null;
+      this.ws.onopen = null;
+      try {
+        this.ws.close();
+      } catch (_) {}
+      this.ws = null;
+    }
+    this.connected = false;
+  }
+
   private reconnectToRoom(code: string, payloadToSend?: string) {
     console.log(`[Socket] Wechsle zu Raum [${code}] (Verbindung wird neu aufgebaut)...`);
+    if (this.leaveCloseTimer) {
+      clearTimeout(this.leaveCloseTimer);
+      this.leaveCloseTimer = null;
+    }
     this.roomCode = code;
     this.stopHeartbeat();
     if (this.reconnectTimer) {
@@ -260,19 +292,7 @@ class CloudflareWorkerSocket implements UnifiedSocket {
   }
 
   public disconnect(): this {
-    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
-    this.stopHeartbeat();
-    if (this.ws) {
-      this.ws.onclose = null;
-      this.ws.onerror = null;
-      this.ws.onmessage = null;
-      this.ws.onopen = null;
-      try {
-        this.ws.close();
-      } catch (_) {}
-      this.ws = null;
-    }
-    this.connected = false;
+    this.closeRoomSocket(true);
     return this;
   }
 
@@ -303,6 +323,44 @@ class CloudflareWorkerSocket implements UnifiedSocket {
   }
 
   public emit(event: string, data?: any, callback?: (...args: any[]) => void): this {
+    if (typeof data === 'function' && callback === undefined) {
+      callback = data;
+      data = undefined;
+    }
+
+    if (event === 'leave_room') {
+      const originalCallback = callback;
+      this.roomCode = '';
+      this.queuedPayloads = [];
+      console.log('[Socket.emit] Sende Event [leave_room] und trenne Raum-Socket...');
+
+      if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+        const leaveCallbackId = `cb_${++this.callbackCounter}_${Date.now()}`;
+        this.pendingCallbacks.set(leaveCallbackId, (res: any) => {
+          this.closeRoomSocket(true);
+          if (originalCallback) originalCallback(res);
+        });
+        const payload = JSON.stringify({ event: 'leave_room', data: data ?? {}, callbackId: leaveCallbackId });
+        try {
+          this.ws.send(payload);
+        } catch (_) {
+          this.closeRoomSocket(true);
+          if (originalCallback) originalCallback({ success: true });
+          return this;
+        }
+        if (this.leaveCloseTimer) clearTimeout(this.leaveCloseTimer);
+        this.leaveCloseTimer = setTimeout(() => {
+          this.pendingCallbacks.delete(leaveCallbackId);
+          this.closeRoomSocket(true);
+          if (originalCallback) originalCallback({ success: true });
+        }, 200);
+      } else {
+        this.closeRoomSocket(true);
+        if (originalCallback) originalCallback({ success: true });
+      }
+      return this;
+    }
+
     let callbackId: string | undefined;
     if (callback) {
       callbackId = `cb_${++this.callbackCounter}_${Date.now()}`;

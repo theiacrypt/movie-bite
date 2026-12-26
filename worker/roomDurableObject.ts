@@ -59,7 +59,7 @@ export class RoomDurableObject {
     const attachment: ClientAttachment = { playerId, name: playerName, avatar };
     this.sockets.set(server, attachment);
 
-    if (this.room) {
+    if (this.room && this.room.players.some(p => p.id === playerId)) {
       try {
         server.send(JSON.stringify({ event: 'room_updated', data: this.room }));
       } catch (_) {}
@@ -350,6 +350,7 @@ export class RoomDurableObject {
       case 'leave_room': {
         if (!this.room) {
           sendResponse({ success: true });
+          this.sockets.delete(ws);
           return;
         }
 
@@ -377,6 +378,7 @@ export class RoomDurableObject {
 
         await this.saveRoom();
         sendResponse({ success: true });
+        this.sockets.delete(ws);
         this.broadcastRoom();
         break;
       }

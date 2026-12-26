@@ -2,6 +2,19 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { getSocket, getStoredPlayerId } from '../services/socket.js';
 import { RoomState, UserVote, RoomSettings } from '../types/game.js';
 
+function clearActiveRoomFromStorageAndUrl() {
+  if (typeof localStorage !== 'undefined') {
+    localStorage.removeItem('movie_bite_active_room');
+  }
+  if (typeof window !== 'undefined') {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('room')) {
+      url.searchParams.delete('room');
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+}
+
 export function useRoom() {
   const [room, setRoom] = useState<RoomState | null>(null);
   const [playerId, setPlayerId] = useState<string>(() => getStoredPlayerId());
@@ -10,6 +23,13 @@ export function useRoom() {
   const [isConnected, setIsConnected] = useState(false);
 
   const socketRef = useRef(getSocket());
+  const playerIdRef = useRef<string>(playerId);
+  const activeRoomCodeRef = useRef<string | null>(null);
+  const isLeavingRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    playerIdRef.current = playerId;
+  }, [playerId]);
 
   useEffect(() => {
     const socket = socketRef.current;
@@ -26,9 +46,28 @@ export function useRoom() {
     };
 
     const handleRoomUpdated = (updatedRoom: RoomState) => {
+      // Guard 1: Ignore broadcasts while/after explicitly leaving
+      if (isLeavingRef.current) {
+        return;
+      }
+
+      // Guard 2: Ignore updates for rooms we are not actively in
+      if (!updatedRoom?.code || !activeRoomCodeRef.current || activeRoomCodeRef.current !== updatedRoom.code) {
+        return;
+      }
+
+      // Guard 3: If this player is no longer in updatedRoom.players, treat as left/removed
+      const currentPid = playerIdRef.current || getStoredPlayerId();
+      if (Array.isArray(updatedRoom.players) && !updatedRoom.players.some(p => p.id === currentPid)) {
+        activeRoomCodeRef.current = null;
+        clearActiveRoomFromStorageAndUrl();
+        setRoom(null);
+        return;
+      }
+
       setRoom(updatedRoom);
       setError(null);
-      if (typeof localStorage !== 'undefined' && updatedRoom?.code) {
+      if (typeof localStorage !== 'undefined' && updatedRoom.code) {
         localStorage.setItem('movie_bite_active_room', updatedRoom.code);
       }
     };
@@ -49,8 +88,9 @@ export function useRoom() {
       const savedName = localStorage.getItem('movie_bite_player_name') || 'Gast';
       const savedAvatar = localStorage.getItem('movie_bite_player_avatar') || 'film';
 
-      if (codeToJoin && !room) {
+      if (codeToJoin && !activeRoomCodeRef.current) {
         hasCodeToJoin = true;
+        isLeavingRef.current = false;
         console.log(`[useRoom] Automatische Wiederverbindung zu Raum [${codeToJoin}]...`);
         socket.emit('join_room', {
           code: codeToJoin,
@@ -58,13 +98,20 @@ export function useRoom() {
           avatar: savedAvatar,
           playerId: getStoredPlayerId()
         }, (res: any) => {
+          if (isLeavingRef.current) {
+            return;
+          }
           if (res && res.success) {
+            isLeavingRef.current = false;
+            activeRoomCodeRef.current = res.room.code;
+            playerIdRef.current = res.playerId;
             setRoom(res.room);
             setPlayerId(res.playerId);
             localStorage.setItem('movie_bite_active_room', res.room.code);
           } else {
             // Room might be expired or not found
-            localStorage.removeItem('movie_bite_active_room');
+            activeRoomCodeRef.current = null;
+            clearActiveRoomFromStorageAndUrl();
           }
         });
       }
@@ -83,6 +130,7 @@ export function useRoom() {
 
   const createRoom = useCallback((name: string, avatar: string, settings?: Partial<RoomSettings>) => {
     console.log(`[useRoom] createRoom aufgerufen: Name="${name}", Avatar="${avatar}"`, settings);
+    isLeavingRef.current = false;
     setLoading(true);
     setError(null);
     const socket = socketRef.current;
@@ -100,6 +148,9 @@ export function useRoom() {
         setLoading(false);
         console.log('[useRoom] Antwort auf create_room:', res);
         if (res && res.success) {
+          isLeavingRef.current = false;
+          activeRoomCodeRef.current = res.room.code;
+          playerIdRef.current = res.playerId;
           setRoom(res.room);
           setPlayerId(res.playerId);
           if (typeof localStorage !== 'undefined') {
@@ -119,6 +170,7 @@ export function useRoom() {
   const joinRoom = useCallback((code: string, name: string, avatar: string) => {
     const cleanCode = code.trim().toUpperCase();
     console.log(`[useRoom] joinRoom aufgerufen: Code="${cleanCode}", Name="${name}", Avatar="${avatar}"`);
+    isLeavingRef.current = false;
     setLoading(true);
     setError(null);
     const socket = socketRef.current;
@@ -136,6 +188,9 @@ export function useRoom() {
         setLoading(false);
         console.log(`[useRoom] Antwort auf join_room [${cleanCode}]:`, res);
         if (res && res.success) {
+          isLeavingRef.current = false;
+          activeRoomCodeRef.current = res.room.code;
+          playerIdRef.current = res.playerId;
           setRoom(res.room);
           setPlayerId(res.playerId);
           if (typeof localStorage !== 'undefined') {
@@ -145,9 +200,8 @@ export function useRoom() {
           }
         } else {
           setError(res?.error || 'Raum nicht gefunden');
-          if (typeof localStorage !== 'undefined') {
-            localStorage.removeItem('movie_bite_active_room');
-          }
+          activeRoomCodeRef.current = null;
+          clearActiveRoomFromStorageAndUrl();
         }
       });
     };
@@ -199,20 +253,18 @@ export function useRoom() {
   }, []);
 
   const leaveRoom = useCallback(() => {
-    const socket = socketRef.current;
-    if (socket && socket.connected) {
-      socket.emit('leave_room', () => {});
-    }
-    if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem('movie_bite_active_room');
-    }
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('room');
-      window.history.replaceState({}, '', url.toString());
-    }
+    isLeavingRef.current = true;
+    activeRoomCodeRef.current = null;
+    clearActiveRoomFromStorageAndUrl();
     setRoom(null);
     setError(null);
+
+    const socket = socketRef.current;
+    if (socket && socket.connected) {
+      socket.emit('leave_room', {}, () => {});
+    } else {
+      socket?.disconnect();
+    }
   }, []);
 
   return {

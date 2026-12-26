@@ -79,6 +79,11 @@ export function App() {
     setReviewMovie(movie);
   };
 
+  const handleLeaveRoom = () => {
+    setInitialRoomCode('');
+    leaveRoom();
+  };
+
   return (
     <div className="min-h-screen bg-theater-950 text-ink-primary flex flex-col font-sans">
       <Header
@@ -87,7 +92,7 @@ export function App() {
         onOpenShare={() => setIsShareOpen(true)}
         onOpenAuth={() => suppenstudiosAuth.redirectToSSO()}
         onOpenFavorites={() => setIsFavoritesOpen(true)}
-        onLeaveRoom={leaveRoom}
+        onLeaveRoom={handleLeaveRoom}
       />
 
       <main className="flex-1 pb-12">
